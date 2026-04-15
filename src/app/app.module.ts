@@ -1,0 +1,32 @@
+import { NgModule, LOCALE_ID } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { FormsModule } from '@angular/forms';
+import { registerLocaleData } from '@angular/common';
+import localeEsCL from '@angular/common/locales/es-CL';
+import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app-routing.module';
+import { EntryComponent } from './entry.component';
+import { VisualizationComponent } from './visualization.component';
+import { LoginComponent } from './login.component';
+import { TotalesComponent } from './totales.component';
+import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
+import { provideFirestore, getFirestore } from '@angular/fire/firestore';
+import { environment } from '../environments/environment';
+
+registerLocaleData(localeEsCL);
+
+@NgModule({
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent],
+  imports: [
+    BrowserModule,
+    BrowserAnimationsModule,
+    FormsModule,
+    AppRoutingModule,
+    provideFirebaseApp(() => initializeApp(environment.firebase)),
+    provideFirestore(() => getFirestore()),
+  ],
+  providers: [{ provide: LOCALE_ID, useValue: 'es-CL' }],
+  bootstrap: [AppComponent],
+})
+export class AppModule {}

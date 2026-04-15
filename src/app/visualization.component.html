@@ -1,0 +1,390 @@
+﻿<div class="page-shell bg-slate-50 pb-8">
+  <section class="mx-auto max-w-7xl px-2 py-3 sm:px-6 sm:py-8">
+    <div class="rounded-2xl bg-white p-3 shadow-soft sm:rounded-[32px] sm:p-8">
+
+      <!-- NavegaciÃ³n de mes -->
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 transition">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <span class="text-base font-bold text-slate-800 capitalize">{{ mesLabel }}</span>
+        <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 transition">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Sin datos: opciones para poblar el mes -->
+      <div *ngIf="!tieneEntradas" class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 p-6 text-center">
+        <p class="text-sm text-slate-500">No hay registros para este mes.</p>
+        <button type="button" (click)="duplicarDesdeAnterior()" class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
+          Duplicar desde mes anterior
+        </button>
+        <button type="button" (click)="showSeedModal = true" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+          Cargar plantilla base
+        </button>
+      </div>
+
+      <!-- Contenido del mes -->
+      <ng-container *ngIf="tieneEntradas">
+      <div class="mt-3 flex gap-2 sm:mt-8">
+        <!-- Card Gastos -->
+        <button type="button" (click)="setFilter('Gasto')"
+          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
+          [ngClass]="filterType === 'Gasto'
+            ? 'border-rose-400 bg-rose-50 text-rose-700 shadow-md'
+            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50'">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+          <span class="text-xs font-semibold sm:text-sm">Gastos</span>
+        </button>
+
+        <!-- Card Ingresos -->
+        <button type="button" (click)="setFilter('Ingreso')"
+          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
+          [ngClass]="filterType === 'Ingreso'
+            ? 'border-emerald-400 bg-emerald-50 text-emerald-700 shadow-md'
+            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50'">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M2 10h2m16 0h2M2 14h2m16 0h2"/>
+          </svg>
+          <span class="text-xs font-semibold sm:text-sm">Ingresos</span>
+        </button>
+
+        <!-- Card Compartidos -->
+        <button type="button" (click)="setFilter('Compartido')"
+          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
+          [ngClass]="filterType === 'Compartido'
+            ? 'border-violet-400 bg-violet-50 text-violet-700 shadow-md'
+            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50'">
+          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span class="text-xs font-semibold sm:text-sm">Juntos</span>
+        </button>
+      </div>
+
+      <!-- Selector de orden -->
+      <div class="mt-3 flex items-center gap-2">
+        <span class="shrink-0 text-xs text-slate-400 font-semibold">Orden:</span>
+        <div class="flex flex-1 rounded-xl bg-slate-100 p-0.5">
+          <button type="button" (click)="setSort('descripcion')"
+            class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
+            [ngClass]="sortBy === 'descripcion' ? 'bg-white text-brand-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            A–Z
+            <svg *ngIf="sortBy === 'descripcion'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
+              <polyline *ngIf="sortDir === 'desc'" points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <button type="button" (click)="setSort('montoMensual')"
+            class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
+            [ngClass]="sortBy === 'montoMensual' ? 'bg-white text-brand-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            Monto
+            <svg *ngIf="sortBy === 'montoMensual'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
+              <polyline *ngIf="sortDir === 'desc'" points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+          <button type="button" (click)="setSort('estado')"
+            class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
+            [ngClass]="sortBy === 'estado' ? 'bg-white text-brand-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            Estado
+            <svg *ngIf="sortBy === 'estado'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
+              <polyline *ngIf="sortDir === 'desc'" points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- CARDS: móvil (< sm) -->
+      <!-- Estado vacío compartidos -->
+      <div *ngIf="filterType === 'Compartido' && filteredEntradas.length === 0"
+        class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-violet-300 p-6 text-center">
+        <p class="text-sm text-violet-500">No hay gastos compartidos para este mes.</p>
+        <button type="button" (click)="seedCompartidos()" [disabled]="seedingCompartidos"
+          class="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-60">
+          {{ seedingCompartidos ? 'Cargando...' : 'Cargar gastos compartidos' }}
+        </button>
+      </div>
+      <div class="mt-3 flex flex-col gap-2 sm:hidden">
+        <div *ngFor="let row of filteredEntradas"
+          class="rounded-xl border p-3 shadow-sm"
+          [ngClass]="row.estado === 'Pagado'
+            ? (filterType === 'Compartido' ? 'border-violet-200 bg-violet-50' : 'border-emerald-200 bg-emerald-50')
+            : (filterType === 'Compartido' ? 'border-violet-100 bg-white'    : 'border-blue-200 bg-blue-50')">
+
+          <!-- Vista normal -->
+          <ng-container *ngIf="editingId !== row.id">
+            <div *ngIf="filterType === 'Ingreso'" class="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ row.fuente }}</div>
+            <div *ngIf="filterType === 'Compartido'" class="mb-1 flex items-center gap-1">
+              <span class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">{{ row.persona.split(' ')[0] }}</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-sm font-semibold text-slate-800 leading-snug">{{ row.descripcion }}</span>
+              <span class="shrink-0 text-sm font-bold" [ngClass]="filterType === 'Ingreso' ? 'text-emerald-700' : filterType === 'Compartido' ? 'text-violet-700' : 'text-slate-800'">
+                {{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '-' }}
+              </span>
+            </div>
+            <div class="mt-2 flex items-center justify-between">
+              <span class="rounded-full px-2 py-0.5 text-xs font-semibold"
+                [ngClass]="row.estado === 'Pagado'
+                  ? (filterType === 'Compartido' ? 'bg-violet-200 text-violet-800' : 'bg-emerald-200 text-emerald-800')
+                  : 'bg-blue-200 text-blue-800'">
+                {{ row.estado }}
+              </span>
+              <div class="flex gap-2">
+                <button type="button" (click)="toggleEntryStatus(row.id, row.estado)"
+                  class="rounded-full p-2 text-white transition"
+                  [ngClass]="row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700'"
+                  [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 12l2 2 4-4" /><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                  </svg>
+                </button>
+                <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
+                  class="rounded-full bg-amber-500 p-2 text-white transition hover:bg-amber-600">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                  </svg>
+                </button>
+                <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
+                  class="rounded-full bg-rose-600 p-2 text-white transition hover:bg-rose-700">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M10 11v6" /><path d="M14 11v6" />
+                    <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </ng-container>
+
+          <!-- Vista ediciÃ³n -->
+          <ng-container *ngIf="editingId === row.id">
+            <div class="flex flex-col gap-2">
+              <div *ngIf="filterType === 'Ingreso'">
+                <label class="text-xs font-semibold text-slate-500">Persona</label>
+                <input [(ngModel)]="editBuffer.fuente" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-500">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
+                <input [(ngModel)]="editBuffer.descripcion" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-500">Monto</label>
+                <input type="number" [(ngModel)]="editBuffer.montoMensual" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+              </div>
+              <div class="flex justify-end gap-2 pt-1">
+                <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                    <polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" />
+                  </svg>
+                </button>
+                <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 p-2 text-white transition hover:bg-slate-500" aria-label="Cancelar">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </ng-container>
+
+        </div>
+      </div>
+
+      <!-- TABLA: desktop (>= sm) -->
+      <div class="mt-8 hidden overflow-x-auto rounded-[28px] border border-slate-200 bg-slate-50 p-4 sm:block">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm text-slate-700">
+          <thead class="border-b border-slate-200 bg-slate-100 text-slate-900">
+            <tr>
+              <th *ngIf="filterType === 'Ingreso' || filterType === 'Compartido'" class="px-4 py-3">{{ filterType === 'Compartido' ? 'Quién paga' : 'Persona' }}</th>
+              <th class="px-4 py-3">{{ filterType === 'Ingreso' ? 'Motivo' : filterType === 'Compartido' ? 'Descripción' : 'Cuentas y Créditos' }}</th>
+              <th class="px-4 py-3">Monto</th>
+              <th class="px-4 py-3">Transacción</th>
+              <th class="px-4 py-3">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr *ngFor="let row of filteredEntradas" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-50 hover:bg-violet-100' : 'bg-white hover:bg-violet-50') : (row.estado === 'Pagado' ? 'bg-emerald-50 hover:bg-emerald-100' : 'bg-blue-50 hover:bg-blue-100')">
+              <td *ngIf="filterType === 'Ingreso' || filterType === 'Compartido'" class="px-4 py-3">
+                <ng-container *ngIf="editingId !== row.id">
+                  <span *ngIf="filterType === 'Compartido'" class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">{{ row.persona.split(' ')[0] }}</span>
+                  <span *ngIf="filterType === 'Ingreso'">{{ row.fuente }}</span>
+                </ng-container>
+                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.fuente" class="w-full rounded-xl border border-slate-300 px-2 py-1 text-sm" />
+              </td>
+              <td class="px-4 py-3">
+                <span *ngIf="editingId !== row.id">{{ row.descripcion }}</span>
+                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.descripcion" class="w-full rounded-xl border border-slate-300 px-2 py-1 text-sm" />
+              </td>
+              <td class="px-4 py-3">
+                <span *ngIf="editingId !== row.id">{{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '-' }}</span>
+                <input *ngIf="editingId === row.id" type="number" [(ngModel)]="editBuffer.montoMensual" class="w-full rounded-xl border border-slate-300 px-2 py-1 text-sm" />
+              </td>
+              <td class="px-4 py-3" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'text-violet-800 font-semibold' : 'text-slate-700') : (row.estado === 'Pagado' ? 'text-emerald-800 font-semibold' : 'text-slate-700')">{{ row.estado }}</td>
+              <td class="px-4 py-3">
+                <div class="flex flex-wrap gap-2">
+                  <ng-container *ngIf="editingId !== row.id">
+                    <button type="button" (click)="toggleEntryStatus(row.id, row.estado)"
+                      [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'"
+                      class="rounded-full p-2 text-white transition"
+                      [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-600 hover:bg-violet-700' : 'bg-violet-500 hover:bg-violet-600') : (row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700')">
+                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 12l2 2 4-4" /><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+                      </svg>
+                    </button>
+                    <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
+                      class="rounded-full bg-amber-500 p-2 text-white transition hover:bg-amber-600">
+                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                      </svg>
+                    </button>
+                    <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
+                      class="rounded-full bg-rose-600 p-2 text-white transition hover:bg-rose-700">
+                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M10 11v6" /><path d="M14 11v6" />
+                        <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14" />
+                      </svg>
+                    </button>
+                  </ng-container>
+                  <ng-container *ngIf="editingId === row.id">
+                    <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
+                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                        <polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" />
+                      </svg>
+                    </button>
+                    <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 p-2 text-white transition hover:bg-slate-500" aria-label="Cancelar">
+                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </button>
+                  </ng-container>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </ng-container>
+    </div>
+  </section>
+
+  <!-- BotÃ³n flotante + -->
+  <button
+    type="button"
+    (click)="openModal()"
+    aria-label="Agregar registro"
+    class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition hover:bg-brand-700 active:scale-95">
+    <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  </button>
+
+  <!-- Modal -->
+  <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="closeModal()"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">Nuevo {{ filterType === 'Ingreso' ? 'ingreso' : 'gasto' }}</h2>
+        <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div *ngIf="filterType === 'Ingreso'">
+          <label class="text-xs font-semibold text-slate-500">Persona (quién paga)</label>
+          <input [(ngModel)]="nuevaEntrada.fuente" placeholder="Amorcito, Mamá..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
+          <input [(ngModel)]="nuevaEntrada.descripcion" placeholder="Arriendo, Sueldo..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500">Monto</label>
+          <input type="number" [(ngModel)]="nuevaEntrada.monto" placeholder="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-500">Estado</label>
+          <select [(ngModel)]="nuevaEntrada.estado" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">
+            <option value="Pendiente">Pendiente</option>
+            <option value="Pagado">Pagado</option>
+          </select>
+        </div>
+      </div>
+      <button
+        type="button"
+        (click)="saveModal()"
+        [disabled]="!nuevaEntrada.descripcion || nuevaEntrada.monto <= 0"
+        class="mt-5 w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-40">
+        Guardar
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal confirmar eliminaciÃ³n -->
+  <div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="cancelDelete()"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl">
+      <div class="mb-5 flex flex-col items-center gap-3 text-center">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100">
+          <svg viewBox="0 0 24 24" class="h-6 w-6 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M10 11v6"/><path d="M14 11v6"/>
+            <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14"/>
+          </svg>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">Â¿Eliminar registro?</h2>
+        <p class="text-sm text-slate-500">
+          Se eliminará <span class="font-semibold text-slate-700">{{ deleteTarget?.descripcion }}</span> permanentemente.
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <button type="button" (click)="cancelDelete()"
+          class="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+          Cancelar
+        </button>
+        <button type="button" (click)="doDelete()"
+          class="flex-1 rounded-xl bg-rose-600 py-3 text-sm font-semibold text-white transition hover:bg-rose-700">
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal confirmar plantilla base -->
+  <div *ngIf="showSeedModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="showSeedModal = false"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl">
+      <div class="mb-5 flex flex-col items-center gap-3 text-center">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100">
+          <svg viewBox="0 0 24 24" class="h-6 w-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h2 class="text-base font-bold text-slate-900">Cargar plantilla base</h2>
+        <p class="text-sm text-slate-500">Se cargaran todos los gastos e ingresos predeterminados para este mes.</p>
+      </div>
+      <div class="flex gap-3">
+        <button type="button" (click)="showSeedModal = false" class="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Cancelar</button>
+        <button type="button" (click)="seedMes()" class="flex-1 rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Cargar</button>
+      </div>
+    </div>
+  </div>
+
+</div>

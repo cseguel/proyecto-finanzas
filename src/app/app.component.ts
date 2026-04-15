@@ -1,0 +1,96 @@
+import { Component, OnInit, HostListener } from '@angular/core';
+import { FinanzasService } from './finanzas.service';
+import { AuthService } from './auth.service';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss'],
+})
+export class AppComponent implements OnInit {
+  menuOpen = false;
+  profileMenuOpen = false;
+  customPhotoUrl = '';
+
+  constructor(
+    public finanzasService: FinanzasService,
+    public authService: AuthService,
+  ) {}
+
+  ngOnInit(): void {
+    this.authService.loggedIn$.subscribe(loggedIn => {
+      if (loggedIn) {
+        const usuario = this.authService.getLoggedUser();
+        if (usuario) {
+          const perfil = this.authService.getPerfilDelUsuario(usuario);
+          if (perfil) this.finanzasService.setActiveProfile(perfil);
+          this.customPhotoUrl = localStorage.getItem(`finanzas-photo-${usuario}`) ?? '';
+        }
+      } else {
+        this.customPhotoUrl = '';
+      }
+    });
+  }
+
+  get activeProfile(): string {
+    return this.finanzasService.getActiveProfile();
+  }
+
+  get profilePhoto(): string {
+    if (this.customPhotoUrl) return this.customPhotoUrl;
+    return this.activeProfile === 'Carlos Seguel' ? 'assets/carlos.jpg' : 'assets/kathy.jpg';
+  }
+
+  get profileObjectPos(): string {
+    if (this.customPhotoUrl) return 'object-center';
+    return this.activeProfile !== 'Carlos Seguel' ? 'object-top' : 'object-center';
+  }
+
+  toggleMenu(): void {
+    this.menuOpen = !this.menuOpen;
+    if (this.menuOpen) this.profileMenuOpen = false;
+  }
+
+  closeMenu(): void {
+    this.menuOpen = false;
+  }
+
+  toggleProfileMenu(): void {
+    this.profileMenuOpen = !this.profileMenuOpen;
+    if (this.profileMenuOpen) this.menuOpen = false;
+  }
+
+  closeProfileMenu(): void {
+    this.profileMenuOpen = false;
+  }
+
+  onPhotoSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files?.length) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64 = reader.result as string;
+      const user = this.authService.getLoggedUser();
+      if (user) {
+        localStorage.setItem(`finanzas-photo-${user}`, base64);
+        this.customPhotoUrl = base64;
+      }
+      this.profileMenuOpen = false;
+      input.value = '';
+    };
+    reader.readAsDataURL(input.files[0]);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    if (!target.closest('#nav-menu-container')) this.menuOpen = false;
+    if (!target.closest('#profile-menu-container')) this.profileMenuOpen = false;
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.menuOpen = false;
+    this.profileMenuOpen = false;
+  }
+}
