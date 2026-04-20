@@ -77,6 +77,11 @@
               </svg>
               {{ formatFecha(evento.fechaInicio, evento.fechaFin) }}
             </p>
+
+            <!-- Nota (si existe) -->
+            <p *ngIf="evento.nota" class="mt-2 text-xs text-slate-500 leading-relaxed italic border-l-2 border-slate-300 pl-2">
+              {{ evento.nota }}
+            </p>
           </div>
 
           <!-- Acciones -->
@@ -221,6 +226,17 @@
           </label>
           <input type="date" [(ngModel)]="form.fechaFin"
             class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 transition" />
+        </div>
+
+        <!-- Nota (opcional) -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">
+            Nota
+            <span class="text-slate-400 font-normal">(opcional)</span>
+          </label>
+          <textarea [(ngModel)]="form.nota" rows="3"
+            placeholder="Ej: Vienen en auto, preparar asado..."
+            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200 transition resize-none"></textarea>
         </div>
 
         <!-- Tipo -->

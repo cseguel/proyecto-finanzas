@@ -15,6 +15,7 @@ export interface Evento {
   titulo: string;
   fechaInicio: string; // YYYY-MM-DD
   fechaFin?: string;   // YYYY-MM-DD (opcional, eventos de varios días)
+  nota?: string;
   tipo: 'Personal' | 'Compartido';
   persona: string;     // perfil que lo creó
 }
@@ -37,6 +38,7 @@ export class EventosComponent implements OnInit, OnDestroy {
     titulo: string;
     fechaInicio: string;
     fechaFin: string;
+    nota: string;
     tipo: 'Personal' | 'Compartido';
     persona: string;
   } = this.emptyForm();
@@ -151,7 +153,7 @@ export class EventosComponent implements OnInit, OnDestroy {
   private emptyForm() {
     const d = new Date();
     const fecha = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    return { titulo: '', fechaInicio: fecha, fechaFin: '', tipo: 'Compartido' as 'Compartido', persona: this.activeProfile };
+    return { titulo: '', fechaInicio: fecha, fechaFin: '', nota: '', tipo: 'Compartido' as 'Compartido', persona: this.activeProfile };
   }
 
   openAddModal(): void {
@@ -166,6 +168,7 @@ export class EventosComponent implements OnInit, OnDestroy {
       titulo: evento.titulo,
       fechaInicio: evento.fechaInicio,
       fechaFin: evento.fechaFin ?? '',
+      nota: evento.nota ?? '',
       tipo: evento.tipo,
       persona: evento.persona,
     };
@@ -186,6 +189,7 @@ export class EventosComponent implements OnInit, OnDestroy {
         tipo: this.form.tipo,
         persona: this.form.persona,
         fechaFin: tieneFinDiferente ? this.form.fechaFin : deleteField(),
+        nota: this.form.nota.trim() !== '' ? this.form.nota.trim() : deleteField(),
       };
       await updateDoc(doc(this.firestore, 'eventos', this.editingId), data);
     } else {
@@ -196,6 +200,7 @@ export class EventosComponent implements OnInit, OnDestroy {
         persona: this.activeProfile,
       };
       if (tieneFinDiferente) data.fechaFin = this.form.fechaFin;
+      if (this.form.nota.trim()) data.nota = this.form.nota.trim();
       await addDoc(collection(this.firestore, 'eventos'), data);
     }
     this.showModal = false;
