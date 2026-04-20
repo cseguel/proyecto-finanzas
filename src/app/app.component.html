@@ -67,8 +67,29 @@
       <!-- Centro: título -->
       <span class="text-sm font-bold text-white tracking-wide">{{ pageTitle }}</span>
 
-      <!-- Derecha: foto con menú de perfil -->
-      <div class="relative" id="profile-menu-container">
+      <!-- Derecha: modo oscuro + foto perfil -->
+      <div class="flex items-center gap-1">
+
+        <!-- Botón luna / sol -->
+        <button type="button" (click)="toggleDarkMode()"
+          class="flex items-center justify-center rounded-full p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-white"
+          [title]="darkMode ? 'Modo claro' : 'Modo oscuro'">
+          <!-- Luna (modo claro activo → mostrar luna para activar oscuro) -->
+          <svg *ngIf="!darkMode" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sol (modo oscuro activo → mostrar sol para volver a claro) -->
+          <svg *ngIf="darkMode" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+        <!-- Foto con menú de perfil -->
+        <div class="relative" id="profile-menu-container">
         <button type="button" (click)="toggleProfileMenu()"
           class="flex items-center gap-2 rounded-full outline-none transition hover:ring-2 hover:ring-white/40"
           aria-label="Menú de perfil">
@@ -131,6 +152,9 @@
           </button>
 
         </div>
+        <!-- cierre div#profile-menu-container -->
+      </div>
+      <!-- cierre flex items-center gap-1 -->
       </div>
 
     </div>

@@ -10,6 +10,89 @@
   color: #0f172a;
 }
 
+/* ── Modo oscuro ─────────────────────────────────────────── */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background: radial-gradient(circle at top left, rgba(30, 58, 138, 0.25), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(30, 64, 175, 0.18), transparent 32%),
+    #0f172a;
+}
+
+/* Fondos */
+.dark .bg-white        { background-color: #1e293b !important; }
+.dark .bg-slate-50     { background-color: #0f172a !important; }
+.dark .bg-slate-100    { background-color: #1e293b !important; }
+.dark .bg-slate-200    { background-color: #334155 !important; }
+.dark .bg-slate-900    { background-color: #020617 !important; }
+
+/* Texto */
+.dark .text-slate-800  { color: #f1f5f9 !important; }
+.dark .text-slate-700  { color: #e2e8f0 !important; }
+.dark .text-slate-600  { color: #cbd5e1 !important; }
+.dark .text-slate-500  { color: #94a3b8 !important; }
+.dark .text-slate-400  { color: #64748b !important; }
+
+/* Bordes */
+.dark .border-slate-100 { border-color: #334155 !important; }
+.dark .border-slate-200 { border-color: #334155 !important; }
+.dark .border-slate-300 { border-color: #475569 !important; }
+.dark .divide-slate-100 > * + * { border-color: #334155 !important; }
+
+/* Sombras */
+.dark .shadow-soft { box-shadow: 0 20px 60px rgba(0,0,0,0.5) !important; }
+.dark .shadow-xl   { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5) !important; }
+.dark .shadow-2xl  { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6) !important; }
+.dark .shadow-sm   { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.4) !important; }
+.dark .shadow-lg   { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5) !important; }
+
+/* Ring */
+.dark .ring-1.ring-slate-200 { --tw-ring-color: #334155; }
+
+/* Hovers */
+.dark .hover\:bg-slate-50:hover  { background-color: #334155 !important; }
+.dark .hover\:bg-slate-100:hover { background-color: #334155 !important; }
+.dark .hover\:bg-white\/70:hover { background-color: rgba(30,41,59,0.7) !important; }
+.dark .hover\:bg-white:hover     { background-color: #334155 !important; }
+
+/* Inputs y selects */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+.dark input::placeholder,
+.dark textarea::placeholder { color: #475569 !important; }
+
+/* Dropdowns del menu (bg-white con ring) */
+.dark .rounded-2xl.bg-white,
+.dark .rounded-3xl.bg-white {
+  background-color: #1e293b !important;
+  --tw-ring-color: #334155;
+}
+
+/* Modales */
+.dark .bg-white.p-6,
+.dark .bg-white.p-5,
+.dark .bg-white.p-4,
+.dark .bg-white.p-3 {
+  background-color: #1e293b !important;
+}
+
+/* Cards coloreadas — mantener colores pero oscurecer */
+.dark .bg-rose-50   { background-color: rgba(159,18,57,0.2) !important; }
+.dark .bg-emerald-50 { background-color: rgba(6,78,59,0.2) !important; }
+.dark .bg-amber-50  { background-color: rgba(120,53,15,0.2) !important; }
+.dark .bg-sky-50    { background-color: rgba(12,74,110,0.2) !important; }
+.dark .bg-teal-50   { background-color: rgba(19,78,74,0.2) !important; }
+.dark .bg-violet-50 { background-color: rgba(76,29,149,0.2) !important; }
+.dark .bg-red-50    { background-color: rgba(127,29,29,0.2) !important; }
+.dark .bg-slate-50.border { background-color: #0f172a !important; }
+
 * {
   box-sizing: border-box;
 }

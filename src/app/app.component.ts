@@ -13,6 +13,7 @@ export class AppComponent implements OnInit {
   menuOpen = false;
   profileMenuOpen = false;
   customPhotoUrl = '';
+  darkMode = false;
 
   constructor(
     public finanzasService: FinanzasService,
@@ -31,6 +32,9 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.darkMode = localStorage.getItem('finanzas-dark-mode') === 'true';
+    this.applyDarkMode();
+
     this.authService.loggedIn$.subscribe(loggedIn => {
       if (loggedIn) {
         const usuario = this.authService.getLoggedUser();
@@ -64,6 +68,16 @@ export class AppComponent implements OnInit {
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) this.profileMenuOpen = false;
+  }
+
+  toggleDarkMode(): void {
+    this.darkMode = !this.darkMode;
+    localStorage.setItem('finanzas-dark-mode', String(this.darkMode));
+    this.applyDarkMode();
+  }
+
+  private applyDarkMode(): void {
+    document.documentElement.classList.toggle('dark', this.darkMode);
   }
 
   closeMenu(): void {
