@@ -10,7 +10,7 @@ import {
   query,
   where,
 } from '@angular/fire/firestore';
-import { Observable, BehaviorSubject, of } from 'rxjs';
+import { Observable, BehaviorSubject, switchMap } from 'rxjs';
 
 export interface EntradaFinanciera {
   id: string;
@@ -110,7 +110,6 @@ const DEFAULT_ENTRIES_KATHY: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] = 
 })
 export class FinanzasService {
   private activeProfile = 'Carlos Seguel';
-  entradas$: Observable<EntradaFinanciera[]> = of([]);
 
   private mesSubject = new BehaviorSubject<{ mes: number; anio: number }>({
     mes: new Date().getMonth() + 1,
@@ -118,19 +117,19 @@ export class FinanzasService {
   });
   mesActual$ = this.mesSubject.asObservable();
 
+  entradas$: Observable<EntradaFinanciera[]> = this.mesActual$.pipe(
+    switchMap(({ mes, anio }) => {
+      const ref = collection(this.firestore, 'entradas');
+      const q = query(ref, where('mes', '==', mes), where('anio', '==', anio));
+      return collectionData(q, { idField: 'id' }) as Observable<EntradaFinanciera[]>;
+    })
+  );
+
   constructor(private firestore: Firestore) {
     const storedProfile = localStorage.getItem(PROFILE_KEY);
     if (storedProfile && PROFILES.includes(storedProfile)) {
       this.activeProfile = storedProfile;
     }
-    this.actualizarQuery();
-  }
-
-  private actualizarQuery(): void {
-    const { mes, anio } = this.mesSubject.getValue();
-    const ref = collection(this.firestore, 'entradas');
-    const q = query(ref, where('mes', '==', mes), where('anio', '==', anio));
-    this.entradas$ = collectionData(q, { idField: 'id' }) as Observable<EntradaFinanciera[]>;
   }
 
   getMesActual(): { mes: number; anio: number } {
@@ -141,7 +140,6 @@ export class FinanzasService {
     const { mes, anio } = this.mesSubject.getValue();
     const fecha = new Date(anio, mes - 1 + delta, 1);
     this.mesSubject.next({ mes: fecha.getMonth() + 1, anio: fecha.getFullYear() });
-    this.actualizarQuery();
   }
 
   getProfiles(): string[] {

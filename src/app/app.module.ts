@@ -10,6 +10,8 @@ import { EntryComponent } from './entry.component';
 import { VisualizationComponent } from './visualization.component';
 import { LoginComponent } from './login.component';
 import { TotalesComponent } from './totales.component';
+import { CobranzasComponent } from './cobranzas.component';
+import { EventosComponent } from './eventos.component';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
 import { environment } from '../environments/environment';
@@ -17,7 +19,7 @@ import { environment } from '../environments/environment';
 registerLocaleData(localeEsCL);
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

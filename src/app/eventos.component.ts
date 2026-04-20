@@ -1,0 +1,196 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  Firestore, collection, collectionData,
+  addDoc, updateDoc, deleteDoc, doc, deleteField,
+} from '@angular/fire/firestore';
+import { FinanzasService } from './finanzas.service';
+import { Subscription } from 'rxjs';
+
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DIAS  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+export interface Evento {
+  id?: string;
+  titulo: string;
+  fechaInicio: string; // YYYY-MM-DD
+  fechaFin?: string;   // YYYY-MM-DD (opcional, eventos de varios días)
+  tipo: 'Personal' | 'Compartido';
+  persona: string;     // perfil que lo creó
+}
+
+@Component({
+  selector: 'app-eventos',
+  templateUrl: './eventos.component.html',
+  styleUrls: ['./eventos.component.scss'],
+})
+export class EventosComponent implements OnInit, OnDestroy {
+  allEventos: Evento[] = [];
+  showPasados = false;
+
+  // ── Modal agregar / editar ────────────────────────────────
+  showModal = false;
+  editingId: string | null = null;
+  form: {
+    titulo: string;
+    fechaInicio: string;
+    fechaFin: string;
+    tipo: 'Personal' | 'Compartido';
+    persona: string;
+  } = this.emptyForm();
+
+  // ── Modal eliminar ────────────────────────────────────────
+  showDeleteModal = false;
+  deleteTarget: { id: string; titulo: string } | null = null;
+
+  private sub: Subscription = new Subscription();
+
+  constructor(
+    private firestore: Firestore,
+    public finanzasService: FinanzasService,
+  ) {}
+
+  ngOnInit(): void {
+    const ref = collection(this.firestore, 'eventos');
+    this.sub.add(
+      (collectionData(ref, { idField: 'id' }) as any).subscribe((data: Evento[]) => {
+        this.allEventos = data;
+      })
+    );
+  }
+
+  ngOnDestroy(): void { this.sub.unsubscribe(); }
+
+  get activeProfile(): string { return this.finanzasService.getActiveProfile(); }
+
+  private get hoy(): string {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  private esVisible(e: Evento): boolean {
+    return e.tipo === 'Compartido' || e.persona === this.activeProfile;
+  }
+
+  get eventosFiltrados(): Evento[] {
+    const hoy = this.hoy;
+    return this.allEventos
+      .filter(e => this.esVisible(e) && (e.fechaFin ?? e.fechaInicio) >= hoy)
+      .sort((a, b) => a.fechaInicio.localeCompare(b.fechaInicio));
+  }
+
+  get eventosVencidos(): Evento[] {
+    const hoy = this.hoy;
+    return this.allEventos
+      .filter(e => this.esVisible(e) && (e.fechaFin ?? e.fechaInicio) < hoy)
+      .sort((a, b) => b.fechaInicio.localeCompare(a.fechaInicio));
+  }
+
+  formatFecha(fechaInicio: string, fechaFin?: string): string {
+    const d1 = new Date(fechaInicio + 'T12:00:00');
+    const finEfectivo = fechaFin && fechaFin !== fechaInicio && fechaFin !== '' ? fechaFin : null;
+    if (!finEfectivo) {
+      return `${DIAS[d1.getDay()]} ${d1.getDate()} de ${MESES[d1.getMonth()]} ${d1.getFullYear()}`;
+    }
+    const d2 = new Date(finEfectivo + 'T12:00:00');
+    if (d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear()) {
+      return `${d1.getDate()} al ${d2.getDate()} de ${MESES[d1.getMonth()]} ${d1.getFullYear()}`;
+    }
+    return `${d1.getDate()} de ${MESES[d1.getMonth()]} al ${d2.getDate()} de ${MESES[d2.getMonth()]} ${d2.getFullYear()}`;
+  }
+
+  diasRestantes(fechaInicio: string): number {
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const d   = new Date(fechaInicio + 'T12:00:00'); d.setHours(0, 0, 0, 0);
+    return Math.ceil((d.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
+  }
+
+  cardClass(evento: Evento): string {
+    const dias = this.diasRestantes(evento.fechaInicio);
+    if (dias <= 0)  return 'bg-red-50 border-red-200';
+    if (dias <= 7)  return 'bg-amber-50 border-amber-200';
+    if (dias <= 30) return 'bg-sky-50 border-sky-200';
+    return 'bg-teal-50 border-teal-200';
+  }
+
+  badge(evento: Evento): { text: string; cls: string } {
+    const dias = this.diasRestantes(evento.fechaInicio);
+    if (dias < 0)  return { text: 'Pasado',  cls: 'bg-slate-200 text-slate-600' };
+    if (dias === 0) return { text: '¡Hoy!',  cls: 'bg-red-500 text-white' };
+    if (dias === 1) return { text: 'Mañana', cls: 'bg-orange-500 text-white' };
+    if (dias <= 7)  return { text: `En ${dias} días`, cls: 'bg-amber-500 text-white' };
+    if (dias <= 30) return { text: `En ${dias} días`, cls: 'bg-sky-500 text-white' };
+    return { text: `En ${dias} días`, cls: 'bg-teal-500 text-white' };
+  }
+
+  // ── CRUD ──────────────────────────────────────────────────
+
+  private emptyForm() {
+    const d = new Date();
+    const fecha = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    return { titulo: '', fechaInicio: fecha, fechaFin: '', tipo: 'Compartido' as 'Compartido', persona: this.activeProfile };
+  }
+
+  openAddModal(): void {
+    this.editingId = null;
+    this.form = this.emptyForm();
+    this.showModal = true;
+  }
+
+  openEditModal(evento: Evento): void {
+    this.editingId = evento.id ?? null;
+    this.form = {
+      titulo: evento.titulo,
+      fechaInicio: evento.fechaInicio,
+      fechaFin: evento.fechaFin ?? '',
+      tipo: evento.tipo,
+      persona: evento.persona,
+    };
+    this.showModal = true;
+  }
+
+  async saveModal(): Promise<void> {
+    if (!this.form.titulo.trim() || !this.form.fechaInicio) return;
+
+    const tieneFinDiferente = this.form.fechaFin &&
+      this.form.fechaFin !== '' &&
+      this.form.fechaFin !== this.form.fechaInicio;
+
+    if (this.editingId) {
+      const data: any = {
+        titulo: this.form.titulo.trim(),
+        fechaInicio: this.form.fechaInicio,
+        tipo: this.form.tipo,
+        persona: this.form.persona,
+        fechaFin: tieneFinDiferente ? this.form.fechaFin : deleteField(),
+      };
+      await updateDoc(doc(this.firestore, 'eventos', this.editingId), data);
+    } else {
+      const data: any = {
+        titulo: this.form.titulo.trim(),
+        fechaInicio: this.form.fechaInicio,
+        tipo: this.form.tipo,
+        persona: this.activeProfile,
+      };
+      if (tieneFinDiferente) data.fechaFin = this.form.fechaFin;
+      await addDoc(collection(this.firestore, 'eventos'), data);
+    }
+    this.showModal = false;
+  }
+
+  confirmDelete(evento: Evento): void {
+    this.deleteTarget = { id: evento.id!, titulo: evento.titulo };
+    this.showDeleteModal = true;
+  }
+
+  async doDelete(): Promise<void> {
+    if (!this.deleteTarget) return;
+    await deleteDoc(doc(this.firestore, 'eventos', this.deleteTarget.id));
+    this.showDeleteModal = false;
+    this.deleteTarget = null;
+  }
+
+  cancelDelete(): void {
+    this.showDeleteModal = false;
+    this.deleteTarget = null;
+  }
+}

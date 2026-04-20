@@ -11,8 +11,8 @@ const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto'
 })
 export class VisualizationComponent implements OnInit, OnDestroy {
   filterType: 'Gasto' | 'Ingreso' | 'Compartido' = 'Gasto';
-  sortBy: 'descripcion' | 'montoMensual' | 'estado' = 'descripcion';
-  sortDir: 'asc' | 'desc' = 'asc';
+  sortBy: 'descripcion' | 'montoMensual' | 'estado' = 'estado';
+  sortDir: 'asc' | 'desc' = 'desc';
   editingId: string | null = null;
   editBuffer: { descripcion: string; montoMensual: number; fuente: string; nota: string } = { descripcion: '', montoMensual: 0, fuente: '', nota: '' };
 
@@ -98,6 +98,16 @@ export class VisualizationComponent implements OnInit, OnDestroy {
         }
         return e;
       });
+    } else if (this.filterType === 'Ingreso') {
+      // Ingresos propios + cobros que yo hice al otro (me los debe = es un ingreso mío)
+      const ingresos = this.allEntradas.filter(
+        e => e.tipo === 'Ingreso' && e.persona === this.activeProfile
+      );
+      const cobrosQueHice = this.allEntradas.filter(
+        e => e.tipo === 'Gasto' && e.categoria === 'Cobros' &&
+             e.persona !== this.activeProfile && e.fuente === this.activeProfile
+      ).map(e => ({ ...e, tipo: 'Ingreso' as const, fuente: e.persona.split(' ')[0] }));
+      base = [...ingresos, ...cobrosQueHice];
     } else {
       base = this.allEntradas.filter(e => e.tipo === this.filterType && e.persona === this.activeProfile);
     }
@@ -123,6 +133,27 @@ export class VisualizationComponent implements OnInit, OnDestroy {
 
   get tieneEntradas(): boolean {
     return this.allEntradas.some((e) => e.persona === this.activeProfile);
+  }
+
+  get esMesActual(): boolean {
+    const hoy = new Date();
+    return this.mes === hoy.getMonth() + 1 && this.anio === hoy.getFullYear();
+  }
+
+  get totalPendiente(): number {
+    return this.filteredEntradas
+      .filter(e => e.estado === 'Pendiente')
+      .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+  }
+
+  get totalPagado(): number {
+    return this.filteredEntradas
+      .filter(e => e.estado === 'Pagado')
+      .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+  }
+
+  get totalGeneral(): number {
+    return this.totalPendiente + this.totalPagado;
   }
 
   navegarMes(delta: number): void {

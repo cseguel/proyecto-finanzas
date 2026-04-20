@@ -22,6 +22,8 @@ export class AppComponent implements OnInit {
   get pageTitle(): string {
     const url = this.router.url.split('?')[0];
     if (url.startsWith('/totales')) return 'Totales';
+    if (url.startsWith('/cobranzas')) return 'Mis cobranzas';
+    if (url.startsWith('/eventos')) return 'Eventos';
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
     return 'Mis finanzas';
   }
