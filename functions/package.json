@@ -1,7 +1,7 @@
 {
   "name": "functions",
   "description": "Cloud Functions - Notificaciones de eventos",
-  "engines": { "node": "18" },
+  "engines": { "node": "20" },
   "main": "index.js",
   "scripts": {
     "deploy": "firebase deploy --only functions",
