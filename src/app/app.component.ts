@@ -12,6 +12,7 @@ import { NotificationService } from './notification.service';
 export class AppComponent implements OnInit {
   menuOpen = false;
   profileMenuOpen = false;
+  perfumesSubmenuOpen = false;
   customPhotoUrl = '';
   darkMode = false;
 
@@ -27,6 +28,9 @@ export class AppComponent implements OnInit {
     if (url.startsWith('/totales')) return 'Totales';
     if (url.startsWith('/cobranzas')) return 'Mis cobranzas';
     if (url.startsWith('/eventos')) return 'Eventos';
+    if (url.startsWith('/perfumes/pedidos')) return 'Ingresar Pedido';
+    if (url.startsWith('/perfumes/buscar')) return 'Buscar Perfume';
+    if (url.startsWith('/perfumes')) return 'Perfumes';
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
     return 'Mis finanzas';
   }
@@ -68,6 +72,7 @@ export class AppComponent implements OnInit {
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) this.profileMenuOpen = false;
+    if (!this.menuOpen) this.perfumesSubmenuOpen = false;
   }
 
   toggleDarkMode(): void {
@@ -82,6 +87,7 @@ export class AppComponent implements OnInit {
 
   closeMenu(): void {
     this.menuOpen = false;
+    this.perfumesSubmenuOpen = false;
   }
 
   toggleProfileMenu(): void {
