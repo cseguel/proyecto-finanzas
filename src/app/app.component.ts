@@ -2,6 +2,7 @@ import { Component, OnInit, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
+import { NotificationService } from './notification.service';
 
 @Component({
   selector: 'app-root',
@@ -17,6 +18,7 @@ export class AppComponent implements OnInit {
     public finanzasService: FinanzasService,
     public authService: AuthService,
     public router: Router,
+    private notificationService: NotificationService,
   ) {}
 
   get pageTitle(): string {
@@ -36,6 +38,8 @@ export class AppComponent implements OnInit {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
           if (perfil) this.finanzasService.setActiveProfile(perfil);
           this.customPhotoUrl = localStorage.getItem(`finanzas-photo-${usuario}`) ?? '';
+          // Escuchar notificaciones en primer plano
+          this.notificationService.escucharForeground();
         }
       } else {
         this.customPhotoUrl = '';

@@ -4,6 +4,7 @@ import {
   addDoc, updateDoc, deleteDoc, doc, deleteField,
 } from '@angular/fire/firestore';
 import { FinanzasService } from './finanzas.service';
+import { NotificationService } from './notification.service';
 import { Subscription } from 'rxjs';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -26,6 +27,8 @@ export interface Evento {
 export class EventosComponent implements OnInit, OnDestroy {
   allEventos: Evento[] = [];
   showPasados = false;
+  notificacionesActivas = false;
+  cargandoNotif = false;
 
   // ── Modal agregar / editar ────────────────────────────────
   showModal = false;
@@ -47,6 +50,7 @@ export class EventosComponent implements OnInit, OnDestroy {
   constructor(
     private firestore: Firestore,
     public finanzasService: FinanzasService,
+    private notificationService: NotificationService,
   ) {}
 
   ngOnInit(): void {
@@ -56,9 +60,29 @@ export class EventosComponent implements OnInit, OnDestroy {
         this.allEventos = data;
       })
     );
+    // Verificar si las notificaciones están activas
+    this.notificationService.estaActivo(this.activeProfile).then(v => {
+      this.notificacionesActivas = v;
+    });
   }
 
   ngOnDestroy(): void { this.sub.unsubscribe(); }
+
+  async toggleNotificaciones(): Promise<void> {
+    if (this.cargandoNotif) return;
+    this.cargandoNotif = true;
+    try {
+      if (this.notificacionesActivas) {
+        await this.notificationService.desactivar(this.activeProfile);
+        this.notificacionesActivas = false;
+      } else {
+        const ok = await this.notificationService.activar(this.activeProfile);
+        this.notificacionesActivas = ok;
+      }
+    } finally {
+      this.cargandoNotif = false;
+    }
+  }
 
   get activeProfile(): string { return this.finanzasService.getActiveProfile(); }
 

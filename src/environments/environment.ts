@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  vapidKey: 'BCD7dzdX9-EwnRxj-tQ3E3kXpuzsrw0ZEbHVmmCnEN5jN-PE77Ljte0wy3E3_Dds2HOhnDZLGCtJATFhiw9T_sc',
   firebase: {
     apiKey: "AIzaSyCAwEQXcUqJQKrDgMeHAyxDUvvEal1kZ7w",
     authDomain: "finanzas-c18fd.firebaseapp.com",
