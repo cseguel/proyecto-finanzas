@@ -20,6 +20,7 @@ export interface EntradaFinanciera {
   descripcion: string;
   fuente?: string;
   cuota?: string;
+  nota?: string;
   montoTotal?: number;
   montoMensual?: number;
   monto: number;
@@ -41,6 +42,7 @@ const DEFAULT_ENTRIES_CARLOS: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] =
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'Estacionamiento Stgo', montoMensual: 75000, monto: 75000, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'Tag', montoMensual: 190000, monto: 190000, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'GPS JAC', montoMensual: 30000, monto: 30000, estado: 'Pendiente' },
+  { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'Seguro JAC', montoMensual: 40000, monto: 40000, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'Gastos Comunes', montoMensual: 114259, monto: 114259, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'CAE', cuota: '105 de 180', montoTotal: 76000, montoMensual: 76000, monto: 76000, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'Aguas Andinas', montoMensual: 7850, monto: 7850, estado: 'Pendiente' },
@@ -67,15 +69,21 @@ const DEFAULT_ENTRIES_CARLOS: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] =
   { tipo: 'Ingreso', persona: 'Carlos Seguel', categoria: 'Ingreso', fuente: 'Sra Patricia', descripcion: 'Supermercado', montoMensual: 200000, monto: 200000, estado: 'Pendiente' },
 ];
 
-const DEFAULT_ENTRIES_COMPARTIDOS: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] = [
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Arriendo Depto Stgo', montoMensual: 143682, monto: 143682, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Estacionamiento Stgo', montoMensual: 26341, monto: 26341, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Gastos Comunes', montoMensual: 39000, monto: 39000, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'ENEL', montoMensual: 9538, monto: 9538, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Aguas Andinas', montoMensual: 2668, monto: 2668, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Movistar Hogar', montoMensual: 10444, monto: 10444, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Seguro JAC', montoMensual: 13684, monto: 13684, estado: 'Pendiente' },
-  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'GPS JAC', montoMensual: 5130, monto: 5130, estado: 'Pendiente' },
+// Entradas de Katherine en sección Juntos: su porcentaje de los gastos compartidos (34.21% del arriendo de Carlos)
+const DEFAULT_ENTRIES_COMPARTIDOS_KATHY: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] = [
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'Arriendo Depto Stgo', montoMensual: 143682, monto: 143682, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'Estacionamiento Stgo', montoMensual: 26341, monto: 26341, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'Gastos Comunes', montoMensual: 39000, monto: 39000, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'ENEL', montoMensual: 9538, monto: 9538, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'Aguas Andinas', montoMensual: 2668, monto: 2668, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'Movistar Hogar', montoMensual: 10444, monto: 10444, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'Seguro JAC', montoMensual: 13684, monto: 13684, estado: 'Pendiente' },
+  { tipo: 'Compartido', persona: 'Katherine San Cristobal', categoria: 'Compartido', descripcion: 'GPS JAC', montoMensual: 5130, monto: 5130, estado: 'Pendiente' },
+];
+
+// Entradas de Carlos en sección Juntos: lo que resta del arriendo tras el aporte de Katherine (65.79%)
+const DEFAULT_ENTRIES_COMPARTIDOS_CARLOS: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] = [
+  { tipo: 'Compartido', persona: 'Carlos Seguel', categoria: 'Compartido', descripcion: 'Arriendo Depto Stgo', montoMensual: 276318, monto: 276318, estado: 'Pendiente' },
 ];
 
 const DEFAULT_ENTRIES_KATHY: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] = [
@@ -202,9 +210,22 @@ export class FinanzasService {
   async seedCompartidosMesActual(): Promise<void> {
     const { mes, anio } = this.mesSubject.getValue();
     const ref = collection(this.firestore, 'entradas');
-    for (const entrada of DEFAULT_ENTRIES_COMPARTIDOS) {
-      await addDoc(ref, this.cleanEntry({ ...entrada, mes, anio }));
+    const todas = [
+      ...DEFAULT_ENTRIES_COMPARTIDOS_KATHY.map(e => ({ ...e, mes, anio })),
+      ...DEFAULT_ENTRIES_COMPARTIDOS_CARLOS.map(e => ({ ...e, mes, anio })),
+    ];
+    for (const entrada of todas) {
+      await addDoc(ref, this.cleanEntry(entrada));
     }
+  }
+
+  async getEntradasMes(mes: number, anio: number): Promise<EntradaFinanciera[]> {
+    const ref = collection(this.firestore, 'entradas');
+    const q = query(ref, where('mes', '==', mes), where('anio', '==', anio));
+    return new Promise<EntradaFinanciera[]>((resolve) => {
+      const sub = (collectionData(q, { idField: 'id' }) as Observable<EntradaFinanciera[]>)
+        .subscribe((data) => { resolve(data); sub.unsubscribe(); });
+    });
   }
 
   private cleanEntry(obj: any): any {

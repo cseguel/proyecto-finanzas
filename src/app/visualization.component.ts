@@ -14,9 +14,10 @@ export class VisualizationComponent implements OnInit, OnDestroy {
   sortBy: 'descripcion' | 'montoMensual' | 'estado' = 'descripcion';
   sortDir: 'asc' | 'desc' = 'asc';
   editingId: string | null = null;
-  editBuffer: { descripcion: string; montoMensual: number; fuente: string } = { descripcion: '', montoMensual: 0, fuente: '' };
+  editBuffer: { descripcion: string; montoMensual: number; fuente: string; nota: string } = { descripcion: '', montoMensual: 0, fuente: '', nota: '' };
 
   showModal = false;
+  esCompartido = false;
   nuevaEntrada: any = this.emptyEntry();
 
   showDeleteModal = false;
@@ -78,9 +79,29 @@ export class VisualizationComponent implements OnInit, OnDestroy {
   }
 
   get filteredEntradas(): EntradaFinanciera[] {
-    const base = this.filterType === 'Compartido'
-      ? this.allEntradas.filter(e => e.tipo === 'Compartido')
-      : this.allEntradas.filter(e => e.tipo === this.filterType && e.persona === this.activeProfile);
+    let base: EntradaFinanciera[];
+
+    if (this.filterType === 'Compartido') {
+      base = this.allEntradas.filter(e => e.tipo === 'Compartido' && e.persona === this.activeProfile);
+
+      // Calcular todos los montos dinámicamente desde los gastos reales de Carlos (Katherine paga 34.21%)
+      base = base.map(e => {
+        const gastoCarlos = this.allEntradas.find(
+          g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion
+        );
+        if (gastoCarlos) {
+          const montoBase = gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0;
+          const calculado = this.activeProfile === 'Katherine San Cristobal'
+            ? Math.round(montoBase * 0.3421)
+            : montoBase - Math.round(montoBase * 0.3421);
+          return { ...e, montoMensual: calculado, monto: calculado };
+        }
+        return e;
+      });
+    } else {
+      base = this.allEntradas.filter(e => e.tipo === this.filterType && e.persona === this.activeProfile);
+    }
+
     return base.sort((a, b) => {
       let valA: string | number = '';
       let valB: string | number = '';
@@ -124,6 +145,10 @@ export class VisualizationComponent implements OnInit, OnDestroy {
     this.seedingCompartidos = false;
   }
 
+  trackByEntrada(_index: number, row: EntradaFinanciera): string {
+    return row.id;
+  }
+
   toggleEntryStatus(id: string, estado: 'Pendiente' | 'Pagado'): void {
     this.finanzasService.toggleEntryStatus(id, estado);
   }
@@ -134,6 +159,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
       descripcion: row.descripcion,
       montoMensual: row.montoMensual ?? row.monto,
       fuente: row.fuente ?? '',
+      nota: row.nota ?? '',
     };
   }
 
@@ -143,6 +169,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
       montoMensual: this.editBuffer.montoMensual,
       monto: this.editBuffer.montoMensual,
       fuente: this.editBuffer.fuente,
+      nota: this.editBuffer.nota || undefined,
     });
     this.editingId = null;
   }
@@ -176,8 +203,9 @@ export class VisualizationComponent implements OnInit, OnDestroy {
       categoria: 'Gasto',
       descripcion: '',
       fuente: '',
-      monto: 0,
-      montoMensual: 0,
+      nota: '',
+      monto: null,
+      montoMensual: null,
       estado: 'Pendiente',
       mes: new Date().getMonth() + 1,
       anio: new Date().getFullYear(),
@@ -186,6 +214,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
 
   openModal(): void {
     const { mes, anio } = this.finanzasService.getMesActual();
+    this.esCompartido = false;
     this.nuevaEntrada = {
       ...this.emptyEntry(),
       tipo: this.filterType,
@@ -199,14 +228,37 @@ export class VisualizationComponent implements OnInit, OnDestroy {
 
   closeModal(): void {
     this.showModal = false;
+    this.esCompartido = false;
   }
 
-  saveModal(): void {
-    if (!this.nuevaEntrada.descripcion || this.nuevaEntrada.monto <= 0) return;
-    this.finanzasService.addEntry({
+  get montoKathy(): number {
+    return Math.round((this.nuevaEntrada.monto ?? 0) * 0.3421);
+  }
+
+  get montoCarlosCompartido(): number {
+    return (this.nuevaEntrada.monto ?? 0) - this.montoKathy;
+  }
+
+  async saveModal(): Promise<void> {
+    if (!this.nuevaEntrada.descripcion || !this.nuevaEntrada.monto || this.nuevaEntrada.monto <= 0) return;
+    await this.finanzasService.addEntry({
       ...this.nuevaEntrada,
       montoMensual: this.nuevaEntrada.monto,
     });
+    if (this.esCompartido && this.nuevaEntrada.tipo === 'Gasto') {
+      const { mes, anio } = this.finanzasService.getMesActual();
+      const base = {
+        tipo: 'Compartido' as const,
+        categoria: 'Compartido',
+        descripcion: this.nuevaEntrada.descripcion,
+        estado: this.nuevaEntrada.estado,
+        mes,
+        anio,
+      };
+      await this.finanzasService.addEntry({ ...base, persona: 'Katherine San Cristobal', monto: this.montoKathy, montoMensual: this.montoKathy });
+      await this.finanzasService.addEntry({ ...base, persona: 'Carlos Seguel', monto: this.montoCarlosCompartido, montoMensual: this.montoCarlosCompartido });
+    }
     this.showModal = false;
+    this.esCompartido = false;
   }
 }

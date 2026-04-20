@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FinanzasService, EntradaFinanciera } from './finanzas.service';
 
+const KATHY_RATIO = 0.3421;
+
 @Component({
   selector: 'app-entry',
   templateUrl: './entry.component.html',
@@ -8,7 +10,8 @@ import { FinanzasService, EntradaFinanciera } from './finanzas.service';
 })
 export class EntryComponent implements OnInit {
   people: string[] = [];
-  tipos = ['Gasto', 'Ingreso', 'Compartido'];
+  tipos = ['Gasto', 'Ingreso'];
+  esCompartido = false;
 
   nuevaEntrada: EntradaFinanciera = {
     id: '',
@@ -29,17 +32,43 @@ export class EntryComponent implements OnInit {
     this.resetForm();
   }
 
-  addEntry(): void {
-    if (!this.nuevaEntrada.descripcion || this.nuevaEntrada.monto <= 0) {
+  get montoKathy(): number {
+    return Math.round((this.nuevaEntrada.montoMensual ?? this.nuevaEntrada.monto ?? 0) * KATHY_RATIO);
+  }
+
+  get montoCarlos(): number {
+    const base = this.nuevaEntrada.montoMensual ?? this.nuevaEntrada.monto ?? 0;
+    return base - this.montoKathy;
+  }
+
+  async addEntry(): Promise<void> {
+    if (!this.nuevaEntrada.descripcion || (this.nuevaEntrada.monto ?? 0) <= 0) {
       return;
     }
 
-    this.finanzasService.addEntry({ ...this.nuevaEntrada });
+    const entry = { ...this.nuevaEntrada, montoMensual: this.nuevaEntrada.monto };
+    await this.finanzasService.addEntry(entry);
+
+    if (this.esCompartido && this.nuevaEntrada.tipo === 'Gasto') {
+      const { mes, anio } = this.finanzasService.getMesActual();
+      const base: Omit<EntradaFinanciera, 'id' | 'persona' | 'monto' | 'montoMensual'> = {
+        tipo: 'Compartido',
+        categoria: 'Compartido',
+        descripcion: this.nuevaEntrada.descripcion,
+        estado: this.nuevaEntrada.estado,
+        mes,
+        anio,
+      };
+      await this.finanzasService.addEntry({ ...base, persona: 'Katherine San Cristobal', monto: this.montoKathy, montoMensual: this.montoKathy });
+      await this.finanzasService.addEntry({ ...base, persona: 'Carlos Seguel', monto: this.montoCarlos, montoMensual: this.montoCarlos });
+    }
+
     this.resetForm();
   }
 
   resetForm(): void {
     const { mes, anio } = this.finanzasService.getMesActual();
+    this.esCompartido = false;
     this.nuevaEntrada = {
       id: '',
       tipo: 'Gasto',

@@ -1,4 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
+import { Router } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 
@@ -15,7 +16,15 @@ export class AppComponent implements OnInit {
   constructor(
     public finanzasService: FinanzasService,
     public authService: AuthService,
+    public router: Router,
   ) {}
+
+  get pageTitle(): string {
+    const url = this.router.url.split('?')[0];
+    if (url.startsWith('/totales')) return 'Totales';
+    if (url.startsWith('/ingresar')) return 'Nuevo registro';
+    return 'Mis finanzas';
+  }
 
   ngOnInit(): void {
     this.authService.loggedIn$.subscribe(loggedIn => {
