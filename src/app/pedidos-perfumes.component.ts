@@ -115,6 +115,84 @@ export class PedidosPerfumesComponent implements OnInit {
     setTimeout(() => { this.sugerenciasIdx = null; }, 150);
   }
 
+  // ── Filtros y búsqueda ───────────────────────────────────────────────
+  filtroTexto = '';
+  filtroEstado = '';
+  mostrarTop = false;
+
+  pedidosFiltrados(lista: PedidoPerfume[]): PedidoPerfume[] {
+    return lista.filter(p => {
+      const t = this.filtroTexto.toLowerCase();
+      const textoOk = !t ||
+        p.clienta.toLowerCase().includes(t) ||
+        (p.items ?? []).some(i => i.perfume.toLowerCase().includes(t));
+      const estadoOk = !this.filtroEstado || p.estado === this.filtroEstado;
+      return textoOk && estadoOk;
+    });
+  }
+
+  filtrarPorClienta(nombre: string): void {
+    this.filtroTexto = nombre;
+    this.filtroEstado = '';
+  }
+
+  // ── Días en espera ───────────────────────────────────────────────────
+  diasEspera(fechaPedido: string): number {
+    const diff = Date.now() - new Date(fechaPedido + 'T12:00:00').getTime();
+    return Math.floor(diff / 86400000);
+  }
+
+  // ── Cambio rápido de estado ──────────────────────────────────────────
+  async cambiarEstado(p: PedidoPerfume, estado: PedidoPerfume['estado']): Promise<void> {
+    if (!p.id || p.estado === estado) return;
+    const prevEstado = p.estado;
+    await updateDoc(doc(this.firestore, 'pedidos_perfumes', p.id), { estado, updatedAt: serverTimestamp() });
+    if (estado === 'Pagado' && prevEstado !== 'Pagado') {
+      const items = p.items && p.items.length > 0
+        ? p.items
+        : (p.perfume ? [{ perfume: p.perfume, ml: p.ml, precio: p.precio, precioCompra: p.precioCompra, cantidad: p.cantidad ?? 1 }] : []);
+      const totalVenta = items.reduce((s, i) => s + (i.precio ?? 0) * (i.cantidad ?? 1), 0);
+      if (totalVenta > 0) {
+        const [y, m] = p.fechaPedido.split('-').map(Number);
+        await this.finanzasService.addEntry({
+          tipo: 'Ingreso', persona: 'Katherine San Cristobal', categoria: 'Perfumes',
+          descripcion: `Pedido perfumes - ${p.clienta}`,
+          monto: totalVenta, montoMensual: totalVenta, estado: 'Pagado', mes: m, anio: y,
+        });
+      }
+    }
+  }
+
+  // ── WhatsApp ─────────────────────────────────────────────────────────
+  abrirWhatsApp(p: PedidoPerfume): void {
+    const items = p.items && p.items.length > 0
+      ? p.items
+      : [{ perfume: p.perfume ?? '', ml: p.ml, cantidad: p.cantidad ?? 1 }];
+    const detalles = items
+      .map(i => `• ${i.perfume}${i.ml ? ` (${i.ml}ml)` : ''}${(i.cantidad ?? 1) > 1 ? ` x${i.cantidad}` : ''}`)
+      .join('\n');
+    const msg = `Hola ${p.clienta} 🌸, tu pedido está listo:\n${detalles}\n\n¡Cuando quieras coordinamos la entrega!`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // ── Top perfumes ─────────────────────────────────────────────────────
+  topPerfumes(lista: PedidoPerfume[]): { nombre: string; total: number }[] {
+    const conteo: Record<string, number> = {};
+    lista.forEach(p => {
+      const items = p.items && p.items.length > 0
+        ? p.items
+        : (p.perfume ? [{ perfume: p.perfume, cantidad: p.cantidad ?? 1 }] : []);
+      items.forEach(i => {
+        const k = i.perfume.trim();
+        conteo[k] = (conteo[k] ?? 0) + (i.cantidad ?? 1);
+      });
+    });
+    return Object.entries(conteo)
+      .map(([nombre, total]) => ({ nombre, total }))
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 5);
+  }
+
   private emptyFormData() {
     const hoy = new Date().toISOString().split('T')[0];
     return { clienta: '', fechaPedido: hoy, estado: 'Pendiente de compra' as PedidoPerfume['estado'], nota: '' };
