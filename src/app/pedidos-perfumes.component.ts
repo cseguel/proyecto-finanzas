@@ -71,7 +71,7 @@ export class PedidosPerfumesComponent implements OnInit {
       map(list => list.sort((a, b) => b.fechaPedido.localeCompare(a.fechaPedido)))
     );
     // Cargar catálogo de precios
-    this.http.get<CatalogoItem[]>('assets/precios-parfums.json').subscribe({
+    this.http.get<CatalogoItem[]>('/assets/precios-parfums.json').subscribe({
       next: data => this.catalogo = data,
       error: () => this.catalogo = [],
     });
@@ -86,6 +86,18 @@ export class PedidosPerfumesComponent implements OnInit {
   seleccionarProducto(idx: number, prod: CatalogoItem): void {
     this.formItems[idx].perfume = prod.nombre;
     this.formItems[idx].precioCompra = this.parsePrecio(prod.precio);
+
+    // Detectar ml en el nombre (ej: "100ML", "100 ML", "50ml")
+    const match = prod.nombre.match(/(\d+)\s*ml/i);
+    if (match) {
+      const ml = parseInt(match[1], 10);
+      const opcion = this.opcionesMl.find(o => o.ml === ml);
+      if (opcion) {
+        this.formItems[idx].ml = opcion.ml;
+        this.formItems[idx].precio = opcion.precio;
+      }
+    }
+
     this.sugerenciasIdx = null;
   }
 
