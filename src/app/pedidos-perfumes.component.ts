@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Firestore, collection, collectionData, addDoc, doc, updateDoc, deleteDoc, serverTimestamp } from '@angular/fire/firestore';
 import { query, where } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
@@ -28,6 +29,12 @@ export interface PedidoPerfume {
   nota?: string;
 }
 
+interface CatalogoItem {
+  nombre: string;
+  precio: string;
+  categoria: string;
+}
+
 const OPCIONES_ML = [
   { ml: 100, precio: 15000 },
   { ml: 50,  precio: 8500  },
@@ -51,7 +58,11 @@ export class PedidosPerfumesComponent implements OnInit {
   readonly estadoOpciones: Array<PedidoPerfume['estado']> = ['Pendiente de compra', 'Comprado', 'Entregado', 'Pagado'];
   private estadoOriginal: PedidoPerfume['estado'] | null = null;
 
-  constructor(private firestore: Firestore, private finanzasService: FinanzasService) {}
+  // Catálogo de precios
+  catalogo: CatalogoItem[] = [];
+  sugerenciasIdx: number | null = null;
+
+  constructor(private firestore: Firestore, private finanzasService: FinanzasService, private http: HttpClient) {}
 
   ngOnInit(): void {
     const col = collection(this.firestore, 'pedidos_perfumes');
@@ -59,6 +70,37 @@ export class PedidosPerfumesComponent implements OnInit {
     this.pedidos$ = (collectionData(q, { idField: 'id' }) as Observable<PedidoPerfume[]>).pipe(
       map(list => list.sort((a, b) => b.fechaPedido.localeCompare(a.fechaPedido)))
     );
+    // Cargar catálogo de precios
+    this.http.get<CatalogoItem[]>('assets/precios-parfums.json').subscribe({
+      next: data => this.catalogo = data,
+      error: () => this.catalogo = [],
+    });
+  }
+
+  getSugerencias(termino: string): CatalogoItem[] {
+    if (!termino || termino.trim().length < 2) return [];
+    const q = termino.toLowerCase();
+    return this.catalogo.filter(p => p.nombre.toLowerCase().includes(q)).slice(0, 8);
+  }
+
+  seleccionarProducto(idx: number, prod: CatalogoItem): void {
+    this.formItems[idx].perfume = prod.nombre;
+    this.formItems[idx].precioCompra = this.parsePrecio(prod.precio);
+    this.sugerenciasIdx = null;
+  }
+
+  private parsePrecio(s: string): number {
+    // Convierte "$15.900" → 15900
+    return parseInt(s.replace(/\$|\./g, '').trim(), 10) || 0;
+  }
+
+  onFocusPerfume(idx: number): void {
+    this.sugerenciasIdx = idx;
+  }
+
+  onBlurPerfume(): void {
+    // Pequeño delay para que mousedown en sugerencia se ejecute primero
+    setTimeout(() => { this.sugerenciasIdx = null; }, 150);
   }
 
   private emptyFormData() {

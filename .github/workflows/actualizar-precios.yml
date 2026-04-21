@@ -1,0 +1,54 @@
+name: Actualizar Catálogo de Precios
+
+on:
+  schedule:
+    # Todos los días a las 11:00 AM hora Chile (UTC-3 → 14:00 UTC)
+    - cron: '0 14 * * *'
+  workflow_dispatch: # permite ejecutarlo manualmente desde GitHub
+
+jobs:
+  scrape-y-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar dependencias del scraper (Puppeteer)
+        working-directory: scraper
+        run: npm install
+
+      - name: Ejecutar scraper de parfums.cl
+        working-directory: scraper
+        env:
+          PARFUMS_RUT: ${{ secrets.PARFUMS_RUT }}
+          PARFUMS_PASS: ${{ secrets.PARFUMS_PASS }}
+          CI: true
+        run: node scrape-precios.js
+
+      - name: Instalar dependencias de Angular
+        run: npm ci
+
+      - name: Build de producción
+        run: npm run build
+
+      - name: Deploy a Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}
+
+      - name: Commit del catálogo actualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/assets/precios-parfums.json
+          git diff --staged --quiet || git commit -m "chore: actualizar catálogo precios parfums.cl"
+          git push
