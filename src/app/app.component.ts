@@ -13,6 +13,7 @@ export class AppComponent implements OnInit {
   menuOpen = false;
   profileMenuOpen = false;
   perfumesSubmenuOpen = false;
+  finanzasSubmenuOpen = false;
   customPhotoUrl = '';
   darkMode = false;
 
@@ -32,6 +33,8 @@ export class AppComponent implements OnInit {
     if (url.startsWith('/perfumes/buscar')) return 'Buscar Perfume';
     if (url.startsWith('/perfumes')) return 'Perfumes';
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
+    if (url.startsWith('/estado-cuenta')) return 'Estado de cuenta';
+    if (url.startsWith('/home')) return 'Finanzas';
     return 'Mis finanzas';
   }
 
@@ -72,7 +75,10 @@ export class AppComponent implements OnInit {
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) this.profileMenuOpen = false;
-    if (!this.menuOpen) this.perfumesSubmenuOpen = false;
+    if (!this.menuOpen) {
+      this.perfumesSubmenuOpen = false;
+      this.finanzasSubmenuOpen = false;
+    }
   }
 
   toggleDarkMode(): void {
@@ -88,6 +94,7 @@ export class AppComponent implements OnInit {
   closeMenu(): void {
     this.menuOpen = false;
     this.perfumesSubmenuOpen = false;
+    this.finanzasSubmenuOpen = false;
   }
 
   toggleProfileMenu(): void {
