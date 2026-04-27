@@ -9,6 +9,8 @@ on:
 jobs:
   scrape-y-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout del repositorio
