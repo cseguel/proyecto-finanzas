@@ -132,14 +132,15 @@
             <div class="flex items-center gap-2 flex-wrap">
               <button type="button" (click)="filtrarPorClienta(p.clienta)"
                 class="font-semibold text-slate-800 dark:text-slate-100 hover:text-violet-600 transition text-left">{{ p.clienta }}</button>
-              <span [class]="'rounded-full px-2 py-0.5 text-xs font-semibold ' +
-                (p.estado === 'Pagado'           ? 'bg-violet-100 text-violet-700' :
-                 p.estado === 'Entregado'        ? 'bg-emerald-100 text-emerald-700' :
-                 p.estado === 'Comprado'         ? 'bg-blue-100 text-blue-700' :
-                                                  'bg-amber-100 text-amber-700')">
-                {{ p.estado }}
+              <span *ngFor="let e of getEstados(p)"
+                [class]="'rounded-full px-2 py-0.5 text-xs font-semibold ' +
+                (e === 'Pagado'           ? 'bg-violet-100 text-violet-700' :
+                 e === 'Entregado'        ? 'bg-emerald-100 text-emerald-700' :
+                 e === 'Comprado'         ? 'bg-blue-100 text-blue-700' :
+                                           'bg-amber-100 text-amber-700')">
+                {{ e }}
               </span>
-              <span *ngIf="p.estado === 'Pendiente de compra' && diasEspera(p.fechaPedido) >= 3"
+              <span *ngIf="hasEstadoP(p, 'Pendiente de compra') && diasEspera(p.fechaPedido) >= 3"
                 class="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-600">
                 {{ diasEspera(p.fechaPedido) }}d esperando
               </span>
@@ -216,7 +217,7 @@
         <div *ngIf="confirmandoEliminarId !== p.id" class="mt-2 flex flex-wrap gap-1.5">
           <button *ngFor="let e of estadoOpciones" type="button" (click)="cambiarEstado(p, e)"
             [class]="'rounded-full px-2.5 py-1 text-[11px] font-semibold border transition ' +
-              (p.estado === e
+              (hasEstadoP(p, e)
                 ? (e === 'Pagado'     ? 'bg-violet-500 text-white border-violet-500' :
                    e === 'Entregado'  ? 'bg-emerald-500 text-white border-emerald-500' :
                    e === 'Comprado'   ? 'bg-blue-500 text-white border-blue-500' :
@@ -236,10 +237,10 @@
 <div *ngIf="modalAbierto"
   class="fixed inset-0 z-50 flex items-end justify-center bg-black/40 px-4 pb-0 sm:items-center"
   (click)="closeModal()">
-  <div class="w-full max-w-md rounded-t-3xl bg-white pb-8 pt-6 px-6 shadow-2xl sm:rounded-3xl dark:bg-slate-800"
+  <div class="w-full max-w-md rounded-t-3xl bg-white pb-8 pt-6 px-6 shadow-2xl sm:rounded-3xl dark:bg-slate-800 flex flex-col max-h-[90dvh] sm:max-h-[85vh]"
     (click)="$event.stopPropagation()">
 
-    <div class="mb-5 flex items-center justify-between">
+    <div class="mb-5 flex items-center justify-between shrink-0">
       <h2 class="text-base font-bold text-slate-800 dark:text-slate-100">
         {{ editandoId ? 'Editar pedido' : 'Nuevo pedido' }}
       </h2>
@@ -250,7 +251,7 @@
       </button>
     </div>
 
-    <div class="space-y-3">
+    <div class="overflow-y-auto flex-1 space-y-3 pr-1">
 
       <!-- Clienta -->
       <div>
@@ -343,9 +344,9 @@
         <label class="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">Estado</label>
         <div class="grid grid-cols-2 gap-2">
           <button *ngFor="let e of estadoOpciones" type="button"
-            (click)="formData.estado = e"
+            (click)="toggleFormEstado(e)"
             [class]="'rounded-xl py-2 text-xs font-semibold transition border ' +
-              (formData.estado === e
+              (hasFormEstado(e)
                 ? (e === 'Pagado'           ? 'bg-violet-500 text-white border-violet-500' :
                    e === 'Entregado'        ? 'bg-emerald-500 text-white border-emerald-500' :
                    e === 'Comprado'         ? 'bg-blue-500 text-white border-blue-500' :
@@ -367,7 +368,7 @@
 
     <button (click)="save()"
       [disabled]="formInvalido"
-      class="mt-5 w-full rounded-xl bg-violet-500 py-3 text-sm font-bold text-white shadow hover:bg-violet-600 transition disabled:opacity-40">
+      class="mt-5 shrink-0 w-full rounded-xl bg-violet-500 py-3 text-sm font-bold text-white shadow hover:bg-violet-600 transition disabled:opacity-40">
       {{ editandoId ? 'Guardar cambios' : 'Registrar pedido' }}
     </button>
 

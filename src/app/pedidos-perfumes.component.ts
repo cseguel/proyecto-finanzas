@@ -25,7 +25,7 @@ export interface PedidoPerfume {
   precio?: number | null;
   precioCompra?: number | null;
   fechaPedido: string;
-  estado: 'Pendiente de compra' | 'Comprado' | 'Entregado' | 'Pagado';
+  estado: string | string[];
   nota?: string;
 }
 
@@ -56,7 +56,8 @@ export class PedidosPerfumesComponent implements OnInit {
   formItems: ItemPedido[] = [this.emptyItem()];
   readonly opcionesMl = OPCIONES_ML;
   readonly estadoOpciones: Array<PedidoPerfume['estado']> = ['Pendiente de compra', 'Comprado', 'Entregado', 'Pagado'];
-  private estadoOriginal: PedidoPerfume['estado'] | null = null;
+  private estadoOriginal: string | string[] | null = null;
+  formEstados: string[] = ['Pendiente de compra'];
 
   // Catálogo de precios
   catalogo: CatalogoItem[] = [];
@@ -126,7 +127,7 @@ export class PedidosPerfumesComponent implements OnInit {
       const textoOk = !t ||
         p.clienta.toLowerCase().includes(t) ||
         (p.items ?? []).some(i => i.perfume.toLowerCase().includes(t));
-      const estadoOk = !this.filtroEstado || p.estado === this.filtroEstado;
+      const estadoOk = !this.filtroEstado || this.getEstados(p).includes(this.filtroEstado);
       return textoOk && estadoOk;
     });
   }
@@ -142,12 +143,43 @@ export class PedidosPerfumesComponent implements OnInit {
     return Math.floor(diff / 86400000);
   }
 
+  // ── Helpers de estado (soporte array o string) ─────────────────────
+  getEstados(p: PedidoPerfume): string[] {
+    if (Array.isArray(p.estado)) return p.estado;
+    return p.estado ? [p.estado as string] : [];
+  }
+
+  hasEstadoP(p: PedidoPerfume, e: string): boolean {
+    return this.getEstados(p).includes(e);
+  }
+
+  hasFormEstado(e: string): boolean {
+    return this.formEstados.includes(e);
+  }
+
+  toggleFormEstado(e: string): void {
+    const idx = this.formEstados.indexOf(e);
+    if (idx >= 0) {
+      if (this.formEstados.length > 1) this.formEstados.splice(idx, 1);
+    } else {
+      this.formEstados.push(e);
+    }
+  }
+
   // ── Cambio rápido de estado ──────────────────────────────────────────
-  async cambiarEstado(p: PedidoPerfume, estado: PedidoPerfume['estado']): Promise<void> {
-    if (!p.id || p.estado === estado) return;
-    const prevEstado = p.estado;
-    await updateDoc(doc(this.firestore, 'pedidos_perfumes', p.id), { estado, updatedAt: serverTimestamp() });
-    if (estado === 'Pagado' && prevEstado !== 'Pagado') {
+  async cambiarEstado(p: PedidoPerfume, estado: string): Promise<void> {
+    if (!p.id) return;
+    const current = this.getEstados(p);
+    let newEstados: string[];
+    if (current.includes(estado)) {
+      newEstados = current.filter(e => e !== estado);
+      if (newEstados.length === 0) newEstados = ['Pendiente de compra'];
+    } else {
+      newEstados = [...current, estado];
+    }
+    const nuevoEstado = newEstados.length === 1 ? newEstados[0] : newEstados;
+    await updateDoc(doc(this.firestore, 'pedidos_perfumes', p.id), { estado: nuevoEstado, updatedAt: serverTimestamp() });
+    if (!current.includes('Pagado') && newEstados.includes('Pagado')) {
       const items = p.items && p.items.length > 0
         ? p.items
         : (p.perfume ? [{ perfume: p.perfume, ml: p.ml, precio: p.precio, precioCompra: p.precioCompra, cantidad: p.cantidad ?? 1 }] : []);
@@ -167,11 +199,15 @@ export class PedidosPerfumesComponent implements OnInit {
   abrirWhatsApp(p: PedidoPerfume): void {
     const items = p.items && p.items.length > 0
       ? p.items
-      : [{ perfume: p.perfume ?? '', ml: p.ml, cantidad: p.cantidad ?? 1 }];
+      : [{ perfume: p.perfume ?? '', ml: p.ml, precio: p.precio, cantidad: p.cantidad ?? 1 }];
     const detalles = items
       .map(i => `• ${i.perfume}${i.ml ? ` (${i.ml}ml)` : ''}${(i.cantidad ?? 1) > 1 ? ` x${i.cantidad}` : ''}`)
       .join('\n');
-    const msg = `Hola ${p.clienta} 🌸, tu pedido está listo:\n${detalles}\n\n¡Cuando quieras coordinamos la entrega!`;
+    const total = items.reduce((s, i) => s + (i.precio ?? 0) * (i.cantidad ?? 1), 0);
+    const totalStr = total > 0
+      ? `\n\n💰 *Total a cancelar: ${total.toLocaleString('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 })}*`
+      : '';
+    const msg = `Hola ${p.clienta} 🌸, tu pedido está listo:\n${detalles}${totalStr}\n\n¡Cuando quieras coordinamos la entrega!`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
@@ -206,6 +242,7 @@ export class PedidosPerfumesComponent implements OnInit {
     this.editandoId = null;
     this.estadoOriginal = null;
     this.formData = this.emptyFormData();
+    this.formEstados = ['Pendiente de compra'];
     this.formItems = [this.emptyItem()];
     this.modalAbierto = true;
   }
@@ -213,7 +250,8 @@ export class PedidosPerfumesComponent implements OnInit {
   openEdit(p: PedidoPerfume): void {
     this.editandoId = p.id ?? null;
     this.estadoOriginal = p.estado;
-    this.formData = { clienta: p.clienta, fechaPedido: p.fechaPedido, estado: p.estado, nota: p.nota ?? '' };
+    this.formEstados = Array.isArray(p.estado) ? [...p.estado] : (p.estado ? [p.estado as string] : ['Pendiente de compra']);
+    this.formData = { clienta: p.clienta, fechaPedido: p.fechaPedido, estado: this.formEstados[0] as any, nota: p.nota ?? '' };
     if (p.items && p.items.length > 0) {
       this.formItems = p.items.map(i => ({ ...i, cantidad: i.cantidad ?? 1 }));
     } else {
@@ -251,7 +289,7 @@ export class PedidosPerfumesComponent implements OnInit {
       clienta: this.formData.clienta.trim(),
       items,
       fechaPedido: this.formData.fechaPedido,
-      estado: this.formData.estado,
+      estado: this.formEstados.length === 1 ? this.formEstados[0] : [...this.formEstados],
       persona: 'Katherine San Cristobal',
       nota: this.formData.nota?.trim() ?? '',
       updatedAt: serverTimestamp(),
@@ -265,7 +303,8 @@ export class PedidosPerfumesComponent implements OnInit {
     }
 
     // Si se marcó como Pagado por primera vez, crear ingreso automático
-    const esPrimerPago = this.formData.estado === 'Pagado' && this.estadoOriginal !== 'Pagado';
+    const estadoAnteriorArr = Array.isArray(this.estadoOriginal) ? this.estadoOriginal : (this.estadoOriginal ? [this.estadoOriginal as string] : []);
+    const esPrimerPago = this.formEstados.includes('Pagado') && !estadoAnteriorArr.includes('Pagado');
     if (esPrimerPago) {
       const totalVenta = items.reduce((s, i) => s + (i.precio ?? 0) * (i.cantidad ?? 1), 0);
       if (totalVenta > 0) {
@@ -308,7 +347,7 @@ export class PedidosPerfumesComponent implements OnInit {
   }
 
   countEstado(lista: PedidoPerfume[], estado: string): number {
-    return lista.filter(p => p.estado === estado).length;
+    return lista.filter(p => this.getEstados(p).includes(estado)).length;
   }
 
   totalPendiente(lista: PedidoPerfume[]): number {
