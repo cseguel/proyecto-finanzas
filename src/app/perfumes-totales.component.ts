@@ -79,6 +79,23 @@ export class PerfumesTotalesComponent implements OnInit {
     return lista.filter(p => this.getEstados(p).includes(estado)).length;
   }
 
+  listaCompra(lista: PedidoPerfume[]): { perfume: string; cantidad: number }[] {
+    const mapa = new Map<string, number>();
+    for (const p of lista) {
+      if (!this.getEstados(p).includes('Pendiente de compra')) continue;
+      const items = p.items?.length
+        ? p.items
+        : (p as any).perfume ? [{ perfume: (p as any).perfume, cantidad: (p as any).cantidad ?? 1 }] : [];
+      for (const i of items) {
+        if (!i.perfume) continue;
+        mapa.set(i.perfume, (mapa.get(i.perfume) ?? 0) + (i.cantidad ?? 1));
+      }
+    }
+    return Array.from(mapa.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([perfume, cantidad]) => ({ perfume, cantidad }));
+  }
+
   private getEstados(p: PedidoPerfume): string[] {
     if (Array.isArray(p.estado)) return p.estado;
     return p.estado ? [p.estado] : [];
