@@ -59,6 +59,10 @@ async function scrapePrecios() {
     console.log('Iniciando sesion...');
     await page.goto(`${BASE_URL}/customer/login`, { waitUntil: 'networkidle2' });
 
+    // Screenshot para debug en CI
+    await page.screenshot({ path: 'debug-login.png', fullPage: true });
+    console.log('Screenshot guardado en debug-login.png');
+
     // Esperar a que Vue renderice el formulario
     await page.waitForSelector('input[name="rut"]', { timeout: 15000 });
     await page.type('input[name="rut"]', RUT);

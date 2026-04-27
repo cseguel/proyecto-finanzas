@@ -31,6 +31,14 @@ jobs:
           CI: true
         run: node scrape-precios.js
 
+      - name: Subir screenshot de debug si falló
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-login-screenshot
+          path: scraper/debug-login.png
+          if-no-files-found: ignore
+
       - name: Instalar dependencias de Angular
         run: npm ci
 
