@@ -58,8 +58,11 @@ async function scrapePrecios() {
   try {
     console.log('Iniciando sesion...');
     await page.goto(`${BASE_URL}/customer/login`, { waitUntil: 'networkidle2' });
+
+    // Esperar a que Vue renderice el formulario
+    await page.waitForSelector('input[name="rut"]', { timeout: 15000 });
     await page.type('input[name="rut"]', RUT);
-    await page.type('input[type="password"]', PASSWORD);
+    await page.type('input[name="password"]', PASSWORD);
     await Promise.all([
       page.click('button[type="submit"]'),
       page.waitForNavigation({ waitUntil: 'networkidle2' }),
