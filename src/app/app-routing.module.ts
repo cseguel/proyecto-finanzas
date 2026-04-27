@@ -9,6 +9,7 @@ import { PerfumesComponent } from './perfumes.component';
 import { PedidosPerfumesComponent } from './pedidos-perfumes.component';
 import { BuscarPerfumeComponent } from './buscar-perfume.component';
 import { EstadoCuentaComponent } from './estado-cuenta.component';
+import { PerfumesTotalesComponent } from './perfumes-totales.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -20,6 +21,7 @@ const routes: Routes = [
   { path: 'eventos', component: EventosComponent },
   { path: 'perfumes', component: PerfumesComponent },
   { path: 'perfumes/pedidos', component: PedidosPerfumesComponent },
+  { path: 'perfumes/totales', component: PerfumesTotalesComponent },
   { path: 'perfumes/buscar', component: BuscarPerfumeComponent },
   { path: 'estado-cuenta', component: EstadoCuentaComponent },
   { path: '**', redirectTo: 'visualizar' },

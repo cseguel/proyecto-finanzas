@@ -49,6 +49,8 @@ const OPCIONES_ML = [
 export class PedidosPerfumesComponent implements OnInit {
   pedidos$!: Observable<PedidoPerfume[]>;
   modalAbierto = false;
+  mostrarPrecioCompra = false;
+  mostrarPreciosSugerencias = false;
   editandoId: string | null = null;
   confirmandoEliminarId: string | null = null;
 
@@ -244,6 +246,7 @@ export class PedidosPerfumesComponent implements OnInit {
     this.formData = this.emptyFormData();
     this.formEstados = ['Pendiente de compra'];
     this.formItems = [this.emptyItem()];
+    this.mostrarPrecioCompra = false;
     this.modalAbierto = true;
   }
 
@@ -263,10 +266,16 @@ export class PedidosPerfumesComponent implements OnInit {
 
   closeModal(): void {
     this.modalAbierto = false;
+    this.mostrarPrecioCompra = false;
+    this.mostrarPreciosSugerencias = false;
   }
 
   addItem(): void { this.formItems.push(this.emptyItem()); }
   removeItem(i: number): void { if (this.formItems.length > 1) this.formItems.splice(i, 1); }
+
+  togglePrecioCompra(): void {
+    this.mostrarPrecioCompra = !this.mostrarPrecioCompra;
+  }
 
   get formInvalido(): boolean {
     return !this.formData.clienta.trim() || !this.formData.fechaPedido ||

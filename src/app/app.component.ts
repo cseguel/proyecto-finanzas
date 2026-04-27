@@ -47,7 +47,17 @@ export class AppComponent implements OnInit {
         const usuario = this.authService.getLoggedUser();
         if (usuario) {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
-          if (perfil) this.finanzasService.setActiveProfile(perfil);
+          if (perfil) {
+            this.finanzasService.setActiveProfile(perfil);
+            // Redirigir al home según perfil
+            const currentUrl = this.router.url;
+            const esHomeGenerico = currentUrl === '/' || currentUrl === '/home' || currentUrl.startsWith('/ingresar');
+            if (esHomeGenerico && perfil === 'Katherine San Cristobal') {
+              this.router.navigate(['/perfumes/pedidos']);
+            } else if ((currentUrl === '/' || currentUrl.startsWith('/ingresar')) && perfil !== 'Katherine San Cristobal') {
+              this.router.navigate(['/home']);
+            }
+          }
           this.customPhotoUrl = localStorage.getItem(`finanzas-photo-${usuario}`) ?? '';
           // Escuchar notificaciones en primer plano
           this.notificationService.escucharForeground();
