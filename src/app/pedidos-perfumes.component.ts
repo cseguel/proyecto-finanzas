@@ -373,4 +373,30 @@ export class PedidosPerfumesComponent implements OnInit {
   ganancia(lista: PedidoPerfume[]): number {
     return this.totalPendiente(lista) - this.totalCompra(lista);
   }
+
+  ventasPorMes(lista: PedidoPerfume[]): { mes: string; unidades: number; ingresos: number }[] {
+    const MESES = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const map = new Map<string, { unidades: number; ingresos: number }>();
+    for (const p of lista) {
+      const [y, m] = p.fechaPedido.split('-');
+      const key = `${y}-${m}`;
+      if (!map.has(key)) map.set(key, { unidades: 0, ingresos: 0 });
+      const entry = map.get(key)!;
+      const unidades = (p.items || []).reduce((s, i) => s + (i.cantidad ?? 1), 0) || (p.cantidad ?? 1);
+      const ingresos = (p.items || []).reduce((s, i) => s + (i.precio ?? 0) * (i.cantidad ?? 1), 0) || ((p.precio ?? 0) * (p.cantidad ?? 1));
+      entry.unidades += unidades;
+      entry.ingresos += ingresos;
+    }
+    return Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .slice(-6)
+      .map(([key, v]) => {
+        const [, m] = key.split('-');
+        return { mes: MESES[parseInt(m, 10) - 1], ...v };
+      });
+  }
+
+  maxIngresos(datos: { mes: string; unidades: number; ingresos: number }[]): number {
+    return Math.max(...datos.map(d => d.ingresos), 1);
+  }
 }

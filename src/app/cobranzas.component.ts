@@ -11,6 +11,7 @@ const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto'
 })
 export class CobranzasComponent implements OnInit, OnDestroy {
   allEntradas: EntradaFinanciera[] = [];
+  cargando = true;
   mesLabel = '';
   mes = 0;
   anio = 0;
@@ -35,7 +36,7 @@ export class CobranzasComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sub.add(
-      this.finanzasService.entradas$.subscribe(data => { this.allEntradas = data; })
+      this.finanzasService.entradas$.subscribe(data => { this.allEntradas = data; this.cargando = false; })
     );
     this.sub.add(
       this.finanzasService.mesActual$.subscribe(({ mes, anio }) => {

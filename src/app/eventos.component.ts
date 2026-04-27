@@ -30,6 +30,7 @@ export class EventosComponent implements OnInit, OnDestroy {
   showPasados = false;
   notificacionesActivas = false;
   cargandoNotif = false;
+  mensajeNotif: string | null = null;
 
   // ── Modal agregar / editar ────────────────────────────────
   showModal = false;
@@ -73,17 +74,39 @@ export class EventosComponent implements OnInit, OnDestroy {
   async toggleNotificaciones(): Promise<void> {
     if (this.cargandoNotif) return;
     this.cargandoNotif = true;
+    this.mensajeNotif = null;
     try {
       if (this.notificacionesActivas) {
         await this.notificationService.desactivar(this.activeProfile);
         this.notificacionesActivas = false;
+        this.mostrarMensajeNotif('Notificaciones desactivadas');
       } else {
+        if (!('Notification' in window)) {
+          this.mostrarMensajeNotif('Tu navegador no soporta notificaciones');
+          return;
+        }
+        if ((Notification as any).permission === 'denied') {
+          this.mostrarMensajeNotif('Permiso bloqueado. Actívalo manualmente en la configuración del navegador');
+          return;
+        }
         const ok = await this.notificationService.activar(this.activeProfile);
         this.notificacionesActivas = ok;
+        if (!ok) {
+          this.mostrarMensajeNotif('No se pudo activar. Revisa los permisos del navegador');
+        } else {
+          this.mostrarMensajeNotif('Notificaciones activadas ✓');
+        }
       }
+    } catch (e) {
+      this.mostrarMensajeNotif('Error al configurar notificaciones');
     } finally {
       this.cargandoNotif = false;
     }
+  }
+
+  private mostrarMensajeNotif(msg: string): void {
+    this.mensajeNotif = msg;
+    setTimeout(() => { this.mensajeNotif = null; }, 4000);
   }
 
   get activeProfile(): string { return this.finanzasService.getActiveProfile(); }

@@ -74,6 +74,7 @@ export interface MesHistorial {
 })
 export class TotalesComponent implements OnInit, OnDestroy {
   allEntradas: EntradaFinanciera[] = [];
+  cargando = true;
   mesLabel = '';
   historial: MesHistorial[] = [];
   cargandoHistorial = true;
@@ -85,6 +86,7 @@ export class TotalesComponent implements OnInit, OnDestroy {
     this.sub.add(
       this.finanzasService.entradas$.subscribe(data => {
         this.allEntradas = data;
+        this.cargando = false;
         this.cargarHistorial();
       })
     );

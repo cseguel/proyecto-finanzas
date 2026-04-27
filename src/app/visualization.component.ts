@@ -26,6 +26,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
   showSeedModal = false;
 
   allEntradas: EntradaFinanciera[] = [];
+  cargando = true;
   mesLabel = '';
   mes = 0;
   anio = 0;
@@ -38,6 +39,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
     this.sub.add(
       this.finanzasService.entradas$.subscribe((data) => {
         this.allEntradas = data;
+        this.cargando = false;
       })
     );
     this.sub.add(
