@@ -59,14 +59,29 @@ async function scrapePrecios() {
     console.log('Iniciando sesion...');
     await page.goto(`${BASE_URL}/customer/login`, { waitUntil: 'networkidle2' });
 
-    // Screenshot para debug en CI
+    // Screenshot y HTML para debug
     await page.screenshot({ path: 'debug-login.png', fullPage: true });
     console.log('Screenshot guardado en debug-login.png');
+    fs.writeFileSync('debug-login.html', await page.content());
+    console.log('HTML de login guardado en debug-login.html');
 
-    // Esperar a que Vue renderice el formulario
-    await page.waitForSelector('input[name="rut"]', { timeout: 15000 });
-    await page.type('input[name="rut"]', RUT);
-    await page.type('input[name="password"]', PASSWORD);
+    // Esperar a que Vue renderice el formulario (intentar varios selectores)
+    const selectorRut = await Promise.race([
+      page.waitForSelector('input[name="rut"]', { timeout: 20000 }).then(() => 'input[name="rut"]'),
+      page.waitForSelector('input[id="rut"]', { timeout: 20000 }).then(() => 'input[id="rut"]'),
+      page.waitForSelector('input[placeholder*="RUT" i]', { timeout: 20000 }).then(() => 'input[placeholder*="RUT" i]'),
+    ]).catch(() => null);
+
+    if (!selectorRut) {
+      // Último intento: primer input de texto del formulario
+      await page.waitForSelector('form input[type="text"], form input:not([type="password"])', { timeout: 5000 });
+      console.log('Usando selector genérico para RUT');
+    }
+
+    const rutSelector = selectorRut || 'form input[type="text"], form input:not([type="password"])';
+    console.log('Selector RUT encontrado:', rutSelector);
+    await page.type(rutSelector, RUT);
+    await page.type('input[name="password"], input[id="password"], input[type="password"]', PASSWORD);
     await Promise.all([
       page.click('button[type="submit"]'),
       page.waitForNavigation({ waitUntil: 'networkidle2' }),
