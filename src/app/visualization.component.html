@@ -183,17 +183,17 @@
               </span>
               <div class="flex gap-2">
                 <button type="button" (click)="toggleEntryStatus(row.id, row.estado)"
-                  class="rounded-full p-2 text-white transition"
+                  class="rounded-full h-9 w-9 flex items-center justify-center text-white transition"
                   [ngClass]="row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700'"
                   [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'">
                   <span class="material-symbols-rounded ms-filled text-base">check_circle</span>
                 </button>
                 <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
-                  class="rounded-full bg-amber-500 p-2 text-white transition hover:bg-amber-600">
+                  class="rounded-full bg-amber-500 h-9 w-9 flex items-center justify-center text-white transition hover:bg-amber-600">
                   <span class="material-symbols-rounded text-base">edit</span>
                 </button>
                 <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
-                  class="rounded-full bg-rose-600 p-2 text-white transition hover:bg-rose-700">
+                  class="rounded-full bg-rose-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-rose-700">
                   <span class="material-symbols-rounded text-base">delete</span>
                 </button>
               </div>
@@ -220,10 +220,10 @@
                 <input [(ngModel)]="editBuffer.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
               </div>
               <div class="flex justify-end gap-2 pt-1">
-                <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
+                <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-emerald-700" aria-label="Guardar">
                   <span class="material-symbols-rounded text-base">save</span>
                 </button>
-                <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 p-2 text-white transition hover:bg-slate-500" aria-label="Cancelar">
+                <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 h-9 w-9 flex items-center justify-center text-white transition hover:bg-slate-500" aria-label="Cancelar">
                   <span class="material-symbols-rounded text-base">close</span>
                 </button>
               </div>
@@ -272,24 +272,24 @@
                   <ng-container *ngIf="editingId !== row.id">
                     <button type="button" (click)="toggleEntryStatus(row.id, row.estado)"
                       [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'"
-                      class="rounded-full p-2 text-white transition"
+                      class="rounded-full h-9 w-9 flex items-center justify-center text-white transition"
                       [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-600 hover:bg-violet-700' : 'bg-violet-500 hover:bg-violet-600') : (row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700')">
                       <span class="material-symbols-rounded ms-filled text-base">check_circle</span>
                     </button>
                     <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
-                      class="rounded-full bg-amber-500 p-2 text-white transition hover:bg-amber-600">
+                      class="rounded-full bg-amber-500 h-9 w-9 flex items-center justify-center text-white transition hover:bg-amber-600">
                       <span class="material-symbols-rounded text-base">edit</span>
                     </button>
                     <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
-                      class="rounded-full bg-rose-600 p-2 text-white transition hover:bg-rose-700">
+                      class="rounded-full bg-rose-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-rose-700">
                       <span class="material-symbols-rounded text-base">delete</span>
                     </button>
                   </ng-container>
                   <ng-container *ngIf="editingId === row.id">
-                    <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
+                    <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-emerald-700" aria-label="Guardar">
                       <span class="material-symbols-rounded text-base">save</span>
                     </button>
-                    <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 p-2 text-white transition hover:bg-slate-500" aria-label="Cancelar">
+                    <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 h-9 w-9 flex items-center justify-center text-white transition hover:bg-slate-500" aria-label="Cancelar">
                       <span class="material-symbols-rounded text-base">close</span>
                     </button>
                   </ng-container>

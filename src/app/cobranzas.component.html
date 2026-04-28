@@ -97,7 +97,7 @@
           <!-- Toggle estado -->
           <button type="button" (click)="toggleEstado(entry)"
             class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition"
-            [ngClass]="entry.estado === 'Pagado' ? 'border-emerald-500 bg-emerald-500' : 'border-slate-600 bg-slate-700'">
+            [ngClass]="entry.estado === 'Pagado' ? 'border-emerald-500 bg-emerald-500' : 'border-slate-400 bg-transparent'">
             <span *ngIf="entry.estado === 'Pagado'" class="material-symbols-rounded ms-filled text-sm text-white">check</span>
           </button>
 

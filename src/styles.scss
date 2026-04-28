@@ -6,6 +6,8 @@
 .material-symbols-rounded {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   line-height: 1;
+  width: 1em;
+  height: 1em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -244,9 +246,22 @@ a {
 :root:not(.dark) [class*="from-yellow-"].text-white { color: #ffffff !important; }
 
 /* header siempre oscuro — restaurar colores de texto del nav */
-:root:not(.dark) header .text-white  { color: #f8fafc !important; }
+:root:not(.dark) header .text-white     { color: #f8fafc !important; }
 :root:not(.dark) header .text-slate-200 { color: #cbd5e1 !important; }
 :root:not(.dark) header .text-slate-300 { color: #94a3b8 !important; }
+
+/* Dropdown del nav — fondo blanco con sombra visible y texto oscuro */
+:root:not(.dark) header .rounded-2xl.bg-slate-800 {
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14), 0 0 0 1px #e2e8f0 !important;
+}
+:root:not(.dark) header .rounded-2xl .text-slate-200 { color: #1e293b !important; }
+:root:not(.dark) header .rounded-2xl .text-slate-300 { color: #475569 !important; }
+:root:not(.dark) header .rounded-2xl .text-slate-400 { color: #94a3b8 !important; }
+:root:not(.dark) header .rounded-2xl .text-white     { color: #0f172a !important; }
+:root:not(.dark) header .rounded-2xl .hover\:bg-slate-700:hover { background-color: #f1f5f9 !important; }
+:root:not(.dark) header .rounded-2xl .bg-slate-700\/50 { background-color: #f8fafc !important; }
+:root:not(.dark) header .rounded-2xl .border-slate-700 { border-color: #e2e8f0 !important; }
 
 /* ── Bordes ── */
 :root:not(.dark) .border-slate-700      { border-color: #e2e8f0 !important; }
@@ -275,6 +290,69 @@ a {
 :root:not(.dark) .bg-amber-900\/30   { background-color: #fffbeb !important; }
 /* Ring */
 :root:not(.dark) .ring-slate-700 { --tw-ring-color: #e2e8f0; }
+
+/* ── Colores específicos modo claro (visualization + otros) ── */
+
+/* Fondos semitransparentes de color oscuro → tintes pastel */
+:root:not(.dark) .bg-emerald-900\/20   { background-color: #f0fdf4 !important; }
+:root:not(.dark) .bg-violet-900\/20    { background-color: #faf5ff !important; }
+:root:not(.dark) .bg-violet-900\/10    { background-color: #faf5ff !important; }
+:root:not(.dark) .bg-sky-900\/10       { background-color: #f0f9ff !important; }
+:root:not(.dark) .bg-rose-900\/40      { background-color: #ffe4e6 !important; }
+:root:not(.dark) .bg-amber-900\/20     { background-color: #fffbeb !important; }
+:root:not(.dark) .bg-amber-900\/40     { background-color: #fef3c7 !important; }
+:root:not(.dark) .bg-rose-900\/20      { background-color: #fff1f2 !important; }
+:root:not(.dark) .bg-pink-900\/30      { background-color: #fce7f3 !important; }
+:root:not(.dark) .bg-violet-900\/40    { background-color: #ede9fe !important; }
+:root:not(.dark) .bg-emerald-900\/40   { background-color: #d1fae5 !important; }
+:root:not(.dark) .bg-blue-900\/40      { background-color: #dbeafe !important; }
+:root:not(.dark) .bg-rose-900\/40      { background-color: #ffe4e6 !important; }
+:root:not(.dark) .bg-emerald-800\/50   { background-color: #d1fae5 !important; }
+:root:not(.dark) .bg-violet-800\/50    { background-color: #ede9fe !important; }
+:root:not(.dark) .bg-sky-800\/50       { background-color: #e0f2fe !important; }
+
+/* text-white en fondos pastel → texto oscuro */
+:root:not(.dark) .bg-emerald-900\/20 .text-white,
+:root:not(.dark) .bg-violet-900\/20  .text-white,
+:root:not(.dark) .bg-sky-900\/10     .text-white,
+:root:not(.dark) .bg-amber-900\/20   .text-white,
+:root:not(.dark) .bg-rose-900\/20    .text-white,
+:root:not(.dark) .bg-slate-700\/30   .text-white { color: #0f172a !important; }
+
+/* Hovers de color con opacidad baja */
+:root:not(.dark) .hover\:bg-emerald-900\/30:hover { background-color: #dcfce7 !important; }
+:root:not(.dark) .hover\:bg-violet-900\/30:hover  { background-color: #ede9fe !important; }
+:root:not(.dark) .hover\:bg-sky-900\/10:hover     { background-color: #e0f2fe !important; }
+:root:not(.dark) .hover\:bg-violet-900\/10:hover  { background-color: #faf5ff !important; }
+
+/* Bordes oscuros de color → versiones claras */
+:root:not(.dark) .border-emerald-800\/50 { border-color: #6ee7b7 !important; }
+:root:not(.dark) .border-violet-800\/50  { border-color: #c4b5fd !important; }
+:root:not(.dark) .border-violet-700\/50  { border-color: #c4b5fd !important; }
+:root:not(.dark) .border-sky-800\/30     { border-color: #bae6fd !important; }
+:root:not(.dark) .border-amber-800\/50   { border-color: #fbbf24 !important; }
+:root:not(.dark) .border-rose-800\/50    { border-color: #fda4af !important; }
+
+/* Textos de color demasiado claros en fondo blanco */
+:root:not(.dark) .text-emerald-300 { color: #059669 !important; }
+:root:not(.dark) .text-violet-300  { color: #7c3aed !important; }
+:root:not(.dark) .text-sky-300     { color: #0284c7 !important; }
+:root:not(.dark) .text-rose-300    { color: #e11d48 !important; }
+:root:not(.dark) .text-pink-300    { color: #db2777 !important; }
+:root:not(.dark) .text-amber-300   { color: #d97706 !important; }
+:root:not(.dark) .text-blue-300    { color: #2563eb !important; }
+/* Texto slate-400 más oscuro para mejor contraste de iconos en fondo claro */
+:root:not(.dark) .text-slate-400   { color: #64748b !important; }
+
+/* Sort bar: botón activo bg-slate-500 → negro oscuro limpio en light mode */
+:root:not(.dark) .bg-slate-500 { background-color: #1e293b !important; }
+/* Restaurar text-white en botones con bg-slate (sort activo, cancelar, etc.) */
+:root:not(.dark) .bg-slate-500.text-white,
+:root:not(.dark) .bg-slate-500 .text-white,
+:root:not(.dark) .bg-slate-400.text-white,
+:root:not(.dark) .bg-slate-400 .text-white { color: #ffffff !important; }
+/* Sort bar: hover texto en botones inactivos */
+:root:not(.dark) .hover\:text-slate-200:hover { color: #1e293b !important; }
 
 /* ── Inputs / Selects / Textareas ── */
 :root:not(.dark) input:not([type="file"]),
