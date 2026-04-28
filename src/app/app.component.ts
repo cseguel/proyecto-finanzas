@@ -55,7 +55,7 @@ export class AppComponent implements OnInit {
             this.finanzasService.setActiveProfile(perfil);
             // Redirigir al home según perfil
             const currentUrl = this.router.url;
-            const esHomeGenerico = currentUrl === '/' || currentUrl === '/home' || currentUrl.startsWith('/ingresar');
+            const esHomeGenerico = currentUrl === '/' || currentUrl.startsWith('/ingresar');
             if (esHomeGenerico && perfil === 'Katherine San Cristobal') {
               this.router.navigate(['/perfumes/pedidos']);
             } else if ((currentUrl === '/' || currentUrl.startsWith('/ingresar')) && perfil !== 'Katherine San Cristobal') {
