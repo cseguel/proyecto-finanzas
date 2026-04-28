@@ -14,6 +14,7 @@ export class AppComponent implements OnInit {
   profileMenuOpen = false;
   perfumesSubmenuOpen = false;
   finanzasSubmenuOpen = false;
+  recordatoriosSubmenuOpen = false;
   customPhotoUrl = '';
   darkMode = false;
 
@@ -89,6 +90,7 @@ export class AppComponent implements OnInit {
     if (!this.menuOpen) {
       this.perfumesSubmenuOpen = false;
       this.finanzasSubmenuOpen = false;
+      this.recordatoriosSubmenuOpen = false;
     }
   }
 
@@ -106,6 +108,7 @@ export class AppComponent implements OnInit {
     this.menuOpen = false;
     this.perfumesSubmenuOpen = false;
     this.finanzasSubmenuOpen = false;
+    this.recordatoriosSubmenuOpen = false;
   }
 
   toggleProfileMenu(): void {
