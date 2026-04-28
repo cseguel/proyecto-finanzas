@@ -45,12 +45,12 @@
     </div>
 
     <!-- Card resumen -->
-    <div class="rounded-2xl bg-white p-5 shadow-soft border border-slate-100">
+    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
 
       <!-- Encabezado -->
       <div class="mb-5 flex items-center gap-3">
         <img [src]="foto" [alt]="activeProfile"
-          class="h-12 w-12 rounded-full object-cover ring-2 ring-slate-200"
+          class="h-12 w-12 rounded-full object-cover ring-2 ring-slate-600"
           [ngClass]="objectPos" />
         <div>
           <p class="text-base font-bold text-white">{{ activeProfile.split(' ')[0] }}</p>
@@ -59,7 +59,7 @@
         <div class="ml-auto text-right">
           <p class="text-xs text-slate-400 mb-0.5">Balance</p>
           <span class="text-sm font-bold rounded-full px-2.5 py-1"
-            [ngClass]="balance >= 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'">
+            [ngClass]="balance >= 0 ? 'bg-emerald-900/40 text-emerald-300' : 'bg-rose-900/40 text-rose-300'">
             {{ balance >= 0 ? '+' : '' }}{{ balance | currency:'CLP':'$':'1.0-0':'es-CL' }}
           </span>
         </div>
