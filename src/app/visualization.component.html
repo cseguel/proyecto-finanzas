@@ -1,26 +1,26 @@
-﻿<div class="page-shell bg-slate-50 pb-8">
+﻿<div class="page-shell bg-slate-900 pb-8">
   <section class="mx-auto max-w-7xl px-2 py-3 sm:px-6 sm:py-8">
-    <div class="rounded-2xl bg-white p-3 shadow-soft sm:rounded-[32px] sm:p-8">
+    <div class="rounded-2xl bg-slate-800 p-3 shadow-lg sm:rounded-[32px] sm:p-8">
 
       <!-- Skeleton loader -->
       <ng-container *ngIf="cargando">
         <div class="animate-pulse space-y-4">
           <div class="flex items-center justify-between">
-            <div class="h-8 w-8 rounded-full bg-slate-200"></div>
-            <div class="h-5 w-32 rounded-lg bg-slate-200"></div>
-            <div class="h-8 w-8 rounded-full bg-slate-200"></div>
+            <div class="h-8 w-8 rounded-full bg-slate-700"></div>
+            <div class="h-5 w-32 rounded-lg bg-slate-700"></div>
+            <div class="h-8 w-8 rounded-full bg-slate-700"></div>
           </div>
           <div class="mt-4 flex gap-2">
-            <div class="h-20 flex-1 rounded-xl bg-slate-200"></div>
-            <div class="h-20 flex-1 rounded-xl bg-slate-200"></div>
-            <div class="h-20 flex-1 rounded-xl bg-slate-200"></div>
+            <div class="h-20 flex-1 rounded-xl bg-slate-700"></div>
+            <div class="h-20 flex-1 rounded-xl bg-slate-700"></div>
+            <div class="h-20 flex-1 rounded-xl bg-slate-700"></div>
           </div>
-          <div class="h-4 w-24 rounded bg-slate-200"></div>
+          <div class="h-4 w-24 rounded bg-slate-700"></div>
           <div class="space-y-2">
-            <div class="h-12 rounded-xl bg-slate-100"></div>
-            <div class="h-12 rounded-xl bg-slate-100"></div>
-            <div class="h-12 rounded-xl bg-slate-100"></div>
-            <div class="h-12 rounded-xl bg-slate-100"></div>
+            <div class="h-12 rounded-xl bg-slate-700/50"></div>
+            <div class="h-12 rounded-xl bg-slate-700/50"></div>
+            <div class="h-12 rounded-xl bg-slate-700/50"></div>
+            <div class="h-12 rounded-xl bg-slate-700/50"></div>
           </div>
         </div>
       </ng-container>
@@ -30,13 +30,13 @@
 
       <!-- Navegación de mes -->
       <div class="flex items-center justify-between gap-2">
-        <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 transition">
+        <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"/>
           </svg>
         </button>
-        <span class="text-base font-bold text-slate-800 capitalize">{{ mesLabel }}</span>
-        <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-500 hover:bg-slate-100 transition">
+        <span class="text-base font-bold text-white capitalize">{{ mesLabel }}</span>
+        <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
@@ -44,8 +44,8 @@
       </div>
 
       <!-- Sin datos: opciones para poblar el mes -->
-      <div *ngIf="!tieneEntradas" class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-300 p-6 text-center">
-        <p class="text-sm text-slate-500">No hay registros para este mes.</p>
+      <div *ngIf="!tieneEntradas" class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-600 p-6 text-center">
+        <p class="text-sm text-slate-400">No hay registros para este mes.</p>
         <button *ngIf="!esMesActual" type="button" (click)="duplicarDesdeAnterior()" class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
           Cargar mismos datos del mes pasado
         </button>
@@ -74,8 +74,8 @@
         <button type="button" (click)="setFilter('Gasto')"
           class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
           [ngClass]="filterType === 'Gasto'
-            ? 'border-rose-400 bg-rose-50 text-rose-700 shadow-md'
-            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50'">
+            ? 'border-rose-400 bg-rose-900/30 text-rose-300 shadow-md'
+            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
           <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
             <line x1="1" y1="10" x2="23" y2="10"/>
@@ -87,8 +87,8 @@
         <button type="button" (click)="setFilter('Ingreso')"
           class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
           [ngClass]="filterType === 'Ingreso'
-            ? 'border-emerald-400 bg-emerald-50 text-emerald-700 shadow-md'
-            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50'">
+            ? 'border-emerald-400 bg-emerald-900/30 text-emerald-300 shadow-md'
+            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
           <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="6" width="20" height="12" rx="2"/>
             <circle cx="12" cy="12" r="3"/>
@@ -101,8 +101,8 @@
         <button type="button" (click)="setFilter('Compartido')"
           class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
           [ngClass]="filterType === 'Compartido'
-            ? 'border-violet-400 bg-violet-50 text-violet-700 shadow-md'
-            : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:bg-slate-50'">
+            ? 'border-violet-400 bg-violet-900/30 text-violet-300 shadow-md'
+            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
           <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
             <circle cx="9" cy="7" r="4"/>
@@ -116,10 +116,10 @@
       <!-- Selector de orden -->
       <div class="mt-3 flex items-center gap-2">
         <span class="shrink-0 text-xs text-slate-400 font-semibold">Orden:</span>
-        <div class="flex flex-1 rounded-xl bg-slate-100 p-0.5">
+        <div class="flex flex-1 rounded-xl bg-slate-700 p-0.5">
           <button type="button" (click)="setSort('descripcion')"
             class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
-            [ngClass]="sortBy === 'descripcion' ? 'bg-white text-brand-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            [ngClass]="sortBy === 'descripcion' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
             A–Z
             <svg *ngIf="sortBy === 'descripcion'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
@@ -128,7 +128,7 @@
           </button>
           <button type="button" (click)="setSort('montoMensual')"
             class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
-            [ngClass]="sortBy === 'montoMensual' ? 'bg-white text-brand-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            [ngClass]="sortBy === 'montoMensual' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
             Monto
             <svg *ngIf="sortBy === 'montoMensual'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
@@ -137,7 +137,7 @@
           </button>
           <button type="button" (click)="setSort('estado')"
             class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
-            [ngClass]="sortBy === 'estado' ? 'bg-white text-brand-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'">
+            [ngClass]="sortBy === 'estado' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
             Estado
             <svg *ngIf="sortBy === 'estado'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
@@ -149,25 +149,24 @@
 
       <!-- Resumen totales -->
       <div *ngIf="filteredEntradas.length > 0" class="mt-3 grid grid-cols-3 gap-2">
-        <div class="rounded-xl bg-slate-50 p-2 text-center">
+        <div class="rounded-xl bg-slate-700/50 p-2 text-center">
           <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pendiente</p>
-          <p class="mt-0.5 text-xs font-bold text-rose-600">{{ totalPendiente | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          <p class="mt-0.5 text-xs font-bold text-rose-400">{{ totalPendiente | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
         </div>
-        <div class="rounded-xl bg-slate-50 p-2 text-center">
+        <div class="rounded-xl bg-slate-700/50 p-2 text-center">
           <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pagado</p>
-          <p class="mt-0.5 text-xs font-bold text-emerald-600">{{ totalPagado | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          <p class="mt-0.5 text-xs font-bold text-emerald-400">{{ totalPagado | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
         </div>
-        <div class="rounded-xl bg-brand-50 p-2 text-center">
+        <div class="rounded-xl bg-brand-900/30 p-2 text-center">
           <p class="text-[10px] font-semibold uppercase tracking-wide text-brand-400">Total</p>
-          <p class="mt-0.5 text-xs font-bold text-brand-700">{{ totalGeneral | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-        </div>
+          <p class="mt-0.5 text-xs font-bold text-brand-300">{{ totalGeneral | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
       </div>
 
       <!-- CARDS: móvil (< sm) -->
       <!-- Estado vacío compartidos -->
       <div *ngIf="filterType === 'Compartido' && filteredEntradas.length === 0"
-        class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-violet-300 p-6 text-center">
-        <p class="text-sm text-violet-500">No hay gastos compartidos para este mes.</p>
+        class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-violet-700 p-6 text-center">
+        <p class="text-sm text-violet-400">No hay gastos compartidos para este mes.</p>
         <button type="button" (click)="seedCompartidos()" [disabled]="seedingCompartidos"
           class="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-60">
           {{ seedingCompartidos ? 'Cargando...' : 'Cargar gastos compartidos' }}
@@ -177,8 +176,8 @@
         <div *ngFor="let row of filteredEntradas; trackBy: trackByEntrada"
           class="rounded-xl border p-3 shadow-sm"
           [ngClass]="row.estado === 'Pagado'
-            ? (filterType === 'Compartido' ? 'border-violet-200 bg-violet-50' : 'border-emerald-200 bg-emerald-50')
-            : (filterType === 'Compartido' ? 'border-violet-100 bg-white'    : 'border-blue-200 bg-blue-50')">
+            ? (filterType === 'Compartido' ? 'border-violet-800/50 bg-violet-900/20' : 'border-emerald-800/50 bg-emerald-900/20')
+            : (filterType === 'Compartido' ? 'border-violet-800/30 bg-slate-800'    : 'border-sky-800/30 bg-slate-800')">
 
           <!-- Vista normal -->
           <ng-container *ngIf="editingId !== row.id">

@@ -1,27 +1,27 @@
-<div class="page-shell bg-slate-50 pb-8">
+<div class="page-shell bg-slate-900 pb-8">
   <section class="mx-auto max-w-lg px-2 py-3 sm:px-6 sm:py-8 flex flex-col gap-4">
 
     <!-- Skeleton loader -->
     <ng-container *ngIf="cargando">
       <div class="animate-pulse space-y-4">
         <div class="flex items-center justify-between">
-          <div class="h-8 w-8 rounded-full bg-slate-200"></div>
-          <div class="h-5 w-32 rounded-lg bg-slate-200"></div>
-          <div class="h-8 w-8 rounded-full bg-slate-200"></div>
+          <div class="h-8 w-8 rounded-full bg-slate-700"></div>
+          <div class="h-5 w-32 rounded-lg bg-slate-700"></div>
+          <div class="h-8 w-8 rounded-full bg-slate-700"></div>
         </div>
-        <div class="rounded-2xl bg-white p-5 space-y-3 border border-slate-100">
+        <div class="rounded-2xl bg-slate-800 p-5 space-y-3 border border-slate-700">
           <div class="flex items-center gap-3">
-            <div class="h-12 w-12 rounded-full bg-slate-200"></div>
+            <div class="h-12 w-12 rounded-full bg-slate-700"></div>
             <div class="space-y-1.5">
-              <div class="h-4 w-28 rounded bg-slate-200"></div>
-              <div class="h-3 w-20 rounded bg-slate-100"></div>
+              <div class="h-4 w-28 rounded bg-slate-700"></div>
+              <div class="h-3 w-20 rounded bg-slate-700/50"></div>
             </div>
           </div>
-          <div class="h-px bg-slate-100"></div>
-          <div class="h-4 w-full rounded bg-slate-100"></div>
-          <div class="h-4 w-5/6 rounded bg-slate-100"></div>
-          <div class="h-4 w-4/6 rounded bg-slate-100"></div>
-          <div class="h-32 w-32 rounded-full bg-slate-200 mx-auto mt-4"></div>
+          <div class="h-px bg-slate-700"></div>
+          <div class="h-4 w-full rounded bg-slate-700/50"></div>
+          <div class="h-4 w-5/6 rounded bg-slate-700/50"></div>
+          <div class="h-4 w-4/6 rounded bg-slate-700/50"></div>
+          <div class="h-32 w-32 rounded-full bg-slate-700 mx-auto mt-4"></div>
         </div>
       </div>
     </ng-container>
@@ -31,13 +31,13 @@
 
     <!-- Navegación de mes -->
     <div class="flex items-center justify-between gap-2">
-      <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-500 hover:bg-slate-200 transition">
+      <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"/>
         </svg>
       </button>
-      <span class="text-base font-bold text-slate-800 capitalize">{{ mesLabel }}</span>
-      <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-500 hover:bg-slate-200 transition">
+      <span class="text-base font-bold text-white capitalize">{{ mesLabel }}</span>
+      <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"/>
         </svg>
@@ -53,7 +53,7 @@
           class="h-12 w-12 rounded-full object-cover ring-2 ring-slate-200"
           [ngClass]="objectPos" />
         <div>
-          <p class="text-base font-bold text-slate-800">{{ activeProfile.split(' ')[0] }}</p>
+          <p class="text-base font-bold text-white">{{ activeProfile.split(' ')[0] }}</p>
           <p class="text-xs text-slate-400">{{ mesLabel }}</p>
         </div>
         <div class="ml-auto text-right">
@@ -66,36 +66,36 @@
       </div>
 
       <!-- Ingresos -->
-      <div class="flex items-center justify-between rounded-xl bg-emerald-50 px-4 py-3 mb-2">
+      <div class="flex items-center justify-between rounded-xl bg-emerald-900/30 px-4 py-3 mb-2">
         <div class="flex items-center gap-2">
-          <svg viewBox="0 0 24 24" class="h-4 w-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
           </svg>
-          <span class="text-xs font-semibold text-emerald-700">Ingresos recibidos</span>
+          <span class="text-xs font-semibold text-emerald-400">Ingresos recibidos</span>
         </div>
-        <span class="text-sm font-bold text-emerald-700">{{ totalIngresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+        <span class="text-sm font-bold text-emerald-400">{{ totalIngresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
       </div>
 
       <!-- Gastos total -->
-      <div class="flex items-center justify-between rounded-xl bg-rose-50 px-4 py-3 mb-3">
+      <div class="flex items-center justify-between rounded-xl bg-rose-900/30 px-4 py-3 mb-3">
         <div class="flex items-center gap-2">
-          <svg viewBox="0 0 24 24" class="h-4 w-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
           </svg>
-          <span class="text-xs font-semibold text-rose-700">Gastos totales</span>
+          <span class="text-xs font-semibold text-rose-400">Gastos totales</span>
         </div>
-        <span class="text-sm font-bold text-rose-700">{{ totalGastos | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+        <span class="text-sm font-bold text-rose-400">{{ totalGastos | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
       </div>
 
       <!-- Indicador de progreso de pagos -->
-      <div class="mb-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3">
+      <div class="mb-3 rounded-xl bg-slate-700/50 border border-slate-700 px-4 py-3">
         <div class="mb-2 flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-600">Progreso de pagos</span>
-          <span class="text-xs font-bold text-slate-700">
+          <span class="text-xs font-semibold text-slate-300">Progreso de pagos</span>
+          <span class="text-xs font-bold text-slate-300">
             {{ cantidadGastosPagados }} de {{ totalRegistrosGasto }} pagados
           </span>
         </div>
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-700">
           <div class="h-2.5 rounded-full transition-all duration-500"
             [style.width]="porcentajePagado + '%'"
             [ngClass]="porcentajePagado === 100 ? 'bg-emerald-500' : porcentajePagado >= 50 ? 'bg-brand-500' : 'bg-amber-400'">
@@ -108,21 +108,21 @@
       </div>
 
       <!-- Desglose pendiente -->
-      <div class="grid grid-cols-2 gap-2">
-        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-3 text-center">
+        <div class="grid grid-cols-2 gap-2">
+        <div class="rounded-xl bg-slate-700/50 border border-slate-700 px-3 py-3 text-center">
           <p class="text-xs text-slate-400 mb-1">Pagado</p>
-          <p class="text-sm font-bold text-emerald-600">{{ gastosPagados | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          <p class="text-sm font-bold text-emerald-400">{{ gastosPagados | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
         </div>
-        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-3 text-center">
+        <div class="rounded-xl bg-slate-700/50 border border-slate-700 px-3 py-3 text-center">
           <p class="text-xs text-slate-400 mb-1">Pendiente</p>
-          <p class="text-sm font-bold text-blue-600">{{ gastosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          <p class="text-sm font-bold text-sky-400">{{ gastosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
         </div>
       </div>
     </div>
 
     <!-- Gráfico de torta por categoría -->
-    <div class="rounded-2xl bg-white p-5 shadow-soft border border-slate-100">
-      <h3 class="mb-4 text-sm font-bold text-slate-800">Distribución de gastos</h3>
+    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
+      <h3 class="mb-4 text-sm font-bold text-white">Distribución de gastos</h3>
 
       <div *ngIf="slicesTorta.length === 0" class="text-center text-xs text-slate-400 py-4">Sin datos este mes</div>
 
@@ -130,7 +130,7 @@
         <!-- Donut SVG -->
         <div class="shrink-0">
           <svg viewBox="0 0 36 36" class="h-32 w-32 -rotate-90">
-            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#f1f5f9" stroke-width="4"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#334155" stroke-width="4"/>
             <circle *ngFor="let s of slicesTorta"
               cx="18" cy="18" r="15.9"
               fill="none"
@@ -145,19 +145,19 @@
         <div class="flex flex-1 flex-col gap-1.5 overflow-hidden">
           <div *ngFor="let s of slicesTorta" class="flex items-center gap-2 min-w-0">
             <span class="h-2.5 w-2.5 shrink-0 rounded-full" [style.background]="s.color"></span>
-            <span class="truncate text-xs text-slate-600 flex-1">{{ s.categoria }}</span>
-            <span class="shrink-0 text-xs font-semibold text-slate-700">{{ s.porcentaje }}%</span>
+            <span class="truncate text-xs text-slate-400 flex-1">{{ s.categoria }}</span>
+            <span class="shrink-0 text-xs font-semibold text-slate-300">{{ s.porcentaje }}%</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Historial últimos 6 meses -->
-    <div class="rounded-2xl bg-white p-5 shadow-soft border border-slate-100">
-      <h3 class="mb-4 text-sm font-bold text-slate-800">Últimos 6 meses</h3>
+    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
+      <h3 class="mb-4 text-sm font-bold text-white">Últimos 6 meses</h3>
 
       <div *ngIf="cargandoHistorial" class="flex justify-center py-6">
-        <div class="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-brand-600"></div>
+        <div class="h-6 w-6 animate-spin rounded-full border-2 border-slate-600 border-t-brand-600"></div>
       </div>
 
       <div *ngIf="!cargandoHistorial">
