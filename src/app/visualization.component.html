@@ -183,11 +183,11 @@
           <ng-container *ngIf="editingId !== row.id">
             <div *ngIf="filterType === 'Ingreso'" class="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ row.fuente }}</div>
             <div *ngIf="filterType === 'Compartido'" class="mb-1 flex items-center gap-1">
-              <span class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">{{ row.persona.split(' ')[0] }}</span>
+              <span class="rounded-full bg-violet-800/50 px-2 py-0.5 text-xs font-semibold text-violet-300">{{ row.persona.split(' ')[0] }}</span>
             </div>
             <div class="flex items-start justify-between gap-2">
-              <span class="text-sm font-semibold text-slate-800 leading-snug">{{ row.descripcion }}</span>
-              <span class="shrink-0 text-sm font-bold" [ngClass]="filterType === 'Ingreso' ? 'text-emerald-700' : filterType === 'Compartido' ? 'text-violet-700' : 'text-slate-800'">
+              <span class="text-sm font-semibold text-white leading-snug">{{ row.descripcion }}</span>
+              <span class="shrink-0 text-sm font-bold" [ngClass]="filterType === 'Ingreso' ? 'text-emerald-400' : filterType === 'Compartido' ? 'text-violet-300' : 'text-slate-200'">
                 {{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '-' }}
               </span>
             </div>
@@ -196,8 +196,8 @@
             <div class="mt-2 flex items-center justify-between">
               <span class="rounded-full px-2 py-0.5 text-xs font-semibold"
                 [ngClass]="row.estado === 'Pagado'
-                  ? (filterType === 'Compartido' ? 'bg-violet-200 text-violet-800' : 'bg-emerald-200 text-emerald-800')
-                  : 'bg-blue-200 text-blue-800'">
+                  ? (filterType === 'Compartido' ? 'bg-violet-800/50 text-violet-300' : 'bg-emerald-800/50 text-emerald-300')
+                  : 'bg-sky-800/50 text-sky-300'">
                 {{ row.estado }}
               </span>
               <div class="flex gap-2">
@@ -231,20 +231,20 @@
           <ng-container *ngIf="editingId === row.id">
             <div class="flex flex-col gap-2">
               <div *ngIf="filterType === 'Ingreso'">
-                <label class="text-xs font-semibold text-slate-500">Persona</label>
-                <input [(ngModel)]="editBuffer.fuente" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="text-xs font-semibold text-slate-400">Persona</label>
+                <input [(ngModel)]="editBuffer.fuente" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
               </div>
               <div>
-                <label class="text-xs font-semibold text-slate-500">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
-                <input [(ngModel)]="editBuffer.descripcion" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="text-xs font-semibold text-slate-400">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
+                <input [(ngModel)]="editBuffer.descripcion" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
               </div>
               <div>
-                <label class="text-xs font-semibold text-slate-500">Monto</label>
-                <input type="number" [(ngModel)]="editBuffer.montoMensual" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="text-xs font-semibold text-slate-400">Monto</label>
+                <input type="number" [(ngModel)]="editBuffer.montoMensual" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
               </div>
               <div>
-                <label class="text-xs font-semibold text-slate-500">Nota <span class="font-normal text-slate-400">(opcional)</span></label>
-                <input [(ngModel)]="editBuffer.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                <label class="text-xs font-semibold text-slate-400">Nota <span class="font-normal text-slate-500">(opcional)</span></label>
+                <input [(ngModel)]="editBuffer.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
               </div>
               <div class="flex justify-end gap-2 pt-1">
                 <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
@@ -266,9 +266,9 @@
       </div>
 
       <!-- TABLA: desktop (>= sm) -->
-      <div class="mt-8 hidden overflow-x-auto rounded-[28px] border border-slate-200 bg-slate-50 p-4 sm:block">
-        <table class="min-w-full divide-y divide-slate-200 text-left text-sm text-slate-700">
-          <thead class="border-b border-slate-200 bg-slate-100 text-slate-900">
+      <div class="mt-8 hidden overflow-x-auto rounded-[28px] border border-slate-700 bg-slate-800/50 p-4 sm:block">
+        <table class="min-w-full divide-y divide-slate-700 text-left text-sm text-slate-300">
+          <thead class="border-b border-slate-700 bg-slate-700/50 text-slate-200">
             <tr>
               <th *ngIf="filterType === 'Ingreso' || filterType === 'Compartido'" class="px-4 py-3">{{ filterType === 'Compartido' ? 'Quién paga' : 'Persona' }}</th>
               <th class="px-4 py-3">{{ filterType === 'Ingreso' ? 'Motivo' : filterType === 'Compartido' ? 'Descripción' : 'Cuentas y Créditos' }}</th>
@@ -277,28 +277,28 @@
               <th class="px-4 py-3">Acciones</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-200">
-            <tr *ngFor="let row of filteredEntradas; trackBy: trackByEntrada" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-50 hover:bg-violet-100' : 'bg-white hover:bg-violet-50') : (row.estado === 'Pagado' ? 'bg-emerald-50 hover:bg-emerald-100' : 'bg-blue-50 hover:bg-blue-100')">
+          <tbody class="divide-y divide-slate-700">
+            <tr *ngFor="let row of filteredEntradas; trackBy: trackByEntrada" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-900/20 hover:bg-violet-900/30' : 'bg-slate-800 hover:bg-violet-900/10') : (row.estado === 'Pagado' ? 'bg-emerald-900/20 hover:bg-emerald-900/30' : 'bg-slate-800 hover:bg-sky-900/10')">
               <td *ngIf="filterType === 'Ingreso' || filterType === 'Compartido'" class="px-4 py-3">
                 <ng-container *ngIf="editingId !== row.id">
-                  <span *ngIf="filterType === 'Compartido'" class="rounded-full bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700">{{ row.persona.split(' ')[0] }}</span>
+                  <span *ngIf="filterType === 'Compartido'" class="rounded-full bg-violet-800/50 px-2 py-0.5 text-xs font-semibold text-violet-300">{{ row.persona.split(' ')[0] }}</span>
                   <span *ngIf="filterType === 'Ingreso'">{{ row.fuente }}</span>
                 </ng-container>
-                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.fuente" class="w-full rounded-xl border border-slate-300 px-2 py-1 text-sm" />
+                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.fuente" class="w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-sm text-white" />
               </td>
               <td class="px-4 py-3">
                 <span *ngIf="editingId !== row.id">
                   {{ row.descripcion }}
                   <span *ngIf="row.nota" class="block text-xs text-slate-400 italic">{{ row.nota }}</span>
                 </span>
-                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.descripcion" class="w-full rounded-xl border border-slate-300 px-2 py-1 text-sm" />
-                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.nota" placeholder="Nota opcional..." class="mt-1 w-full rounded-xl border border-slate-300 px-2 py-1 text-xs text-slate-500" />
+                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.descripcion" class="w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-sm text-white" />
+                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.nota" placeholder="Nota opcional..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-xs text-slate-300" />
               </td>
               <td class="px-4 py-3">
                 <span *ngIf="editingId !== row.id">{{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '-' }}</span>
-                <input *ngIf="editingId === row.id" type="number" [(ngModel)]="editBuffer.montoMensual" class="w-full rounded-xl border border-slate-300 px-2 py-1 text-sm" />
+                <input *ngIf="editingId === row.id" type="number" [(ngModel)]="editBuffer.montoMensual" class="w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-sm text-white" />
               </td>
-              <td class="px-4 py-3" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'text-violet-800 font-semibold' : 'text-slate-700') : (row.estado === 'Pagado' ? 'text-emerald-800 font-semibold' : 'text-slate-700')">{{ row.estado }}</td>
+              <td class="px-4 py-3" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'text-violet-300 font-semibold' : 'text-slate-400') : (row.estado === 'Pagado' ? 'text-emerald-300 font-semibold' : 'text-slate-400')">{{ row.estado }}</td>
               <td class="px-4 py-3">
                 <div class="flex flex-wrap gap-2">
                   <ng-container *ngIf="editingId !== row.id">
@@ -363,10 +363,10 @@
   <!-- Modal -->
   <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
     <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="closeModal()"></div>
-    <div class="relative z-10 w-full max-w-lg rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl">
+    <div class="relative z-10 w-full max-w-lg rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
       <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-base font-bold text-slate-900">Nuevo {{ filterType === 'Ingreso' ? 'ingreso' : 'gasto' }}</h2>
-        <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+        <h2 class="text-base font-bold text-white">Nuevo {{ filterType === 'Ingreso' ? 'ingreso' : 'gasto' }}</h2>
+        <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-700 hover:text-slate-200">
           <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -374,34 +374,34 @@
       </div>
       <div class="flex flex-col gap-3">
         <div *ngIf="filterType === 'Ingreso'">
-          <label class="text-xs font-semibold text-slate-500">Persona (quién paga)</label>
-          <input [(ngModel)]="nuevaEntrada.fuente" placeholder="Amorcito, Mamá..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+          <label class="text-xs font-semibold text-slate-400">Persona (quién paga)</label>
+          <input [(ngModel)]="nuevaEntrada.fuente" placeholder="Amorcito, Mamá..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
         </div>
         <div>
-          <label class="text-xs font-semibold text-slate-500">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
-          <input [(ngModel)]="nuevaEntrada.descripcion" placeholder="Arriendo, Sueldo..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+          <label class="text-xs font-semibold text-slate-400">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
+          <input [(ngModel)]="nuevaEntrada.descripcion" placeholder="Arriendo, Sueldo..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
         </div>
         <div>
-          <label class="text-xs font-semibold text-slate-500">Monto</label>
-          <input type="number" [(ngModel)]="nuevaEntrada.monto" placeholder="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+          <label class="text-xs font-semibold text-slate-400">Monto</label>
+          <input type="number" [(ngModel)]="nuevaEntrada.monto" placeholder="0" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
         </div>
         <div>
-          <label class="text-xs font-semibold text-slate-500">Estado</label>
-          <select [(ngModel)]="nuevaEntrada.estado" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none">
+          <label class="text-xs font-semibold text-slate-400">Estado</label>
+          <select [(ngModel)]="nuevaEntrada.estado" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none">
             <option value="Pendiente">Pendiente</option>
             <option value="Pagado">Pagado</option>
           </select>
         </div>
         <div>
-          <label class="text-xs font-semibold text-slate-500">Nota <span class="font-normal text-slate-400">(opcional)</span></label>
-          <input [(ngModel)]="nuevaEntrada.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
+          <label class="text-xs font-semibold text-slate-400">Nota <span class="font-normal text-slate-500">(opcional)</span></label>
+          <input [(ngModel)]="nuevaEntrada.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
         </div>
         <div *ngIf="nuevaEntrada.tipo === 'Gasto'">
           <button type="button" (click)="esCompartido = !esCompartido"
             class="flex w-full items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-sm font-semibold transition"
-            [ngClass]="esCompartido ? 'border-violet-400 bg-violet-50 text-violet-700' : 'border-slate-200 bg-white text-slate-500'">
+            [ngClass]="esCompartido ? 'border-violet-400 bg-violet-900/30 text-violet-300' : 'border-slate-600 bg-slate-700/50 text-slate-400'">
             <div class="flex h-5 w-9 shrink-0 items-center rounded-full transition"
-              [ngClass]="esCompartido ? 'bg-violet-500' : 'bg-slate-300'">
+              [ngClass]="esCompartido ? 'bg-violet-500' : 'bg-slate-600'">
               <div class="h-4 w-4 rounded-full bg-white shadow transition-all"
                 [ngClass]="esCompartido ? 'translate-x-4' : 'translate-x-0.5'"></div>
             </div>
@@ -416,17 +416,17 @@
 
           <!-- Preview del split -->
           <div *ngIf="esCompartido && nuevaEntrada.monto > 0"
-            class="mt-2 flex gap-3 rounded-xl border border-violet-200 bg-violet-50 p-3">
+            class="mt-2 flex gap-3 rounded-xl border border-violet-700/50 bg-violet-900/20 p-3">
             <div class="flex-1 text-center">
-              <p class="text-xs font-semibold text-violet-500 uppercase tracking-wide">Katherine</p>
-              <p class="mt-0.5 text-sm font-bold text-violet-700">{{ montoKathy | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-              <p class="text-xs text-violet-400">34.21%</p>
+              <p class="text-xs font-semibold text-violet-400 uppercase tracking-wide">Katherine</p>
+              <p class="mt-0.5 text-sm font-bold text-violet-300">{{ montoKathy | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+              <p class="text-xs text-violet-500">34.21%</p>
             </div>
-            <div class="w-px bg-violet-200"></div>
+            <div class="w-px bg-violet-700/50"></div>
             <div class="flex-1 text-center">
-              <p class="text-xs font-semibold text-violet-500 uppercase tracking-wide">Carlos</p>
-              <p class="mt-0.5 text-sm font-bold text-violet-700">{{ montoCarlosCompartido | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-              <p class="text-xs text-violet-400">65.79%</p>
+              <p class="text-xs font-semibold text-violet-400 uppercase tracking-wide">Carlos</p>
+              <p class="mt-0.5 text-sm font-bold text-violet-300">{{ montoCarlosCompartido | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+              <p class="text-xs text-violet-500">65.79%</p>
             </div>
           </div>
         </div>
@@ -445,22 +445,22 @@
   <!-- Modal confirmar eliminaciÃ³n -->
   <div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
     <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="cancelDelete()"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl">
+    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
       <div class="mb-5 flex flex-col items-center gap-3 text-center">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100">
-          <svg viewBox="0 0 24 24" class="h-6 w-6 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-900/40">
+          <svg viewBox="0 0 24 24" class="h-6 w-6 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M10 11v6"/><path d="M14 11v6"/>
             <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14"/>
           </svg>
         </div>
-        <h2 class="text-base font-bold text-slate-900">¿Eliminar registro?</h2>
-        <p class="text-sm text-slate-500">
-          Se eliminará <span class="font-semibold text-slate-700">{{ deleteTarget?.descripcion }}</span> permanentemente.
+        <h2 class="text-base font-bold text-white">¿Eliminar registro?</h2>
+        <p class="text-sm text-slate-400">
+          Se eliminará <span class="font-semibold text-slate-200">{{ deleteTarget?.descripcion }}</span> permanentemente.
         </p>
       </div>
       <div class="flex gap-3">
         <button type="button" (click)="cancelDelete()"
-          class="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+          class="flex-1 rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-700">
           Cancelar
         </button>
         <button type="button" (click)="doDelete()"
@@ -474,18 +474,18 @@
   <!-- Modal confirmar plantilla base -->
   <div *ngIf="showSeedModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
     <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="showSeedModal = false"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-white p-6 shadow-xl sm:rounded-3xl">
+    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
       <div class="mb-5 flex flex-col items-center gap-3 text-center">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-100">
-          <svg viewBox="0 0 24 24" class="h-6 w-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-900/40">
+          <svg viewBox="0 0 24 24" class="h-6 w-6 text-brand-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
           </svg>
         </div>
-        <h2 class="text-base font-bold text-slate-900">Cargar plantilla base</h2>
-        <p class="text-sm text-slate-500">Se cargaran todos los gastos e ingresos predeterminados para este mes.</p>
+        <h2 class="text-base font-bold text-white">Cargar plantilla base</h2>
+        <p class="text-sm text-slate-400">Se cargaran todos los gastos e ingresos predeterminados para este mes.</p>
       </div>
       <div class="flex gap-3">
-        <button type="button" (click)="showSeedModal = false" class="flex-1 rounded-xl border border-slate-300 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">Cancelar</button>
+        <button type="button" (click)="showSeedModal = false" class="flex-1 rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-700">Cancelar</button>
         <button type="button" (click)="seedMes()" class="flex-1 rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Cargar</button>
       </div>
     </div>
