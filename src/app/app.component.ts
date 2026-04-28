@@ -56,9 +56,7 @@ export class AppComponent implements OnInit {
             // Redirigir al home según perfil
             const currentUrl = this.router.url;
             const esHomeGenerico = currentUrl === '/' || currentUrl.startsWith('/ingresar');
-            if (esHomeGenerico && perfil === 'Katherine San Cristobal') {
-              this.router.navigate(['/perfumes/pedidos']);
-            } else if ((currentUrl === '/' || currentUrl.startsWith('/ingresar')) && perfil !== 'Katherine San Cristobal') {
+            if (esHomeGenerico) {
               this.router.navigate(['/home']);
             }
           }
