@@ -30,10 +30,7 @@
       <!-- Total a recibir -->
       <div class="rounded-2xl bg-violet-500 px-4 py-3 flex items-center justify-between shadow">
         <div class="flex items-center gap-2">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 text-violet-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="1" x2="12" y2="23"/>
-            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
+          <span class="material-symbols-rounded text-lg text-violet-200">attach_money</span>
           <span class="text-sm font-semibold text-violet-100">Total a recibir</span>
         </div>
         <span class="text-lg font-black text-white">{{ totalPendiente(lista) | currency:'CLP':'symbol':'1.0-0' }}</span>
@@ -42,10 +39,7 @@
       <!-- Total a comprar -->
       <div class="rounded-2xl bg-rose-500 px-4 py-3 flex items-center justify-between shadow">
         <div class="flex items-center gap-2">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 text-rose-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-            <line x1="1" y1="10" x2="23" y2="10"/>
-          </svg>
+          <span class="material-symbols-rounded text-lg text-rose-200">credit_card</span>
           <span class="text-sm font-semibold text-rose-100">Total a comprar</span>
         </div>
         <span class="text-lg font-black text-white">{{ totalCompra(lista) | currency:'CLP':'symbol':'1.0-0' }}</span>
@@ -55,10 +49,7 @@
       <div class="rounded-2xl px-4 py-3 flex items-center justify-between shadow"
         [class]="ganancia(lista) >= 0 ? 'bg-emerald-500' : 'bg-slate-500'">
         <div class="flex items-center gap-2">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-            <polyline points="17 6 23 6 23 12"/>
-          </svg>
+          <span class="material-symbols-rounded text-lg text-emerald-100">trending_up</span>
           <span class="text-sm font-semibold text-emerald-100">Ganancia estimada</span>
         </div>
         <span class="text-lg font-black text-white">{{ ganancia(lista) | currency:'CLP':'symbol':'1.0-0' }}</span>

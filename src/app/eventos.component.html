@@ -15,19 +15,9 @@
         : 'bg-slate-700 text-slate-400 hover:bg-slate-600'"
       [title]="notificacionesActivas ? 'Desactivar notificaciones' : 'Activar notificaciones'">
       <!-- Campana activa (rellena) -->
-      <svg *ngIf="notificacionesActivas" viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor">
-        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-        <circle cx="18" cy="7" r="4" class="fill-white opacity-0"/>
-      </svg>
-      <!-- Campana inactiva (solo trazo, con slash) -->
-      <span *ngIf="!notificacionesActivas" class="relative flex items-center">
-        <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          <line x1="1" y1="1" x2="23" y2="23"/>
-        </svg>
-      </span>
+      <span *ngIf="notificacionesActivas" class="material-symbols-rounded ms-filled text-base">notifications</span>
+      <!-- Campana inactiva (con slash) -->
+      <span *ngIf="!notificacionesActivas" class="material-symbols-rounded text-base">notifications_off</span>
       <span *ngIf="cargandoNotif">...</span>
       <span *ngIf="!cargandoNotif">{{ notificacionesActivas ? 'Activas' : 'Desactivadas' }}</span>
     </button>
@@ -61,16 +51,8 @@
                 [ngClass]="evento.tipo === 'Compartido'
                   ? 'bg-violet-500/20 text-violet-300'
                   : 'bg-slate-700 text-slate-300'">
-                <svg *ngIf="evento.tipo === 'Compartido'" viewBox="0 0 24 24" class="h-3 w-3 mr-1" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-                <svg *ngIf="evento.tipo === 'Personal'" viewBox="0 0 24 24" class="h-3 w-3 mr-1" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
+                <span *ngIf="evento.tipo === 'Compartido'" class="material-symbols-rounded text-xs mr-1">group</span>
+                <span *ngIf="evento.tipo === 'Personal'" class="material-symbols-rounded text-xs mr-1">person</span>
                 {{ evento.tipo }}
               </span>
             </div>
@@ -80,12 +62,7 @@
 
             <!-- Fecha -->
             <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
+              <span class="material-symbols-rounded text-sm">calendar_today</span>
               {{ formatFecha(evento.fechaInicio, evento.fechaFin) }}
             </p>
 
@@ -99,19 +76,11 @@
           <div class="flex items-center gap-1 shrink-0">
             <button (click)="openEditModal(evento)"
               class="rounded-full p-1.5 text-slate-400 hover:bg-slate-700/70 hover:text-white transition">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-              </svg>
+              <span class="material-symbols-rounded text-lg">edit</span>
             </button>
             <button (click)="confirmDelete(evento)"
               class="rounded-full p-1.5 text-slate-400 hover:bg-red-900/30 hover:text-red-400 transition">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                <path d="M10 11v6"/><path d="M14 11v6"/>
-                <path d="M9 6V4h6v2"/>
-              </svg>
+              <span class="material-symbols-rounded text-lg">delete</span>
             </button>
           </div>
 
@@ -121,12 +90,7 @@
 
     <ng-template #sinEventos>
       <div class="flex flex-col items-center justify-center py-16 text-center">
-        <svg viewBox="0 0 24 24" class="h-12 w-12 text-slate-600 mb-3" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="3" y="4" width="18" height="18" rx="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
+        <span class="material-symbols-rounded text-5xl text-slate-600 mb-3">calendar_month</span>
         <p class="text-sm font-semibold text-slate-400">No hay eventos próximos</p>
         <p class="text-xs text-slate-400 mt-1">Toca el + para agregar uno</p>
       </div>
@@ -138,11 +102,7 @@
   <div *ngIf="eventosVencidos.length > 0" class="px-4 mt-6">
     <button (click)="showPasados = !showPasados"
       class="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition mb-3">
-      <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 transition-transform"
-        [ngClass]="showPasados ? 'rotate-90' : ''"
-        fill="none" stroke="currentColor" stroke-width="2.5">
-        <polyline points="9 18 15 12 9 6"/>
-      </svg>
+      <span [class]="'material-symbols-rounded text-base transition-transform ' + (showPasados ? 'rotate-90' : '')">chevron_right</span>
       Eventos pasados ({{ eventosVencidos.length }})
     </button>
 
@@ -162,31 +122,18 @@
             </div>
             <p class="text-sm font-bold text-slate-300 leading-snug">{{ evento.titulo }}</p>
             <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2"/>
-                <line x1="16" y1="2" x2="16" y2="6"/>
-                <line x1="8" y1="2" x2="8" y2="6"/>
-                <line x1="3" y1="10" x2="21" y2="10"/>
-              </svg>
+              <span class="material-symbols-rounded text-sm">calendar_today</span>
               {{ formatFecha(evento.fechaInicio, evento.fechaFin) }}
             </p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <button (click)="openEditModal(evento)"
               class="rounded-full p-1.5 text-slate-400 hover:bg-slate-700 hover:text-white transition">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-              </svg>
+              <span class="material-symbols-rounded text-lg">edit</span>
             </button>
             <button (click)="confirmDelete(evento)"
               class="rounded-full p-1.5 text-slate-400 hover:bg-red-900/30 hover:text-red-400 transition">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-                <path d="M10 11v6"/><path d="M14 11v6"/>
-                <path d="M9 6V4h6v2"/>
-              </svg>
+              <span class="material-symbols-rounded text-lg">delete</span>
             </button>
           </div>
         </div>
@@ -197,10 +144,7 @@
   <!-- FAB -->
   <button (click)="openAddModal()"
     class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 transition-all active:scale-95">
-    <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5">
-      <line x1="12" y1="5" x2="12" y2="19"/>
-      <line x1="5" y1="12" x2="19" y2="12"/>
-    </svg>
+    <span class="material-symbols-rounded text-3xl text-white">add</span>
   </button>
 
   <!-- ── Modal Agregar / Editar ─────────────────────────────── -->
@@ -259,12 +203,7 @@
               [ngClass]="form.tipo === 'Compartido'
                 ? 'bg-violet-600 border-violet-600 text-white'
                 : 'border-slate-700 text-slate-300 hover:border-violet-500 bg-slate-700/50'">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
+              <span class="material-symbols-rounded text-xl">group</span>
               Compartido
             </button>
             <button type="button" (click)="form.tipo = 'Personal'"
@@ -272,10 +211,7 @@
               [ngClass]="form.tipo === 'Personal'
                 ? 'bg-slate-600 border-slate-600 text-white'
                 : 'border-slate-700 text-slate-300 hover:border-slate-500 bg-slate-700/50'">
-              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                <circle cx="12" cy="7" r="4"/>
-              </svg>
+              <span class="material-symbols-rounded text-xl">person</span>
               Solo yo
             </button>
           </div>

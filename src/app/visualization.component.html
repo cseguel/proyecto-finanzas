@@ -31,15 +31,11 @@
       <!-- Navegación de mes -->
       <div class="flex items-center justify-between gap-2">
         <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
+          <span class="material-symbols-rounded text-xl">chevron_left</span>
         </button>
         <span class="text-base font-bold text-white capitalize">{{ mesLabel }}</span>
         <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
+          <span class="material-symbols-rounded text-xl">chevron_right</span>
         </button>
       </div>
 
@@ -58,11 +54,7 @@
       <div *ngIf="tieneEntradas && !esMesActual" class="mt-4 flex justify-end">
         <button type="button" (click)="duplicarDesdeAnterior()"
           class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:bg-slate-50">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
+          <span class="material-symbols-rounded text-sm">download</span>
           Cargar mismos datos del mes pasado
         </button>
       </div>
@@ -76,10 +68,7 @@
           [ngClass]="filterType === 'Gasto'
             ? 'border-rose-400 bg-rose-900/30 text-rose-300 shadow-md'
             : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-            <line x1="1" y1="10" x2="23" y2="10"/>
-          </svg>
+          <span class="material-symbols-rounded text-base">credit_card</span>
           <span class="text-xs font-semibold sm:text-sm">Gastos</span>
         </button>
 
@@ -89,11 +78,7 @@
           [ngClass]="filterType === 'Ingreso'
             ? 'border-emerald-400 bg-emerald-900/30 text-emerald-300 shadow-md'
             : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="6" width="20" height="12" rx="2"/>
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M2 10h2m16 0h2M2 14h2m16 0h2"/>
-          </svg>
+          <span class="material-symbols-rounded text-base">payments</span>
           <span class="text-xs font-semibold sm:text-sm">Ingresos</span>
         </button>
 
@@ -103,12 +88,7 @@
           [ngClass]="filterType === 'Compartido'
             ? 'border-violet-400 bg-violet-900/30 text-violet-300 shadow-md'
             : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <svg viewBox="0 0 24 24" class="h-5 w-5 sm:h-7 sm:w-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-            <circle cx="9" cy="7" r="4"/>
-            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
+          <span class="material-symbols-rounded text-base">group</span>
           <span class="text-xs font-semibold sm:text-sm">Juntos</span>
         </button>
       </div>
@@ -121,28 +101,28 @@
             class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
             [ngClass]="sortBy === 'descripcion' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
             A–Z
-            <svg *ngIf="sortBy === 'descripcion'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
-              <polyline *ngIf="sortDir === 'desc'" points="6 9 12 15 18 9"/>
-            </svg>
+            <ng-container *ngIf="sortBy === 'descripcion'">
+              <span *ngIf="sortDir === 'asc'" class="material-symbols-rounded text-xs">arrow_upward</span>
+              <span *ngIf="sortDir === 'desc'" class="material-symbols-rounded text-xs">arrow_downward</span>
+            </ng-container>
           </button>
           <button type="button" (click)="setSort('montoMensual')"
             class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
             [ngClass]="sortBy === 'montoMensual' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
             Monto
-            <svg *ngIf="sortBy === 'montoMensual'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
-              <polyline *ngIf="sortDir === 'desc'" points="6 9 12 15 18 9"/>
-            </svg>
+            <ng-container *ngIf="sortBy === 'montoMensual'">
+              <span *ngIf="sortDir === 'asc'" class="material-symbols-rounded text-xs">arrow_upward</span>
+              <span *ngIf="sortDir === 'desc'" class="material-symbols-rounded text-xs">arrow_downward</span>
+            </ng-container>
           </button>
           <button type="button" (click)="setSort('estado')"
             class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
             [ngClass]="sortBy === 'estado' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
             Estado
-            <svg *ngIf="sortBy === 'estado'" viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline *ngIf="sortDir === 'asc'"  points="18 15 12 9 6 15"/>
-              <polyline *ngIf="sortDir === 'desc'" points="6 9 12 15 18 9"/>
-            </svg>
+            <ng-container *ngIf="sortBy === 'estado'">
+              <span *ngIf="sortDir === 'asc'" class="material-symbols-rounded text-xs">arrow_upward</span>
+              <span *ngIf="sortDir === 'desc'" class="material-symbols-rounded text-xs">arrow_downward</span>
+            </ng-container>
           </button>
         </div>
       </div>
@@ -206,23 +186,15 @@
                   class="rounded-full p-2 text-white transition"
                   [ngClass]="row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700'"
                   [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 12l2 2 4-4" /><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-                  </svg>
+                  <span class="material-symbols-rounded ms-filled text-base">check_circle</span>
                 </button>
                 <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
                   class="rounded-full bg-amber-500 p-2 text-white transition hover:bg-amber-600">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                  </svg>
+                  <span class="material-symbols-rounded text-base">edit</span>
                 </button>
                 <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
                   class="rounded-full bg-rose-600 p-2 text-white transition hover:bg-rose-700">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M10 11v6" /><path d="M14 11v6" />
-                    <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14" />
-                  </svg>
+                  <span class="material-symbols-rounded text-base">delete</span>
                 </button>
               </div>
             </div>
@@ -249,15 +221,10 @@
               </div>
               <div class="flex justify-end gap-2 pt-1">
                 <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-                    <polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" />
-                  </svg>
+                  <span class="material-symbols-rounded text-base">save</span>
                 </button>
                 <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 p-2 text-white transition hover:bg-slate-500" aria-label="Cancelar">
-                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
+                  <span class="material-symbols-rounded text-base">close</span>
                 </button>
               </div>
             </div>
@@ -307,36 +274,23 @@
                       [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'"
                       class="rounded-full p-2 text-white transition"
                       [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-600 hover:bg-violet-700' : 'bg-violet-500 hover:bg-violet-600') : (row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700')">
-                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 12l2 2 4-4" /><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
-                      </svg>
+                      <span class="material-symbols-rounded ms-filled text-base">check_circle</span>
                     </button>
                     <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
                       class="rounded-full bg-amber-500 p-2 text-white transition hover:bg-amber-600">
-                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                      </svg>
+                      <span class="material-symbols-rounded text-base">edit</span>
                     </button>
                     <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
                       class="rounded-full bg-rose-600 p-2 text-white transition hover:bg-rose-700">
-                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M10 11v6" /><path d="M14 11v6" />
-                        <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14" />
-                      </svg>
+                      <span class="material-symbols-rounded text-base">delete</span>
                     </button>
                   </ng-container>
                   <ng-container *ngIf="editingId === row.id">
                     <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 p-2 text-white transition hover:bg-emerald-700" aria-label="Guardar">
-                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-                        <polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" />
-                      </svg>
+                      <span class="material-symbols-rounded text-base">save</span>
                     </button>
                     <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 p-2 text-white transition hover:bg-slate-500" aria-label="Cancelar">
-                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-                      </svg>
+                      <span class="material-symbols-rounded text-base">close</span>
                     </button>
                   </ng-container>
                 </div>
@@ -356,9 +310,7 @@
     (click)="openModal()"
     aria-label="Agregar registro"
     class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition hover:bg-brand-700 active:scale-95">
-    <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-    </svg>
+    <span class="material-symbols-rounded text-3xl">add</span>
   </button>
 
   <!-- Modal -->
@@ -368,9 +320,7 @@
       <div class="mb-4 flex items-center justify-between">
         <h2 class="text-base font-bold text-white">Nuevo {{ filterType === 'Ingreso' ? 'ingreso' : 'gasto' }}</h2>
         <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-700 hover:text-slate-200">
-          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+          <span class="material-symbols-rounded text-xl">close</span>
         </button>
       </div>
       <div class="flex flex-col gap-3">
@@ -406,12 +356,7 @@
               <div class="h-4 w-4 rounded-full bg-white shadow transition-all"
                 [ngClass]="esCompartido ? 'translate-x-4' : 'translate-x-0.5'"></div>
             </div>
-            <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
+            <span class="material-symbols-rounded text-base shrink-0">group</span>
             Gasto compartido (Juntos)
           </button>
 
@@ -449,10 +394,7 @@
     <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
       <div class="mb-5 flex flex-col items-center gap-3 text-center">
         <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-900/40">
-          <svg viewBox="0 0 24 24" class="h-6 w-6 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M10 11v6"/><path d="M14 11v6"/>
-            <path d="M5 6l1 14c.1 1 .9 1 1 1h10c1 0 1-.9 1-1l1-14"/>
-          </svg>
+          <span class="material-symbols-rounded text-2xl text-rose-400">delete</span>
         </div>
         <h2 class="text-base font-bold text-white">¿Eliminar registro?</h2>
         <p class="text-sm text-slate-400">
@@ -478,9 +420,7 @@
     <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
       <div class="mb-5 flex flex-col items-center gap-3 text-center">
         <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-900/40">
-          <svg viewBox="0 0 24 24" class="h-6 w-6 text-brand-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-          </svg>
+          <span class="material-symbols-rounded text-2xl text-brand-400">layers</span>
         </div>
         <h2 class="text-base font-bold text-white">Cargar plantilla base</h2>
         <p class="text-sm text-slate-400">Se cargaran todos los gastos e ingresos predeterminados para este mes.</p>
