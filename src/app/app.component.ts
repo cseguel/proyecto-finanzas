@@ -37,7 +37,8 @@ export class AppComponent implements OnInit {
     if (url.startsWith('/estado-cuenta')) return 'Estado de cuenta';
     if (url.startsWith('/cumpleanos')) return 'Cumpleaños';
     if (url.startsWith('/notas')) return 'Notas';
-    if (url.startsWith('/home')) return 'Finanzas';
+    if (url.startsWith('/finanzas')) return 'Mis finanzas';
+    if (url.startsWith('/home')) return 'Inicio';
     return 'Mis finanzas';
   }
 

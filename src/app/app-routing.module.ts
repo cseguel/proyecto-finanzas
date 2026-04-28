@@ -12,12 +12,14 @@ import { EstadoCuentaComponent } from './estado-cuenta.component';
 import { PerfumesTotalesComponent } from './perfumes-totales.component';
 import { CumpleanosComponent } from './cumpleanos.component';
 import { NotasComponent } from './notas.component';
+import { HomeComponent } from './home.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent },
+  { path: 'finanzas', component: VisualizationComponent },
   { path: 'ingresar', component: EntryComponent },
-  { path: 'home', component: VisualizationComponent },
-  { path: 'visualizar', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'visualizar', redirectTo: 'finanzas', pathMatch: 'full' },
   { path: 'totales', component: TotalesComponent },
   { path: 'cobranzas', component: CobranzasComponent },
   { path: 'eventos', component: EventosComponent },
