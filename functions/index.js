@@ -88,6 +88,77 @@ exports.notificarEventosHoy = functions.pubsub
   });
 
 /**
+ * Se ejecuta todos los días a las 8:00 AM hora de Chile.
+ * Busca cumpleaños cuyo mes y día coincidan con hoy y envía push.
+ */
+exports.notificarCumpleanosHoy = functions.pubsub
+  .schedule('0 8 * * *')
+  .timeZone('America/Santiago')
+  .onRun(async () => {
+    const db = admin.firestore();
+
+    const hoy = new Date(
+      new Date().toLocaleString('en-US', { timeZone: 'America/Santiago' })
+    );
+    const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dd = String(hoy.getDate()).padStart(2, '0');
+    // Buscar documentos cuya fecha termine en -MM-DD
+    const cumplesnap = await db.collection('cumpleanos').get();
+    const hoy_mmd = `${mm}-${dd}`;
+
+    const cumpleHoy = cumplesnap.docs.filter(d => {
+      const fecha = d.data().fecha ?? '';
+      return fecha.slice(5) === hoy_mmd; // YYYY-MM-DD -> MM-DD
+    });
+
+    if (cumpleHoy.length === 0) {
+      console.log('Sin cumpleaños hoy.');
+      return null;
+    }
+
+    const tokensSnap = await db.collection('fcm_tokens').get();
+    if (tokensSnap.empty) return null;
+
+    const tokenMap = {};
+    tokensSnap.docs.forEach(d => { tokenMap[d.id] = d.data().token; });
+    const todosLosTokens = Object.values(tokenMap);
+
+    for (const cumpleDoc of cumpleHoy) {
+      const c = cumpleDoc.data();
+      const nombre = c.nombre ?? 'Alguien';
+      const tipo   = c.tipo ?? 'Compartido';
+      const persona = c.persona ?? '';
+      const anioNac = parseInt((c.fecha ?? '').split('-')[0], 10);
+      const edad = hoy.getFullYear() - anioNac;
+
+      let tokens = [];
+      if (tipo === 'Compartido') {
+        tokens = todosLosTokens;
+      } else {
+        const clave = persona.replace(/ /g, '_');
+        if (tokenMap[clave]) tokens = [tokenMap[clave]];
+      }
+
+      if (tokens.length === 0) continue;
+
+      try {
+        await admin.messaging().sendEachForMulticast({
+          tokens,
+          notification: {
+            title: '🎂 Cumpleaños hoy',
+            body: `${nombre} cumple ${edad} años hoy!`,
+          },
+        });
+        console.log(`Notificación enviada: ${nombre} cumple ${edad}`);
+      } catch (err) {
+        console.error(`Error enviando cumpleaños "${nombre}":`, err);
+      }
+    }
+
+    return null;
+  });
+
+/**
  * Se ejecuta el último día de cada mes a las 8:00 PM hora de Chile.
  * Envía un resumen financiero mensual por email a Carlos y Katherine.
  */

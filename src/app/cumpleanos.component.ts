@@ -4,6 +4,7 @@ import {
   addDoc, updateDoc, deleteDoc, doc, deleteField,
 } from '@angular/fire/firestore';
 import { FinanzasService } from './finanzas.service';
+import { NotificationService } from './notification.service';
 import { Subscription } from 'rxjs';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -14,6 +15,8 @@ export interface Cumpleano {
   nombre: string;
   fecha: string; // YYYY-MM-DD
   nota?: string;
+  tipo: 'Personal' | 'Compartido';
+  persona: string;
 }
 
 @Component({
@@ -23,10 +26,13 @@ export interface Cumpleano {
 })
 export class CumpleanosComponent implements OnInit, OnDestroy {
   allCumpleanos: Cumpleano[] = [];
+  notificacionesActivas = false;
+  cargandoNotif = false;
+  mensajeNotif: string | null = null;
 
   showModal = false;
   editingId: string | null = null;
-  form: { nombre: string; fecha: string; nota: string } = this.emptyForm();
+  form: { nombre: string; fecha: string; nota: string; tipo: 'Personal' | 'Compartido'; persona: string } = this.emptyForm();
 
   showDeleteModal = false;
   deleteTarget: { id: string; nombre: string } | null = null;
@@ -36,6 +42,7 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
   constructor(
     private firestore: Firestore,
     public finanzasService: FinanzasService,
+    private notificationService: NotificationService,
   ) {}
 
   ngOnInit(): void {
@@ -45,9 +52,50 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
         this.allCumpleanos = data;
       })
     );
+    this.notificationService.estaActivo(this.activeProfile).then(v => {
+      this.notificacionesActivas = v;
+    });
   }
 
   ngOnDestroy(): void { this.sub.unsubscribe(); }
+
+  async toggleNotificaciones(): Promise<void> {
+    if (this.cargandoNotif) return;
+    this.cargandoNotif = true;
+    this.mensajeNotif = null;
+    try {
+      if (this.notificacionesActivas) {
+        await this.notificationService.desactivar(this.activeProfile);
+        this.notificacionesActivas = false;
+        this.mostrarMensaje('Notificaciones de cumplea\u00f1os desactivadas');
+      } else {
+        if (!('Notification' in window)) {
+          this.mostrarMensaje('Tu navegador no soporta notificaciones');
+          return;
+        }
+        if ((Notification as any).permission === 'denied') {
+          this.mostrarMensaje('Permiso bloqueado. Acti\u00e9valo manualmente en la configuraci\u00f3n del navegador');
+          return;
+        }
+        const ok = await this.notificationService.activar(this.activeProfile);
+        this.notificacionesActivas = ok;
+        if (!ok) {
+          this.mostrarMensaje('No se pudo activar. Revisa los permisos del navegador');
+        } else {
+          this.mostrarMensaje('\u00a1Te avisaremos el d\u00eda del cumplea\u00f1os! \u2713');
+        }
+      }
+    } catch (e) {
+      this.mostrarMensaje('Error al configurar notificaciones');
+    } finally {
+      this.cargandoNotif = false;
+    }
+  }
+
+  private mostrarMensaje(msg: string): void {
+    this.mensajeNotif = msg;
+    setTimeout(() => { this.mensajeNotif = null; }, 4000);
+  }
 
   private get hoy(): Date {
     const d = new Date(); d.setHours(0, 0, 0, 0); return d;
@@ -85,10 +133,16 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
     return `${DIAS[proximo.getDay()]} ${proximo.getDate()} de ${MESES[proximo.getMonth()]} ${proximo.getFullYear()}`;
   }
 
+  get activeProfile(): string { return this.finanzasService.getActiveProfile(); }
+
+  private esVisible(c: Cumpleano): boolean {
+    return c.tipo === 'Compartido' || c.persona === this.activeProfile;
+  }
+
   get cumpleanosOrdenados(): Cumpleano[] {
-    return [...this.allCumpleanos].sort((a, b) =>
-      this.diasRestantes(a.fecha) - this.diasRestantes(b.fecha)
-    );
+    return [...this.allCumpleanos]
+      .filter(c => this.esVisible(c))
+      .sort((a, b) => this.diasRestantes(a.fecha) - this.diasRestantes(b.fecha));
   }
 
   cardClass(fecha: string): string {
@@ -111,7 +165,7 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
   // ── CRUD ──────────────────────────────────────────────────
 
   private emptyForm() {
-    return { nombre: '', fecha: '', nota: '' };
+    return { nombre: '', fecha: '', nota: '', tipo: 'Compartido' as 'Compartido', persona: this.activeProfile };
   }
 
   openAddModal(): void {
@@ -122,7 +176,7 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
 
   openEditModal(c: Cumpleano): void {
     this.editingId = c.id ?? null;
-    this.form = { nombre: c.nombre, fecha: c.fecha, nota: c.nota ?? '' };
+    this.form = { nombre: c.nombre, fecha: c.fecha, nota: c.nota ?? '', tipo: c.tipo ?? 'Compartido', persona: c.persona ?? this.activeProfile };
     this.showModal = true;
   }
 
@@ -133,6 +187,8 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
       const data: any = {
         nombre: this.form.nombre.trim(),
         fecha: this.form.fecha,
+        tipo: this.form.tipo,
+        persona: this.form.persona,
         nota: this.form.nota.trim() !== '' ? this.form.nota.trim() : deleteField(),
       };
       await updateDoc(doc(this.firestore, 'cumpleanos', this.editingId), data);
@@ -140,6 +196,8 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
       const data: any = {
         nombre: this.form.nombre.trim(),
         fecha: this.form.fecha,
+        tipo: this.form.tipo,
+        persona: this.activeProfile,
       };
       if (this.form.nota.trim()) data.nota = this.form.nota.trim();
       await addDoc(collection(this.firestore, 'cumpleanos'), data);
