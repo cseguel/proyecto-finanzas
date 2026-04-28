@@ -147,10 +147,10 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
 
   cardClass(fecha: string): string {
     const dias = this.diasRestantes(fecha);
-    if (dias === 0) return 'bg-pink-50 border-pink-300';
-    if (dias <= 7)  return 'bg-amber-50 border-amber-200';
-    if (dias <= 30) return 'bg-sky-50 border-sky-200';
-    return 'bg-white border-slate-200';
+    if (dias === 0) return 'bg-pink-900/20 border-pink-800/50';
+    if (dias <= 7)  return 'bg-amber-900/20 border-amber-800/50';
+    if (dias <= 30) return 'bg-sky-900/20 border-sky-800/50';
+    return 'bg-slate-800 border-slate-700';
   }
 
   badge(fecha: string): { text: string; cls: string } {
@@ -159,7 +159,7 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
     if (dias === 1) return { text: 'Mañana',   cls: 'bg-orange-500 text-white' };
     if (dias <= 7)  return { text: `En ${dias} días`, cls: 'bg-amber-500 text-white' };
     if (dias <= 30) return { text: `En ${dias} días`, cls: 'bg-sky-500 text-white' };
-    return { text: `En ${dias} días`, cls: 'bg-slate-300 text-slate-600' };
+    return { text: `En ${dias} días`, cls: 'bg-slate-600 text-slate-200' };
   }
 
   // ── CRUD ──────────────────────────────────────────────────

@@ -155,15 +155,15 @@ export class EventosComponent implements OnInit, OnDestroy {
 
   cardClass(evento: Evento): string {
     const dias = this.diasRestantes(evento.fechaInicio);
-    if (dias <= 0)  return 'bg-red-50 border-red-200';
-    if (dias <= 7)  return 'bg-amber-50 border-amber-200';
-    if (dias <= 30) return 'bg-sky-50 border-sky-200';
-    return 'bg-teal-50 border-teal-200';
+    if (dias <= 0)  return 'bg-red-900/20 border-red-800/50';
+    if (dias <= 7)  return 'bg-amber-900/20 border-amber-800/50';
+    if (dias <= 30) return 'bg-sky-900/20 border-sky-800/50';
+    return 'bg-teal-900/20 border-teal-800/50';
   }
 
   badge(evento: Evento): { text: string; cls: string } {
     const dias = this.diasRestantes(evento.fechaInicio);
-    if (dias < 0)  return { text: 'Pasado',  cls: 'bg-slate-200 text-slate-600' };
+    if (dias < 0)  return { text: 'Pasado',  cls: 'bg-slate-700 text-slate-300' };
     if (dias === 0) return { text: '¡Hoy!',  cls: 'bg-red-500 text-white' };
     if (dias === 1) return { text: 'Mañana', cls: 'bg-orange-500 text-white' };
     if (dias <= 7)  return { text: `En ${dias} días`, cls: 'bg-amber-500 text-white' };

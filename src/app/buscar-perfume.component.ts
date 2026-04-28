@@ -191,8 +191,8 @@ export class BuscarPerfumeComponent {
 
   get generoColor(): string {
     return this.resultado?.genero === 'Masculino'
-      ? 'bg-blue-50 text-blue-700 border-blue-200'
-      : 'bg-pink-50 text-pink-700 border-pink-200';
+      ? 'bg-blue-900/30 text-blue-300 border-blue-700'
+      : 'bg-pink-900/30 text-pink-300 border-pink-700';
   }
 
   get generoAccent(): string {

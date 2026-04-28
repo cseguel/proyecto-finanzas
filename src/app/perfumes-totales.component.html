@@ -1,8 +1,8 @@
-<div class="mx-auto max-w-2xl px-4 py-6 pb-24">
+<div class="mx-auto max-w-2xl px-4 py-6 pb-24 min-h-screen bg-slate-900">
 
   <!-- Encabezado -->
   <div class="mb-6">
-    <h1 class="text-xl font-bold text-slate-800 dark:text-slate-100">Resumen de Pedidos</h1>
+    <h1 class="text-xl font-bold text-white">Resumen de Pedidos</h1>
     <p class="text-xs text-slate-400 mt-0.5">Totales y evolución de ventas</p>
   </div>
 
@@ -10,16 +10,16 @@
 
     <!-- Badges de estado -->
     <div class="flex flex-wrap gap-2 mb-4">
-      <span class="rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700">
+      <span class="rounded-xl bg-amber-900/30 px-3 py-1.5 text-xs font-semibold text-amber-400">
         Pendiente de compra: {{ countEstado(lista, 'Pendiente de compra') }}
       </span>
-      <span class="rounded-xl bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+      <span class="rounded-xl bg-blue-900/30 px-3 py-1.5 text-xs font-semibold text-blue-400">
         Comprado: {{ countEstado(lista, 'Comprado') }}
       </span>
-      <span class="rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+      <span class="rounded-xl bg-emerald-900/30 px-3 py-1.5 text-xs font-semibold text-emerald-400">
         Entregado: {{ countEstado(lista, 'Entregado') }}
       </span>
-      <span class="rounded-xl bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700">
+      <span class="rounded-xl bg-violet-900/30 px-3 py-1.5 text-xs font-semibold text-violet-400">
         Pagado: {{ countEstado(lista, 'Pagado') }}
       </span>
     </div>
@@ -68,11 +68,11 @@
     <!-- Lista de compra -->
     <ng-container *ngIf="listaCompra(lista) as compra">
       <div *ngIf="compra.length > 0" class="mb-6">
-        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2 uppercase tracking-wide">Lista de compra</p>
-        <div class="rounded-2xl border border-slate-100 dark:border-slate-700 bg-white dark:bg-slate-800 divide-y divide-slate-100 dark:divide-slate-700 shadow-sm overflow-hidden">
+        <p class="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">Lista de compra</p>
+        <div class="rounded-2xl border border-slate-700 bg-slate-800 divide-y divide-slate-700 shadow-sm overflow-hidden">
           <div *ngFor="let item of compra" class="flex items-center justify-between px-4 py-2.5">
-            <span class="text-sm text-slate-700 dark:text-slate-200">{{ item.perfume }}</span>
-            <span class="text-sm font-bold text-violet-600 dark:text-violet-400">x{{ item.cantidad }}</span>
+            <span class="text-sm text-slate-200">{{ item.perfume }}</span>
+            <span class="text-sm font-bold text-violet-400">x{{ item.cantidad }}</span>
           </div>
         </div>
       </div>
@@ -80,15 +80,15 @@
 
     <!-- Gráfico ventas por mes -->
     <ng-container *ngIf="ventasPorMes(lista) as datos">
-      <div *ngIf="datos.length > 1" class="rounded-2xl bg-white border border-slate-100 p-4 shadow-sm dark:bg-slate-800 dark:border-slate-700">
-        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-3">Ingresos últimos meses</p>
+      <div *ngIf="datos.length > 1" class="rounded-2xl bg-slate-800 border border-slate-700 p-4 shadow-sm">
+        <p class="text-xs font-semibold text-slate-400 mb-3">Ingresos últimos meses</p>
         <div class="flex items-end gap-1 h-24">
           <ng-container *ngFor="let d of datos">
             <div class="flex flex-col items-center gap-0.5 flex-1">
-              <span class="text-[10px] text-slate-400 dark:text-slate-500">{{ (d.ingresos / 1000 | number:'1.0-0') }}k</span>
-              <div class="w-full rounded-t-md bg-violet-400 dark:bg-violet-500 transition-all"
+              <span class="text-[10px] text-slate-400">{{ (d.ingresos / 1000 | number:'1.0-0') }}k</span>
+              <div class="w-full rounded-t-md bg-violet-500 transition-all"
                 [style.height.px]="(d.ingresos / maxIngresos(datos)) * 64"></div>
-              <span class="text-[10px] text-slate-500 dark:text-slate-400">{{ d.mes }}</span>
+              <span class="text-[10px] text-slate-400">{{ d.mes }}</span>
             </div>
           </ng-container>
         </div>
@@ -101,14 +101,14 @@
   <ng-template #skeletonTpl>
     <div class="animate-pulse space-y-3">
       <div class="flex gap-2 flex-wrap">
-        <div class="h-7 w-36 rounded-xl bg-slate-200"></div>
-        <div class="h-7 w-28 rounded-xl bg-slate-200"></div>
-        <div class="h-7 w-32 rounded-xl bg-slate-200"></div>
+        <div class="h-7 w-36 rounded-xl bg-slate-700"></div>
+        <div class="h-7 w-28 rounded-xl bg-slate-700"></div>
+        <div class="h-7 w-32 rounded-xl bg-slate-700"></div>
       </div>
-      <div class="h-14 rounded-2xl bg-violet-200"></div>
-      <div class="h-14 rounded-2xl bg-rose-200"></div>
-      <div class="h-14 rounded-2xl bg-emerald-200"></div>
-      <div class="h-32 rounded-2xl bg-slate-100 mt-4"></div>
+      <div class="h-14 rounded-2xl bg-violet-900/40"></div>
+      <div class="h-14 rounded-2xl bg-rose-900/40"></div>
+      <div class="h-14 rounded-2xl bg-emerald-900/40"></div>
+      <div class="h-32 rounded-2xl bg-slate-800 mt-4"></div>
     </div>
   </ng-template>
 
