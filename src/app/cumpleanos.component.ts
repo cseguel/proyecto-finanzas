@@ -147,10 +147,10 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
 
   cardClass(fecha: string): string {
     const dias = this.diasRestantes(fecha);
-    if (dias === 0) return 'bg-pink-900/20 border-pink-800/50';
-    if (dias <= 7)  return 'bg-amber-900/20 border-amber-800/50';
-    if (dias <= 30) return 'bg-sky-900/20 border-sky-800/50';
-    return 'bg-slate-800 border-slate-700';
+    if (dias === 0) return 'border-l-pink-500';
+    if (dias <= 7)  return 'border-l-amber-500';
+    if (dias <= 30) return 'border-l-blue-500';
+    return 'border-l-emerald-500';
   }
 
   badge(fecha: string): { text: string; cls: string } {

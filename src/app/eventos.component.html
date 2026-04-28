@@ -45,7 +45,7 @@
 
     <ng-container *ngIf="eventosFiltrados.length > 0; else sinEventos">
       <div *ngFor="let evento of eventosFiltrados"
-        class="rounded-2xl border p-4 shadow-sm"
+        class="rounded-2xl bg-slate-800 border border-slate-700 border-l-4 p-4 shadow-sm"
         [ngClass]="cardClass(evento)">
 
         <div class="flex items-start justify-between gap-2">
