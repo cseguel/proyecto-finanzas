@@ -26,7 +26,7 @@
               <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
               <line x1="1" y1="10" x2="23" y2="10"/>
             </svg>
-            <span class="flex-1 text-left">Mis finanzas</span>
+            <span class="flex-1 text-left">Finanzas</span>
             <svg [class]="'h-3.5 w-3.5 text-slate-400 transition-transform ' + (finanzasSubmenuOpen ? 'rotate-180' : '')"
               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 12 15 18 9"/>
@@ -41,7 +41,7 @@
                 <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
                 <line x1="1" y1="10" x2="23" y2="10"/>
               </svg>
-              Finanzas
+              Mis finanzas
             </a>
             <a routerLink="/totales" (click)="closeMenu()"
               class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
@@ -50,14 +50,14 @@
                 <line x1="12" y1="20" x2="12" y2="4"/>
                 <line x1="6"  y1="20" x2="6"  y2="14"/>
               </svg>
-              Totales
+              Resumen
             </a>
             <a routerLink="/cobranzas" (click)="closeMenu()"
               class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
               <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
               </svg>
-              Cobranzas
+              Cobros
             </a>
             <a routerLink="/estado-cuenta" (click)="closeMenu()"
               class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
@@ -68,7 +68,7 @@
                 <line x1="16" y1="17" x2="8" y2="17"/>
                 <polyline points="10 9 9 9 8 9"/>
               </svg>
-              Estado de cuenta
+              Estados de cuenta
             </a>
           </div>
 
