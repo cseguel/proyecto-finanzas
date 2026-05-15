@@ -5,29 +5,18 @@
   class="flex flex-col items-center justify-center min-h-[70vh] px-4 gap-6">
 
   <div class="flex flex-col items-center gap-2 text-center">
-    <div class="rounded-full bg-indigo-100 dark:bg-indigo-900/40 p-4">
-      <svg viewBox="0 0 24 24" class="h-8 w-8 text-indigo-500" fill="none"
-        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="12" y1="18" x2="12" y2="12"/>
-        <line x1="9" y1="15" x2="15" y2="15"/>
-      </svg>
+    <div class="rounded-full bg-indigo-900/40 p-4">
+      <span class="material-symbols-rounded text-4xl text-indigo-500">upload_file</span>
     </div>
-    <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">Estado de cuenta</h2>
-    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
+    <h2 class="text-lg font-bold text-white">Estado de cuenta</h2>
+    <p class="text-sm text-slate-400 max-w-xs">
       Sube tu PDF (con o sin contraseña). El análisis ocurre <strong>solo en tu dispositivo</strong> — nada se envía a internet.
     </p>
   </div>
 
   <label
-    class="flex flex-col items-center gap-3 w-full max-w-sm cursor-pointer rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-900/20 px-6 py-10 transition hover:bg-indigo-100 dark:hover:bg-indigo-900/40 active:scale-95">
-    <svg viewBox="0 0 24 24" class="h-6 w-6 text-indigo-400" fill="none"
-      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="16 16 12 12 8 16"/>
-      <line x1="12" y1="12" x2="12" y2="21"/>
-      <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
-    </svg>
+    class="flex flex-col items-center gap-3 w-full max-w-sm cursor-pointer rounded-2xl border-2 border-dashed border-indigo-700 bg-indigo-900/20 px-6 py-10 transition hover:bg-indigo-900/40 active:scale-95">
+    <span class="material-symbols-rounded text-2xl text-indigo-400">cloud_upload</span>
     <span class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">Seleccionar PDF</span>
     <input type="file" accept="application/pdf" class="hidden" (change)="onFileSelected($event)" />
   </label>
@@ -40,16 +29,12 @@
   class="flex flex-col items-center justify-center min-h-[70vh] px-4 gap-6">
 
   <div class="flex flex-col items-center gap-2 text-center">
-    <div class="rounded-full bg-amber-100 dark:bg-amber-900/40 p-4">
-      <svg viewBox="0 0 24 24" class="h-8 w-8 text-amber-500" fill="none"
-        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-      </svg>
+    <div class="rounded-full bg-indigo-900/40 p-4">
+      <span class="material-symbols-rounded ms-filled text-4xl text-indigo-400">lock</span>
     </div>
-    <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">PDF protegido</h2>
-    <p class="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
-      <strong class="text-slate-700 dark:text-slate-300">{{ fileName }}</strong><br>
+    <h2 class="text-lg font-bold text-white">PDF protegido</h2>
+    <p class="text-sm text-slate-400 max-w-xs">
+      <strong class="text-slate-200">{{ fileName }}</strong><br>
       Ingresa la contraseña para continuar.
     </p>
   </div>
@@ -62,17 +47,13 @@
         (keydown.enter)="confirmarPassword()"
         placeholder="Contraseña del PDF"
         autocomplete="off"
-        class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-4 py-3 pr-12 text-sm text-slate-800 dark:text-slate-100 outline-none focus:ring-2 focus:ring-indigo-400 transition"
+        class="w-full rounded-xl border border-slate-600 bg-slate-700 px-4 py-3 pr-12 text-sm text-white outline-none focus:ring-2 focus:ring-indigo-400 transition"
         [class.border-red-400]="!!errorMsg"
       />
       <button type="button" (click)="showPassword = !showPassword"
-        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-        <svg *ngIf="!showPassword" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-        </svg>
-        <svg *ngIf="showPassword" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>
-        </svg>
+        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200">
+        <span *ngIf="!showPassword" class="material-symbols-rounded text-xl">visibility</span>
+        <span *ngIf="showPassword" class="material-symbols-rounded text-xl">visibility_off</span>
       </button>
     </div>
 
@@ -85,7 +66,7 @@
     </button>
 
     <button (click)="resetear()"
-      class="w-full rounded-xl border border-slate-300 dark:border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 transition hover:bg-slate-100 dark:hover:bg-slate-700">
+      class="w-full rounded-xl border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-slate-700">
       Cancelar
     </button>
   </div>
@@ -97,7 +78,7 @@
 <div *ngIf="paso === 'loading'"
   class="flex flex-col items-center justify-center min-h-[70vh] gap-4">
   <div class="h-10 w-10 rounded-full border-4 border-indigo-500 border-t-transparent animate-spin"></div>
-  <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Analizando PDF…</p>
+  <p class="text-sm font-medium text-slate-400">Analizando PDF…</p>
 </div>
 
 <!-- ═══════════════════════════════════════════════
@@ -105,12 +86,10 @@
 ════════════════════════════════════════════════ -->
 <div *ngIf="paso === 'error'"
   class="flex flex-col items-center justify-center min-h-[70vh] px-4 gap-5 text-center">
-  <div class="rounded-full bg-red-100 dark:bg-red-900/40 p-4">
-    <svg viewBox="0 0 24 24" class="h-8 w-8 text-red-500" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-    </svg>
+  <div class="rounded-full bg-red-900/40 p-4">
+    <span class="material-symbols-rounded text-4xl text-red-500">error</span>
   </div>
-  <p class="text-sm text-slate-600 dark:text-slate-300 max-w-xs">{{ errorMsg }}</p>
+  <p class="text-sm text-slate-300 max-w-xs">{{ errorMsg }}</p>
   <button (click)="resetear()"
     class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 active:scale-95 transition">
     Intentar con otro PDF
@@ -126,20 +105,17 @@
   <div class="flex items-center justify-between">
     <div>
       <div class="flex items-center gap-2">
-        <h2 class="text-base font-bold text-slate-800 dark:text-slate-100">Análisis listo</h2>
+        <h2 class="text-base font-bold text-white">Análisis listo</h2>
         <span *ngIf="bancoDetectado"
-          class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900/50 px-2 py-0.5 text-[10px] font-bold text-indigo-600 dark:text-indigo-300 ring-1 ring-indigo-200 dark:ring-indigo-700">
+          class="inline-flex items-center rounded-full bg-indigo-900/50 px-2 py-0.5 text-[10px] font-bold text-indigo-300 ring-1 ring-indigo-700">
           {{ bancoDetectado }}
         </span>
       </div>
-      <p class="text-xs text-slate-500 dark:text-slate-400 truncate max-w-[200px]">{{ fileName }}</p>
+      <p class="text-xs text-slate-400 truncate max-w-[200px]">{{ fileName }}</p>
     </div>
     <button (click)="resetear()"
-      class="flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-600 px-3 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-      <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/>
-        <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
-      </svg>
+      class="flex items-center gap-1.5 rounded-xl border border-slate-600 px-3 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+      <span class="material-symbols-rounded text-sm">upload</span>
       Nuevo PDF
     </button>
   </div>
@@ -148,9 +124,7 @@
   <div *ngIf="resumenPago.montoFacturado || resumenPago.montoMinimo"
     class="rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-800 p-4 flex flex-col gap-3 shadow-lg">
     <div class="flex items-center gap-2">
-      <svg viewBox="0 0 24 24" class="h-4 w-4 text-indigo-200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
-      </svg>
+      <span class="material-symbols-rounded text-base text-indigo-200">credit_card</span>
       <span class="text-xs font-bold uppercase tracking-wide text-indigo-200">Resumen de pago</span>
       <span *ngIf="resumenPago.periodo" class="ml-auto text-[10px] text-indigo-300">{{ resumenPago.periodo }}</span>
     </div>
@@ -175,27 +149,27 @@
       class="flex-shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold transition"
       [ngClass]="mesSeleccionado === mes
         ? 'bg-indigo-600 text-white'
-        : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'">
+        : 'bg-slate-700 text-slate-300 hover:bg-slate-600'">
       {{ mes === 'todos' ? 'Todos' : mes }}
     </button>
   </div>
 
   <!-- Tarjetas resumen -->
   <div class="grid grid-cols-3 gap-2">
-    <div class="rounded-2xl bg-red-50 dark:bg-red-900/20 p-3 flex flex-col gap-1">
+    <div class="rounded-2xl bg-red-900/20 p-3 flex flex-col gap-1">
       <span class="text-[10px] font-semibold uppercase tracking-wide text-red-400">Cargos</span>
-      <span class="text-sm font-bold text-red-600 dark:text-red-400">{{ formatCLP(totalCargos) }}</span>
+      <span class="text-sm font-bold text-red-400">{{ formatCLP(totalCargos) }}</span>
     </div>
-    <div class="rounded-2xl bg-green-50 dark:bg-green-900/20 p-3 flex flex-col gap-1">
+    <div class="rounded-2xl bg-green-900/20 p-3 flex flex-col gap-1">
       <span class="text-[10px] font-semibold uppercase tracking-wide text-green-500">Abonos</span>
-      <span class="text-sm font-bold text-green-600 dark:text-green-400">{{ formatCLP(totalAbonos) }}</span>
+      <span class="text-sm font-bold text-green-400">{{ formatCLP(totalAbonos) }}</span>
     </div>
     <div class="rounded-2xl p-3 flex flex-col gap-1"
-      [ngClass]="balance >= 0 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-rose-50 dark:bg-rose-900/20'">
+      [ngClass]="balance >= 0 ? 'bg-emerald-900/20' : 'bg-rose-900/20'">
       <span class="text-[10px] font-semibold uppercase tracking-wide"
         [ngClass]="balance >= 0 ? 'text-emerald-500' : 'text-rose-400'">Balance</span>
       <span class="text-sm font-bold"
-        [ngClass]="balance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'">
+        [ngClass]="balance >= 0 ? 'text-emerald-400' : 'text-rose-400'">
         {{ formatCLP(balance) }}
       </span>
     </div>
@@ -203,39 +177,32 @@
 
   <!-- ③ DEUDA EN CUOTAS (alta prioridad) -->
   <div *ngIf="deudaCuotasPendientes > 0"
-    class="rounded-2xl bg-amber-50 dark:bg-amber-900/20 ring-1 ring-amber-200 dark:ring-amber-800 p-4 flex items-center gap-4">
-    <div class="rounded-full bg-amber-100 dark:bg-amber-900/40 p-2.5 flex-shrink-0">
-      <svg viewBox="0 0 24 24" class="h-5 w-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10"/>
-        <line x1="12" y1="8" x2="12" y2="12"/>
-        <line x1="12" y1="16" x2="12.01" y2="16"/>
-      </svg>
+    class="rounded-2xl bg-amber-900/20 ring-1 ring-amber-800 p-4 flex items-center gap-4">
+      <div class="rounded-full bg-amber-900/40 p-2.5 flex-shrink-0">
+      <span class="material-symbols-rounded text-2xl text-amber-500">info</span>
     </div>
     <div class="flex-1 min-w-0">
-      <p class="text-xs font-bold text-amber-700 dark:text-amber-400">Deuda futura en cuotas</p>
-      <p class="text-lg font-black text-amber-600 dark:text-amber-300">{{ formatCLP(deudaCuotasPendientes) }}</p>
-      <p class="text-[10px] text-amber-600 dark:text-amber-500">Total pendiente en meses futuros (cuotas restantes)</p>
+      <p class="text-xs font-bold text-amber-400">Deuda futura en cuotas</p>
+      <p class="text-lg font-black text-amber-300">{{ formatCLP(deudaCuotasPendientes) }}</p>
+      <p class="text-[10px] text-amber-500">Total pendiente en meses futuros (cuotas restantes)</p>
     </div>
   </div>
 
   <!-- Barras por categoría -->
   <div *ngIf="porCategoria.length > 0"
-    class="rounded-2xl bg-white dark:bg-slate-800 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 p-4 flex flex-col gap-3">
-    <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Por tipo de gasto</h3>
+    class="rounded-2xl bg-slate-800 shadow-sm ring-1 ring-slate-700 p-4 flex flex-col gap-3">
+    <h3 class="text-xs font-bold uppercase tracking-wide text-slate-400">Por tipo de gasto</h3>
     <div class="flex flex-col gap-2.5">
       <div *ngFor="let cat of porCategoria" class="flex flex-col gap-0.5">
         <div class="flex items-center justify-between text-xs gap-2">
 
           <!-- Modo lectura -->
           <div *ngIf="editandoCategoria !== cat.key" class="flex items-center gap-1.5 min-w-0 flex-1">
-            <span class="truncate font-medium text-slate-700 dark:text-slate-300">{{ cat.label }}</span>
+            <span class="truncate font-medium text-slate-300">{{ cat.label }}</span>
             <button (click)="iniciarEdicionCategoria(cat.key, cat.label)"
               class="flex-shrink-0 text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400 transition"
               title="Renombrar categoría">
-              <svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
-              </svg>
+              <span class="material-symbols-rounded text-xs">edit</span>
             </button>
           </div>
 
@@ -245,7 +212,7 @@
               [(ngModel)]="editValor"
               (keydown.enter)="guardarCategoria(cat.key)"
               (keydown.escape)="cancelarEdicion()"
-              class="flex-1 min-w-0 rounded-lg border border-indigo-400 bg-white dark:bg-slate-700 px-2 py-0.5 text-xs text-slate-800 dark:text-slate-100 outline-none focus:ring-1 focus:ring-indigo-400"
+              class="flex-1 min-w-0 rounded-lg border border-indigo-400 bg-slate-700 px-2 py-0.5 text-xs text-slate-100 outline-none focus:ring-1 focus:ring-indigo-400"
               placeholder="Nombre categoría"
               autofocus
             />
@@ -253,15 +220,13 @@
               class="flex-shrink-0 rounded-md bg-indigo-600 text-white px-1.5 py-0.5 text-[10px] font-bold hover:bg-indigo-700 transition">OK</button>
             <button (click)="cancelarEdicion()"
               class="flex-shrink-0 text-slate-400 hover:text-slate-600 transition">
-              <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-              </svg>
+              <span class="material-symbols-rounded text-sm">close</span>
             </button>
           </div>
 
-          <span class="font-semibold text-slate-800 dark:text-slate-200 flex-shrink-0 ml-1">{{ formatCLP(cat.total) }}</span>
+          <span class="font-semibold text-slate-200 flex-shrink-0 ml-1">{{ formatCLP(cat.total) }}</span>
         </div>
-        <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
+          <div class="h-1.5 w-full rounded-full bg-slate-700 overflow-hidden">
           <div class="h-full rounded-full transition-all"
             [style.width.%]="(cat.total / totalCargos) * 100"
             [style.background]="cat.color">
@@ -273,14 +238,14 @@
 
   <!-- Top 5 gastos -->
   <div *ngIf="topGastos.length > 0"
-    class="rounded-2xl bg-white dark:bg-slate-800 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 p-4 flex flex-col gap-3">
-    <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Top 5 mayores cargos</h3>
-    <div class="flex flex-col divide-y divide-slate-100 dark:divide-slate-700">
+    class="rounded-2xl bg-slate-800 shadow-sm ring-1 ring-slate-700 p-4 flex flex-col gap-3">
+    <h3 class="text-xs font-bold uppercase tracking-wide text-slate-400">Top 5 mayores cargos</h3>
+    <div class="flex flex-col divide-y divide-slate-700">
       <div *ngFor="let m of topGastos; let i = index" class="flex items-center gap-3 py-2.5">
         <span class="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white flex-shrink-0"
           [style.background]="['#6366f1','#f59e0b','#ef4444','#10b981','#3b82f6'][i]">{{ i + 1 }}</span>
         <div class="flex-1 min-w-0">
-          <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">{{ m.descripcion }}</p>
+          <p class="text-xs font-semibold text-slate-200 truncate">{{ m.descripcion }}</p>
           <div class="flex items-center gap-2 mt-0.5">
             <p class="text-[10px] text-slate-400">{{ m.fecha }}</p>
             <span *ngIf="m.cuotaActual && m.totalCuotas"
@@ -301,9 +266,9 @@
   </div>
 
   <!-- Tabla movimientos -->
-  <div class="rounded-2xl bg-white dark:bg-slate-800 shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 overflow-hidden">
-    <div class="px-4 pt-3 pb-2 border-b border-slate-100 dark:border-slate-700 flex flex-col gap-2">
-      <h3 class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+  <div class="rounded-2xl bg-slate-800 shadow-sm ring-1 ring-slate-700 overflow-hidden">
+    <div class="px-4 pt-3 pb-2 border-b border-slate-700 flex flex-col gap-2">
+      <h3 class="text-xs font-bold uppercase tracking-wide text-slate-400">
         Movimientos
         <span class="font-normal text-slate-400 dark:text-slate-500 normal-case ml-1">
           ({{ movimientosBuscados.length }}{{ busqueda.trim() ? ' de ' + movimientosFiltrados.length : '' }})
@@ -311,22 +276,17 @@
       </h3>
       <!-- Búsqueda -->
       <div class="relative">
-        <svg viewBox="0 0 24 24" class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 pointer-events-none"
-          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
+        <span class="material-symbols-rounded text-sm text-slate-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">search</span>
         <input
           [(ngModel)]="busqueda"
           type="search"
           placeholder="Buscar por descripción, fecha o categoría…"
-          class="w-full rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/50 pl-8 pr-3 py-2 text-xs text-slate-700 dark:text-slate-200 outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition placeholder:text-slate-400"
+          class="w-full rounded-xl border border-slate-600 bg-slate-700/50 pl-8 pr-3 py-2 text-xs text-slate-200 outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition placeholder:text-slate-400"
         />
         <button *ngIf="busqueda"
           (click)="busqueda = ''"
           class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition">
-          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
+            <span class="material-symbols-rounded text-sm">close</span>
         </button>
       </div>
     </div>
@@ -335,10 +295,10 @@
       {{ busqueda.trim() ? 'Sin resultados para "' + busqueda + '".' : 'No se detectaron movimientos en este período.' }}
     </div>
 
-    <div class="divide-y divide-slate-50 dark:divide-slate-700/50 max-h-96 overflow-y-auto">
+    <div class="divide-y divide-slate-700/50 max-h-96 overflow-y-auto">
       <div *ngFor="let m of movimientosBuscados" class="flex items-center gap-3 px-4 py-3">
         <div class="flex-1 min-w-0">
-          <p class="text-xs font-semibold text-slate-700 dark:text-slate-200 leading-snug truncate">{{ m.descripcion }}</p>
+          <p class="text-xs font-semibold text-slate-200 leading-snug truncate">{{ m.descripcion }}</p>
           <div class="flex items-center gap-2 mt-0.5">
             <p class="text-[10px] text-slate-400">{{ m.fecha }}</p>
             <span *ngIf="m.cuotaActual && m.totalCuotas"

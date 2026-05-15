@@ -3,6 +3,18 @@
 @tailwind components;
 @tailwind utilities;
 
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+  width: 1em;
+  height: 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.ms-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
 :root {
   color-scheme: light;
   font-family: 'Inter', system-ui, sans-serif;
@@ -104,9 +116,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.14), transparent 32%),
-    #f8fafc;
+  background: #f8fafc;
 }
 
 app-root {
@@ -146,3 +156,218 @@ a {
 .table-container {
   @apply overflow-x-auto;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   LIGHT MODE — anular clases oscuras hardcodeadas del dark-theme
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Fondos ── */
+/* Excluir <header> — el nav se queda oscuro en ambos modos (igual que en master) */
+:root:not(.dark) :not(header).bg-slate-900 { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-slate-800          { background-color: #ffffff !important; }
+:root:not(.dark) .bg-slate-700          { background-color: #f1f5f9 !important; }
+:root:not(.dark) .bg-slate-600          { background-color: #e2e8f0 !important; }
+
+/* variantes con opacidad */
+:root:not(.dark) .bg-slate-900\/50 { background-color: rgba(241,245,249,0.5) !important; }
+:root:not(.dark) .bg-slate-900\/80 { background-color: rgba(241,245,249,0.8) !important; }
+:root:not(.dark) .bg-slate-800\/50 { background-color: rgba(255,255,255,0.5) !important; }
+:root:not(.dark) .bg-slate-800\/80 { background-color: rgba(255,255,255,0.8) !important; }
+:root:not(.dark) .bg-slate-700\/50 { background-color: rgba(241,245,249,0.5) !important; }
+:root:not(.dark) .bg-slate-700\/30 { background-color: rgba(241,245,249,0.3) !important; }
+
+/* ── Texto ── */
+:root:not(.dark) .text-slate-100 { color: #1e293b !important; }
+:root:not(.dark) .text-slate-200 { color: #334155 !important; }
+:root:not(.dark) .text-slate-300 { color: #475569 !important; }
+
+/* text-white → oscuro salvo sobre fondos de color */
+:root:not(.dark) .text-white { color: #0f172a !important; }
+
+/* Restaurar blanco cuando el elemento o su padre tiene bg de color */
+:root:not(.dark) [class*="bg-brand-"]   .text-white,
+:root:not(.dark) [class*="bg-brand-"].text-white,
+:root:not(.dark) [class*="bg-emerald-"] .text-white,
+:root:not(.dark) [class*="bg-emerald-"].text-white,
+:root:not(.dark) [class*="bg-rose-"]    .text-white,
+:root:not(.dark) [class*="bg-rose-"].text-white,
+:root:not(.dark) [class*="bg-amber-"]   .text-white,
+:root:not(.dark) [class*="bg-amber-"].text-white,
+:root:not(.dark) [class*="bg-violet-"]  .text-white,
+:root:not(.dark) [class*="bg-violet-"].text-white,
+:root:not(.dark) [class*="bg-sky-"]     .text-white,
+:root:not(.dark) [class*="bg-sky-"].text-white,
+:root:not(.dark) [class*="bg-teal-"]    .text-white,
+:root:not(.dark) [class*="bg-teal-"].text-white,
+:root:not(.dark) [class*="bg-red-"]     .text-white,
+:root:not(.dark) [class*="bg-red-"].text-white,
+:root:not(.dark) [class*="bg-green-"]   .text-white,
+:root:not(.dark) [class*="bg-green-"].text-white,
+:root:not(.dark) [class*="bg-blue-"]    .text-white,
+:root:not(.dark) [class*="bg-blue-"].text-white,
+:root:not(.dark) [class*="bg-indigo-"]  .text-white,
+:root:not(.dark) [class*="bg-indigo-"].text-white,
+:root:not(.dark) [class*="bg-orange-"]  .text-white,
+:root:not(.dark) [class*="bg-orange-"].text-white,
+:root:not(.dark) [class*="bg-pink-"]    .text-white,
+:root:not(.dark) [class*="bg-pink-"].text-white,
+:root:not(.dark) [class*="bg-purple-"]  .text-white,
+:root:not(.dark) [class*="bg-purple-"].text-white,
+:root:not(.dark) [class*="bg-cyan-"]    .text-white,
+:root:not(.dark) [class*="bg-cyan-"].text-white { color: #ffffff !important; }
+
+/* Gradientes oscuros — mantener texto blanco (home hero, nav cards) */
+:root:not(.dark) [class*="from-slate-6"]  .text-white,
+:root:not(.dark) [class*="from-slate-6"].text-white,
+:root:not(.dark) [class*="from-slate-7"]  .text-white,
+:root:not(.dark) [class*="from-slate-7"].text-white,
+:root:not(.dark) [class*="from-slate-8"]  .text-white,
+:root:not(.dark) [class*="from-slate-8"].text-white,
+:root:not(.dark) [class*="via-slate-9"]   .text-white,
+:root:not(.dark) [class*="from-indigo-"]  .text-white,
+:root:not(.dark) [class*="from-indigo-"].text-white,
+:root:not(.dark) [class*="from-violet-"]  .text-white,
+:root:not(.dark) [class*="from-violet-"].text-white,
+:root:not(.dark) [class*="from-rose-"]    .text-white,
+:root:not(.dark) [class*="from-rose-"].text-white,
+:root:not(.dark) [class*="from-amber-"]   .text-white,
+:root:not(.dark) [class*="from-amber-"].text-white,
+:root:not(.dark) [class*="from-emerald-"] .text-white,
+:root:not(.dark) [class*="from-emerald-"].text-white,
+:root:not(.dark) [class*="from-fuchsia-"] .text-white,
+:root:not(.dark) [class*="from-fuchsia-"].text-white,
+:root:not(.dark) [class*="from-pink-"]    .text-white,
+:root:not(.dark) [class*="from-pink-"].text-white,
+:root:not(.dark) [class*="from-purple-"]  .text-white,
+:root:not(.dark) [class*="from-purple-"].text-white,
+:root:not(.dark) [class*="from-sky-"]     .text-white,
+:root:not(.dark) [class*="from-sky-"].text-white,
+:root:not(.dark) [class*="from-yellow-"]  .text-white,
+:root:not(.dark) [class*="from-yellow-"].text-white { color: #ffffff !important; }
+
+/* header siempre oscuro — restaurar colores de texto del nav */
+:root:not(.dark) header .text-white     { color: #f8fafc !important; }
+:root:not(.dark) header .text-slate-200 { color: #cbd5e1 !important; }
+:root:not(.dark) header .text-slate-300 { color: #94a3b8 !important; }
+
+/* Dropdown del nav — fondo blanco con sombra visible y texto oscuro */
+:root:not(.dark) header .rounded-2xl.bg-slate-800 {
+  background-color: #ffffff !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14), 0 0 0 1px #e2e8f0 !important;
+}
+:root:not(.dark) header .rounded-2xl .text-slate-200 { color: #1e293b !important; }
+:root:not(.dark) header .rounded-2xl .text-slate-300 { color: #475569 !important; }
+:root:not(.dark) header .rounded-2xl .text-slate-400 { color: #94a3b8 !important; }
+:root:not(.dark) header .rounded-2xl .text-white     { color: #0f172a !important; }
+:root:not(.dark) header .rounded-2xl .hover\:bg-slate-700:hover { background-color: #f1f5f9 !important; }
+:root:not(.dark) header .rounded-2xl .bg-slate-700\/50 { background-color: #f8fafc !important; }
+:root:not(.dark) header .rounded-2xl .border-slate-700 { border-color: #e2e8f0 !important; }
+
+/* ── Bordes ── */
+:root:not(.dark) .border-slate-700      { border-color: #e2e8f0 !important; }
+:root:not(.dark) .border-slate-600      { border-color: #e2e8f0 !important; }
+:root:not(.dark) .border-slate-700\/50  { border-color: rgba(226,232,240,0.5) !important; }
+:root:not(.dark) .divide-slate-700 > * + * { border-color: #e2e8f0 !important; }
+
+/* ── Hover ── */
+:root:not(.dark) .hover\:bg-slate-700:hover     { background-color: #f1f5f9 !important; }
+:root:not(.dark) .hover\:bg-slate-800:hover     { background-color: #f1f5f9 !important; }
+:root:not(.dark) .hover\:bg-slate-900\/30:hover { background-color: rgba(0,0,0,0.04) !important; }
+/* Hovers de color oscuro /30 → tintes suaves en modo claro */
+:root:not(.dark) .hover\:bg-rose-900\/30:hover    { background-color: #fff1f2 !important; }
+:root:not(.dark) .hover\:bg-violet-900\/30:hover  { background-color: #f5f3ff !important; }
+:root:not(.dark) .hover\:bg-emerald-900\/30:hover { background-color: #ecfdf5 !important; }
+:root:not(.dark) .hover\:bg-sky-900\/30:hover     { background-color: #f0f9ff !important; }
+:root:not(.dark) .hover\:bg-brand-900\/30:hover   { background-color: #eff6ff !important; }
+:root:not(.dark) .hover\:bg-amber-900\/30:hover   { background-color: #fffbeb !important; }
+:root:not(.dark) .hover\:bg-red-900\/30:hover     { background-color: #fff1f2 !important; }
+/* Fondos de color oscuro /30 estáticos → tintes suaves */
+:root:not(.dark) .bg-rose-900\/30    { background-color: #fff1f2 !important; }
+:root:not(.dark) .bg-violet-900\/30  { background-color: #f5f3ff !important; }
+:root:not(.dark) .bg-emerald-900\/30 { background-color: #ecfdf5 !important; }
+:root:not(.dark) .bg-sky-900\/30     { background-color: #f0f9ff !important; }
+:root:not(.dark) .bg-brand-900\/30   { background-color: #eff6ff !important; }
+:root:not(.dark) .bg-amber-900\/30   { background-color: #fffbeb !important; }
+/* Ring */
+:root:not(.dark) .ring-slate-700 { --tw-ring-color: #e2e8f0; }
+
+/* ── Colores específicos modo claro (visualization + otros) ── */
+
+/* Fondos semitransparentes de color oscuro → tintes pastel */
+:root:not(.dark) .bg-emerald-900\/20   { background-color: #f0fdf4 !important; }
+:root:not(.dark) .bg-violet-900\/20    { background-color: #faf5ff !important; }
+:root:not(.dark) .bg-violet-900\/10    { background-color: #faf5ff !important; }
+:root:not(.dark) .bg-sky-900\/10       { background-color: #f0f9ff !important; }
+:root:not(.dark) .bg-rose-900\/40      { background-color: #ffe4e6 !important; }
+:root:not(.dark) .bg-amber-900\/20     { background-color: #fffbeb !important; }
+:root:not(.dark) .bg-amber-900\/40     { background-color: #fef3c7 !important; }
+:root:not(.dark) .bg-rose-900\/20      { background-color: #fff1f2 !important; }
+:root:not(.dark) .bg-pink-900\/30      { background-color: #fce7f3 !important; }
+:root:not(.dark) .bg-violet-900\/40    { background-color: #ede9fe !important; }
+:root:not(.dark) .bg-emerald-900\/40   { background-color: #d1fae5 !important; }
+:root:not(.dark) .bg-blue-900\/40      { background-color: #dbeafe !important; }
+:root:not(.dark) .bg-rose-900\/40      { background-color: #ffe4e6 !important; }
+:root:not(.dark) .bg-emerald-800\/50   { background-color: #d1fae5 !important; }
+:root:not(.dark) .bg-violet-800\/50    { background-color: #ede9fe !important; }
+:root:not(.dark) .bg-sky-800\/50       { background-color: #e0f2fe !important; }
+
+/* text-white en fondos pastel → texto oscuro */
+:root:not(.dark) .bg-emerald-900\/20 .text-white,
+:root:not(.dark) .bg-violet-900\/20  .text-white,
+:root:not(.dark) .bg-sky-900\/10     .text-white,
+:root:not(.dark) .bg-amber-900\/20   .text-white,
+:root:not(.dark) .bg-rose-900\/20    .text-white,
+:root:not(.dark) .bg-slate-700\/30   .text-white { color: #0f172a !important; }
+
+/* Hovers de color con opacidad baja */
+:root:not(.dark) .hover\:bg-emerald-900\/30:hover { background-color: #dcfce7 !important; }
+:root:not(.dark) .hover\:bg-violet-900\/30:hover  { background-color: #ede9fe !important; }
+:root:not(.dark) .hover\:bg-sky-900\/10:hover     { background-color: #e0f2fe !important; }
+:root:not(.dark) .hover\:bg-violet-900\/10:hover  { background-color: #faf5ff !important; }
+
+/* Bordes oscuros de color → versiones claras */
+:root:not(.dark) .border-emerald-800\/50 { border-color: #6ee7b7 !important; }
+:root:not(.dark) .border-violet-800\/50  { border-color: #c4b5fd !important; }
+:root:not(.dark) .border-violet-700\/50  { border-color: #c4b5fd !important; }
+:root:not(.dark) .border-sky-800\/30     { border-color: #bae6fd !important; }
+:root:not(.dark) .border-amber-800\/50   { border-color: #fbbf24 !important; }
+:root:not(.dark) .border-rose-800\/50    { border-color: #fda4af !important; }
+
+/* Textos de color demasiado claros en fondo blanco */
+:root:not(.dark) .text-emerald-300 { color: #059669 !important; }
+:root:not(.dark) .text-violet-300  { color: #7c3aed !important; }
+:root:not(.dark) .text-sky-300     { color: #0284c7 !important; }
+:root:not(.dark) .text-rose-300    { color: #e11d48 !important; }
+:root:not(.dark) .text-pink-300    { color: #db2777 !important; }
+:root:not(.dark) .text-amber-300   { color: #d97706 !important; }
+:root:not(.dark) .text-blue-300    { color: #2563eb !important; }
+/* Texto slate-400 más oscuro para mejor contraste de iconos en fondo claro */
+:root:not(.dark) .text-slate-400   { color: #64748b !important; }
+
+/* Sort bar: botón activo bg-slate-500 → negro oscuro limpio en light mode */
+:root:not(.dark) .bg-slate-500 { background-color: #1e293b !important; }
+/* Restaurar text-white en botones con bg-slate (sort activo, cancelar, etc.) */
+:root:not(.dark) .bg-slate-500.text-white,
+:root:not(.dark) .bg-slate-500 .text-white,
+:root:not(.dark) .bg-slate-400.text-white,
+:root:not(.dark) .bg-slate-400 .text-white { color: #ffffff !important; }
+/* Sort bar: hover texto en botones inactivos */
+:root:not(.dark) .hover\:text-slate-200:hover { color: #1e293b !important; }
+
+/* ── Inputs / Selects / Textareas ── */
+:root:not(.dark) input:not([type="file"]),
+:root:not(.dark) select,
+:root:not(.dark) textarea {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+:root:not(.dark) input::placeholder,
+:root:not(.dark) textarea::placeholder { color: #94a3b8 !important; }
+
+/* ── Sombras suavizadas en light mode ── */
+:root:not(.dark) .shadow-lg  { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -4px rgba(0,0,0,0.05) !important; }
+:root:not(.dark) .shadow-xl  { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.08) !important; }
+:root:not(.dark) .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.10) !important; }
+:root:not(.dark) .shadow-md  { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05) !important; }
+:root:not(.dark) .shadow-sm  { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05) !important; }

@@ -43,7 +43,8 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.darkMode = localStorage.getItem('finanzas-dark-mode') === 'true';
+    // Default: dark mode (para usuarios existentes). Solo light si fue explícitamente guardado como 'false'
+    this.darkMode = localStorage.getItem('finanzas-dark-mode') !== 'false';
     this.applyDarkMode();
 
     this.authService.loggedIn$.subscribe(loggedIn => {
