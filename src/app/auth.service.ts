@@ -1,43 +1,59 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import {
+  Auth,
+  signInWithEmailAndPassword,
+  signOut,
+  authState,
+} from '@angular/fire/auth';
+import { Observable, map } from 'rxjs';
 
-const AUTH_KEY = 'finanzas-auth-user';
+// Mapeo email → nombre de perfil (la única fuente de verdad)
+const EMAIL_TO_PROFILE: Record<string, string> = {
+  'carlos.seguel94@gmail.com':    'Carlos Seguel',
+  'kathysancristobal@gmail.com':  'Katherine San Cristobal',
+};
 
-const CREDENTIALS: Record<string, { clave: string; perfil: string }> = {
-  carlos: { clave: '2018', perfil: 'Carlos Seguel' },
-  kathy:  { clave: '2018', perfil: 'Katherine San Cristobal' },
+// Mapeo clave de perfil → email (para el login por selector de perfil)
+const KEY_TO_EMAIL: Record<string, string> = {
+  carlos: 'carlos.seguel94@gmail.com',
+  kathy:  'kathysancristobal@gmail.com',
 };
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private _loggedIn = new BehaviorSubject<boolean>(!!localStorage.getItem(AUTH_KEY));
-  loggedIn$ = this._loggedIn.asObservable();
+  loggedIn$: Observable<boolean>;
 
-  login(usuario: string, clave: string): string | null {
-    const user = usuario.toLowerCase().trim();
-    const cred = CREDENTIALS[user];
-    if (cred && cred.clave === clave) {
-      localStorage.setItem(AUTH_KEY, user);
-      this._loggedIn.next(true);
-      return cred.perfil;
+  constructor(private auth: Auth) {
+    this.loggedIn$ = authState(this.auth).pipe(map(u => !!u));
+  }
+
+  /** Recibe la clave corta ('carlos'|'kathy') y la contraseña ingresada. */
+  async login(usuarioKey: string, password: string): Promise<string | null> {
+    const email = KEY_TO_EMAIL[usuarioKey.toLowerCase().trim()];
+    if (!email) return null;
+    try {
+      const cred = await signInWithEmailAndPassword(this.auth, email, password);
+      return EMAIL_TO_PROFILE[cred.user.email ?? ''] ?? null;
+    } catch {
+      return null;
     }
-    return null;
   }
 
   logout(): void {
-    localStorage.removeItem(AUTH_KEY);
-    this._loggedIn.next(false);
+    signOut(this.auth);
   }
 
   isLoggedIn(): boolean {
-    return !!localStorage.getItem(AUTH_KEY);
+    return !!this.auth.currentUser;
   }
 
+  /** Devuelve el email del usuario autenticado actualmente. */
   getLoggedUser(): string | null {
-    return localStorage.getItem(AUTH_KEY);
+    return this.auth.currentUser?.email ?? null;
   }
 
-  getPerfilDelUsuario(usuario: string): string | null {
-    return CREDENTIALS[usuario]?.perfil ?? null;
+  /** Dado un email, devuelve el nombre de perfil. */
+  getPerfilDelUsuario(email: string): string | null {
+    return EMAIL_TO_PROFILE[email] ?? null;
   }
 }

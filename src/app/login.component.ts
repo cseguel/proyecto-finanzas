@@ -9,9 +9,9 @@ import { FinanzasService } from './finanzas.service';
 })
 export class LoginComponent {
   selectedKey: string | null = null;
-  usuario = '';
   clave = '';
   error = '';
+  loading = false;
   showModal = false;
 
   profiles = [
@@ -30,19 +30,25 @@ export class LoginComponent {
 
   selectProfile(key: string): void {
     this.selectedKey = key;
-    this.usuario = key;
     this.clave = '';
     this.error = '';
     this.showModal = true;
   }
 
-  login(): void {
-    const perfil = this.authService.login(this.usuario, this.clave);
+  async login(): Promise<void> {
+    if (!this.selectedKey || this.loading) return;
+    this.loading = true;
+    this.error = '';
+
+    const perfil = await this.authService.login(this.selectedKey, this.clave);
+    this.loading = false;
+
     if (perfil) {
       this.finanzasService.setActiveProfile(perfil);
       this.showModal = false;
     } else {
-      this.error = 'Usuario o contraseña incorrectos';
+      this.error = 'Contraseña incorrecta. Intenta de nuevo.';
+      this.clave = '';
     }
   }
 
