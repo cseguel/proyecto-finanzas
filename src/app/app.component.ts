@@ -1,15 +1,19 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+
+// 30 minutos de inactividad → cerrar sesión automáticamente
+const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
+const WARNING_BEFORE_MS     =  1 * 60 * 1000; // aviso 1 min antes
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, OnDestroy {
   menuOpen = false;
   profileMenuOpen = false;
   perfumesSubmenuOpen = false;
@@ -17,6 +21,11 @@ export class AppComponent implements OnInit {
   recordatoriosSubmenuOpen = false;
   customPhotoUrl = '';
   darkMode = false;
+
+  // Timeout de inactividad
+  mostrarAvisoSesion = false;
+  private timerLogout: any;
+  private timerWarning: any;
 
   constructor(
     public finanzasService: FinanzasService,
@@ -52,6 +61,7 @@ export class AppComponent implements OnInit {
 
     this.authService.loggedIn$.subscribe(loggedIn => {
       if (loggedIn) {
+        this.iniciarTimerInactividad();
         const usuario = this.authService.getLoggedUser();
         if (usuario) {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
@@ -70,8 +80,47 @@ export class AppComponent implements OnInit {
         }
       } else {
         this.customPhotoUrl = '';
+        this.detenerTimerInactividad();
       }
     });
+  }
+
+  ngOnDestroy(): void {
+    this.detenerTimerInactividad();
+  }
+
+  // ─── Inactividad ──────────────────────────────────────────────────────
+
+  @HostListener('document:mousemove')
+  @HostListener('document:keydown')
+  @HostListener('document:touchstart')
+  @HostListener('document:scroll')
+  onUserActivity(): void {
+    if (this.authService.isLoggedIn()) {
+      this.mostrarAvisoSesion = false;
+      this.iniciarTimerInactividad();
+    }
+  }
+
+  private iniciarTimerInactividad(): void {
+    this.detenerTimerInactividad();
+    this.timerWarning = setTimeout(() => {
+      this.mostrarAvisoSesion = true;
+    }, INACTIVITY_TIMEOUT_MS - WARNING_BEFORE_MS);
+    this.timerLogout = setTimeout(() => {
+      this.logout();
+    }, INACTIVITY_TIMEOUT_MS);
+  }
+
+  private detenerTimerInactividad(): void {
+    clearTimeout(this.timerWarning);
+    clearTimeout(this.timerLogout);
+    this.mostrarAvisoSesion = false;
+  }
+
+  seguirActivo(): void {
+    this.mostrarAvisoSesion = false;
+    this.iniciarTimerInactividad();
   }
 
   get activeProfile(): string {
@@ -149,6 +198,7 @@ export class AppComponent implements OnInit {
   }
 
   logout(): void {
+    this.detenerTimerInactividad();
     this.authService.logout();
     this.menuOpen = false;
     this.profileMenuOpen = false;

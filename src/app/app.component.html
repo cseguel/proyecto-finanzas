@@ -220,6 +220,22 @@
     <router-outlet></router-outlet>
   </main>
 
+  <!-- Aviso de sesión por expirar -->
+  <div *ngIf="mostrarAvisoSesion"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm
+           rounded-2xl bg-amber-900/95 border border-amber-500/40 shadow-2xl px-5 py-4
+           flex items-center gap-4 backdrop-blur-sm">
+    <span class="material-symbols-rounded text-2xl text-amber-400 shrink-0">timer</span>
+    <div class="flex-1">
+      <p class="text-sm font-bold text-amber-100">Sesión por cerrar</p>
+      <p class="text-xs text-amber-300 mt-0.5">La sesión se cerrará en 1 minuto por inactividad.</p>
+    </div>
+    <button (click)="seguirActivo()"
+      class="shrink-0 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-white active:scale-95 transition-transform">
+      Seguir
+    </button>
+  </div>
+
 </ng-container>
 
 <ng-template #loginView>
