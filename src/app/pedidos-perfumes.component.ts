@@ -60,6 +60,8 @@ export class PedidosPerfumesComponent implements OnInit {
   readonly estadoOpciones: Array<PedidoPerfume['estado']> = ['Pendiente de compra', 'Comprado', 'Entregado', 'Pagado'];
   private estadoOriginal: string | string[] | null = null;
   formEstados: string[] = ['Pendiente de compra'];
+  openEstadoMenuId: string | null = null;
+  formEstadoMenuOpen = false;
 
   // Catálogo de precios
   catalogo: CatalogoItem[] = [];
