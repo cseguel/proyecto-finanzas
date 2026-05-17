@@ -278,10 +278,10 @@
       <!-- Estado -->
       <div>
         <label class="mb-1 block text-xs font-semibold text-slate-300">Estado</label>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="flex flex-wrap gap-1.5">
           <button *ngFor="let e of estadoOpciones" type="button"
             (click)="toggleFormEstado(e)"
-            [class]="'rounded-xl py-2 text-xs font-semibold transition border ' +
+            [class]="'rounded-full px-3 py-1 text-xs font-semibold border transition ' +
               (hasFormEstado(e)
                 ? (e === 'Pagado'           ? 'bg-violet-500 text-white border-violet-500' :
                    e === 'Entregado'        ? 'bg-emerald-500 text-white border-emerald-500' :
