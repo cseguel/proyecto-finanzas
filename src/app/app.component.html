@@ -76,9 +76,8 @@
             </a>
           </div>
 
-          <hr class="my-1 border-slate-700" />
-
           <ng-container *ngIf="activeProfile === 'Katherine San Cristobal'">
+            <hr class="my-1 border-slate-700" />
 
             <!-- Perfumes con submenú expandible -->
             <button type="button" (click)="perfumesSubmenuOpen = !perfumesSubmenuOpen"
@@ -121,6 +120,8 @@
             <span class="material-symbols-rounded text-base text-teal-400">health_and_safety</span>
             <span class="flex-1 text-left">Salud</span>
           </a>
+
+          <hr class="my-1 border-slate-700" />
 
           <!-- Seguros -->
           <a routerLink="/seguros" (click)="closeMenu()"
