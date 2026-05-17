@@ -177,5 +177,33 @@
 
     </div>
 
+    <!-- === SEGUROS === -->
+    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Seguros</p>
+    <div class="grid grid-cols-2 gap-3">
+
+      <a routerLink="/seguros" [queryParams]="{tab: 'salud'}"
+        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-cyan-600 to-teal-700 p-4 shadow-lg active:scale-95 transition-transform">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
+          <span class="material-symbols-rounded text-2xl text-white">medical_information</span>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-white">Seguro Salud</p>
+          <p class="text-xs text-cyan-100 mt-0.5">MetLife Catastrófico</p>
+        </div>
+      </a>
+
+      <a routerLink="/seguros" [queryParams]="{tab: 'auto'}"
+        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-4 shadow-lg active:scale-95 transition-transform">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
+          <span class="material-symbols-rounded text-2xl text-white">directions_car</span>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-white">Seguro Auto</p>
+          <p class="text-xs text-blue-100 mt-0.5">SURA · JAC JS4</p>
+        </div>
+      </a>
+
+    </div>
+
   </div>
 </div>

@@ -1,0 +1,422 @@
+<!-- seguros.component.html -->
+<div class="min-h-screen bg-slate-900 pb-28">
+
+  <!-- Encabezado -->
+  <div class="bg-gradient-to-br from-cyan-900 via-slate-800 to-slate-900 border-b border-slate-700 px-4 pt-6 pb-5">
+    <div class="flex items-center gap-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/20">
+        <span class="material-symbols-rounded text-2xl text-cyan-300">verified_user</span>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-white">Seguros</h2>
+        <p class="text-xs text-slate-400">Salud catastrófica · Vehículo</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs principales -->
+  <div class="flex gap-2 px-4 pt-4">
+    <button
+      (click)="tabActivo = 'salud'"
+      [ngClass]="tabActivo === 'salud'
+        ? 'bg-teal-600 text-white shadow-lg shadow-teal-500/20'
+        : 'bg-slate-800 text-slate-400 border border-slate-700'"
+      class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all active:scale-95">
+      <span class="material-symbols-rounded text-lg">health_and_safety</span>
+      Salud
+    </button>
+    <button
+      (click)="tabActivo = 'auto'"
+      [ngClass]="tabActivo === 'auto'
+        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
+        : 'bg-slate-800 text-slate-400 border border-slate-700'"
+      class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all active:scale-95">
+      <span class="material-symbols-rounded text-lg">directions_car</span>
+      Vehículo
+    </button>
+  </div>
+
+  <!-- ═══════════════════ TAB: SALUD ═══════════════════ -->
+  <ng-container *ngIf="tabActivo === 'salud'">
+
+    <!-- Sub-tabs personas -->
+    <div class="flex gap-2 px-4 pt-3">
+      <button
+        (click)="tabPersonaSalud = 'carlos'"
+        [ngClass]="tabPersonaSalud === 'carlos'
+          ? 'bg-indigo-600 text-white'
+          : 'bg-slate-800 text-slate-400 border border-slate-700'"
+        class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-semibold transition-all active:scale-95">
+        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-xs font-bold">CS</span>
+        Carlos
+      </button>
+      <button
+        (click)="tabPersonaSalud = 'kathy'"
+        [ngClass]="tabPersonaSalud === 'kathy'
+          ? 'bg-pink-600 text-white'
+          : 'bg-slate-800 text-slate-400 border border-slate-700'"
+        class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-semibold transition-all active:scale-95">
+        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-xs font-bold">KS</span>
+        Kathy
+      </button>
+    </div>
+
+    <!-- ── Carlos Salud ── -->
+    <ng-container *ngIf="tabPersonaSalud === 'carlos'">
+      <div class="px-4 pt-4 space-y-3">
+
+        <!-- Tarjeta resumen -->
+        <div class="rounded-2xl bg-gradient-to-br from-teal-700/40 to-slate-800 border border-teal-700/40 p-4">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-white font-bold text-sm shrink-0">
+              CS
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-white font-bold text-base leading-tight">Carlos Seguel</p>
+              <p class="text-slate-400 text-xs mt-0.5">{{ saludCarlos.aseguradora }} · {{ saludCarlos.producto }}</p>
+            </div>
+            <span class="rounded-full bg-teal-500/15 px-2.5 py-1 text-xs font-semibold text-teal-300">Vigente</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+              <p class="text-xs text-slate-500 mb-0.5">Plan</p>
+              <p class="text-xs font-semibold text-white leading-snug">{{ saludCarlos.plan }}</p>
+            </div>
+            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+              <p class="text-xs text-slate-500 mb-0.5">Alternativa</p>
+              <p class="text-xs font-semibold text-white">{{ saludCarlos.alternativa }}</p>
+            </div>
+            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+              <p class="text-xs text-slate-500 mb-0.5">Monto máx.</p>
+              <p class="text-sm font-bold text-teal-300">{{ saludCarlos.montoMaximo }}</p>
+            </div>
+            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+              <p class="text-xs text-slate-500 mb-0.5">Deducible</p>
+              <p class="text-sm font-bold text-amber-300">{{ saludCarlos.deducible }}</p>
+            </div>
+            <div class="col-span-2 rounded-xl bg-slate-700/50 px-3 py-2">
+              <p class="text-xs text-slate-500 mb-0.5">Cobertura hasta</p>
+              <p class="text-xs font-semibold text-white">{{ saludCarlos.cobertura }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuadro coberturas -->
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-rounded text-base text-teal-400">table_chart</span>
+            <p class="text-sm font-bold text-white">Cuadro de coberturas</p>
+          </div>
+          <p class="text-xs text-slate-400 mb-3">Porcentajes sobre la diferencia no cubierta por el sistema de salud previsional, según monto máximo y deducible contratado.</p>
+
+          <!-- Encabezados tabla -->
+          <div class="grid grid-cols-3 gap-1 mb-1">
+            <div></div>
+            <div class="rounded-t-lg bg-teal-600/30 px-2 py-1.5 text-center">
+              <p class="text-xs font-bold text-teal-300">Con previsión</p>
+            </div>
+            <div class="rounded-t-lg bg-slate-700/60 px-2 py-1.5 text-center">
+              <p class="text-xs font-bold text-slate-300">Sin previsión</p>
+            </div>
+          </div>
+          <div *ngFor="let c of saludCarlos.coberturasResumen; let i = index"
+            class="grid grid-cols-3 gap-1 mb-1">
+            <div class="rounded-l-lg px-2 py-2 text-xs text-slate-300 leading-snug"
+              [ngClass]="i % 2 === 0 ? 'bg-slate-700/30' : 'bg-slate-800/60'">
+              {{ c.concepto }}
+            </div>
+            <div class="flex items-center justify-center px-2 py-2 text-xs font-bold text-teal-300"
+              [ngClass]="i % 2 === 0 ? 'bg-teal-600/10' : 'bg-teal-600/5'">
+              {{ c.conPrevision }}
+            </div>
+            <div class="rounded-r-lg flex items-center justify-center px-2 py-2 text-xs font-semibold text-slate-300"
+              [ngClass]="i % 2 === 0 ? 'bg-slate-700/30' : 'bg-slate-800/60'">
+              {{ c.sinPrevision }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Alternativas disponibles -->
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-rounded text-base text-amber-400">tune</span>
+            <p class="text-sm font-bold text-white">Alternativas disponibles</p>
+          </div>
+          <div class="space-y-2">
+            <div *ngFor="let alt of [
+              {nombre: 'Alternativa 1', montoMax: 'UF 5.000', deducible: 'UF 50'},
+              {nombre: 'Alternativa 2', montoMax: 'UF 10.000', deducible: 'UF 100'},
+              {nombre: 'Alternativa 3', montoMax: 'UF 30.000', deducible: 'UF 100'}
+            ]"
+              class="flex items-center justify-between rounded-xl px-3 py-2.5"
+              [ngClass]="alt.nombre === saludCarlos.alternativa
+                ? 'bg-indigo-600/20 border border-indigo-500/40'
+                : 'bg-slate-700/40'">
+              <div class="flex items-center gap-2">
+                <span *ngIf="alt.nombre === saludCarlos.alternativa"
+                  class="material-symbols-rounded text-sm text-indigo-400">check_circle</span>
+                <span *ngIf="alt.nombre !== saludCarlos.alternativa"
+                  class="material-symbols-rounded text-sm text-slate-500">radio_button_unchecked</span>
+                <span class="text-xs font-semibold"
+                  [ngClass]="alt.nombre === saludCarlos.alternativa ? 'text-indigo-300' : 'text-slate-400'">
+                  {{ alt.nombre }}
+                </span>
+              </div>
+              <div class="flex gap-3 text-right">
+                <div>
+                  <p class="text-xs text-slate-500">Máx.</p>
+                  <p class="text-xs font-bold text-white">{{ alt.montoMax }}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500">Deducible</p>
+                  <p class="text-xs font-bold text-amber-300">{{ alt.deducible }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Beneficios extra -->
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-rounded text-base text-emerald-400">star</span>
+            <p class="text-sm font-bold text-white">Beneficios adicionales</p>
+          </div>
+          <div class="space-y-2">
+            <div *ngFor="let b of saludCarlos.beneficiosExtra"
+              class="rounded-xl bg-slate-700/40 px-3 py-2.5">
+              <p class="text-xs font-bold text-emerald-300 mb-0.5">{{ b.titulo }}</p>
+              <p class="text-xs text-slate-400 leading-snug">{{ b.desc }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exclusiones -->
+        <div class="rounded-2xl bg-slate-800 border border-red-800/30 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-rounded text-base text-red-400">block</span>
+            <p class="text-sm font-bold text-white">¿Qué NO cubre?</p>
+          </div>
+          <div class="space-y-1.5">
+            <div *ngFor="let item of saludCarlos.noCobreItems"
+              class="flex items-start gap-2">
+              <span class="material-symbols-rounded text-xs text-red-400 mt-0.5 shrink-0">close</span>
+              <p class="text-xs text-slate-400 leading-snug">{{ item }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plazos -->
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-rounded text-base text-sky-400">schedule</span>
+            <p class="text-sm font-bold text-white">Plazos importantes</p>
+          </div>
+          <div class="space-y-2">
+            <div class="rounded-xl bg-slate-700/40 px-3 py-2.5">
+              <p class="text-xs font-bold text-sky-300 mb-0.5">Presentar reembolso</p>
+              <p class="text-xs text-slate-400 leading-snug">{{ saludCarlos.plazo }}</p>
+            </div>
+            <div class="rounded-xl bg-slate-700/40 px-3 py-2.5">
+              <p class="text-xs font-bold text-amber-300 mb-0.5">Gracia por impago</p>
+              <p class="text-xs text-slate-400 leading-snug">{{ saludCarlos.gracia }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contacto -->
+        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-rounded text-base text-cyan-400">support_agent</span>
+            <p class="text-sm font-bold text-white">Contacto MetLife</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
+              <span class="material-symbols-rounded text-sm text-cyan-400">call</span>
+              <div>
+                <p class="text-xs text-slate-500">Teléfono</p>
+                <p class="text-xs font-bold text-white">{{ saludCarlos.contacto }}</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
+              <span class="material-symbols-rounded text-sm text-cyan-400">language</span>
+              <div>
+                <p class="text-xs text-slate-500">Web</p>
+                <p class="text-xs font-bold text-white">{{ saludCarlos.web }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+
+    <!-- ── Kathy Salud (próximamente) ── -->
+    <ng-container *ngIf="tabPersonaSalud === 'kathy'">
+      <div class="px-4 pt-8 flex flex-col items-center gap-4">
+        <div class="flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/15">
+          <span class="material-symbols-rounded text-4xl text-pink-400">schedule</span>
+        </div>
+        <p class="text-white font-bold text-base">Próximamente</p>
+        <p class="text-slate-400 text-sm text-center max-w-xs">
+          La sección de seguros de Kathy se completará cuando nos pases los datos del plan.
+        </p>
+      </div>
+    </ng-container>
+
+  </ng-container>
+
+  <!-- ═══════════════════ TAB: AUTO ═══════════════════ -->
+  <ng-container *ngIf="tabActivo === 'auto'">
+    <div class="px-4 pt-4 space-y-3">
+
+      <!-- Tarjeta resumen vehículo -->
+      <div class="rounded-2xl bg-gradient-to-br from-blue-700/40 to-slate-800 border border-blue-700/40 p-4">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shrink-0">
+            <span class="material-symbols-rounded text-xl">directions_car</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-white font-bold text-base leading-tight">{{ autoCarlos.vehiculo }}</p>
+            <p class="text-slate-400 text-xs mt-0.5">{{ autoCarlos.aseguradora }}</p>
+          </div>
+          <span class="rounded-full bg-blue-500/15 px-2.5 py-1 text-xs font-semibold text-blue-300">Vigente</span>
+        </div>
+
+        <!-- Promo banner -->
+        <div class="rounded-xl bg-amber-500/15 border border-amber-500/30 px-3 py-2 mb-3 flex items-center gap-2">
+          <span class="material-symbols-rounded text-sm text-amber-400">sell</span>
+          <p class="text-xs font-bold text-amber-300">{{ autoCarlos.promo }}</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Patente</p>
+            <p class="text-sm font-bold text-white tracking-widest">{{ autoCarlos.patente }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Producto</p>
+            <p class="text-xs font-semibold text-white leading-snug">{{ autoCarlos.producto }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Prima total</p>
+            <p class="text-sm font-bold text-blue-300">{{ autoCarlos.primaBruta }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Cuotas</p>
+            <p class="text-xs font-semibold text-white">{{ autoCarlos.cuotas }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Vigencia</p>
+            <p class="text-xs font-semibold text-white leading-snug">{{ autoCarlos.vigencia }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Deducible</p>
+            <p class="text-xs font-bold text-teal-300">{{ autoCarlos.deducible }}</p>
+          </div>
+          <div class="col-span-2 rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Pago via</p>
+            <p class="text-xs font-semibold text-white">{{ autoCarlos.medioPago }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coberturas incluidas -->
+      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-rounded text-base text-blue-400">shield</span>
+          <p class="text-sm font-bold text-white">Coberturas incluidas</p>
+        </div>
+        <div class="space-y-1.5">
+          <div *ngFor="let c of autoCarlos.coberturas"
+            class="rounded-xl bg-slate-700/40 px-3 py-2 flex items-center gap-2">
+            <span class="material-symbols-rounded text-sm text-teal-400 shrink-0">check_circle</span>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-semibold text-white leading-snug">{{ c.nombre }}</p>
+              <p *ngIf="c.detalle" class="text-xs text-slate-400">{{ c.detalle }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asistencia al vehículo -->
+      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-rounded text-base text-orange-400">build</span>
+          <p class="text-sm font-bold text-white">Asistencia al vehículo</p>
+        </div>
+        <p class="text-xs text-slate-400 mb-3 leading-snug">Disponible en todo Chile (excepto islas, salvo Chiloé). A partir del domicilio registrado (km 0).</p>
+        <div class="space-y-1.5">
+          <div *ngFor="let a of autoCarlos.asistencias"
+            class="flex items-start gap-2">
+            <span class="material-symbols-rounded text-xs text-orange-400 mt-0.5 shrink-0">handyman</span>
+            <p class="text-xs text-slate-300 leading-snug">{{ a }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cláusulas relevantes -->
+      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-rounded text-base text-violet-400">description</span>
+          <p class="text-sm font-bold text-white">Condiciones relevantes</p>
+        </div>
+        <div class="space-y-2">
+          <div *ngFor="let cl of autoCarlos.clausulas"
+            class="rounded-xl bg-slate-700/40 px-3 py-2.5">
+            <p class="text-xs font-bold text-violet-300 mb-0.5">{{ cl.titulo }}</p>
+            <p class="text-xs text-slate-400 leading-snug">{{ cl.desc }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos del motor/chasis -->
+      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-rounded text-base text-slate-400">info</span>
+          <p class="text-sm font-bold text-white">Datos del vehículo</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">N° Motor</p>
+            <p class="text-xs font-semibold text-white font-mono">{{ autoCarlos.motor }}</p>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Propuesta</p>
+            <p class="text-xs font-semibold text-white">{{ autoCarlos.propuesta }}</p>
+          </div>
+          <div class="col-span-2 rounded-xl bg-slate-700/50 px-3 py-2">
+            <p class="text-xs text-slate-500 mb-0.5">Corredor</p>
+            <p class="text-xs font-semibold text-white">{{ autoCarlos.corredor }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contacto -->
+      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="material-symbols-rounded text-base text-cyan-400">support_agent</span>
+          <p class="text-sm font-bold text-white">Contacto</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
+            <span class="material-symbols-rounded text-sm text-cyan-400">call</span>
+            <div>
+              <p class="text-xs text-slate-500">Corredor Ripley</p>
+              <p class="text-xs font-bold text-white">{{ autoCarlos.contactoCorredor }}</p>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
+            <span class="material-symbols-rounded text-sm text-cyan-400">business</span>
+            <div>
+              <p class="text-xs text-slate-500">SURA</p>
+              <p class="text-xs font-bold text-white">{{ autoCarlos.contactoCompania }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </ng-container>
+
+</div>
