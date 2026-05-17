@@ -197,6 +197,31 @@ export class PedidosPerfumesComponent implements OnInit {
     }
   }
 
+  // ── Cambio de múltiples estados desde select ────────────────────────
+  async setEstados(p: PedidoPerfume, event: Event): Promise<void> {
+    if (!p.id) return;
+    const select = event.target as HTMLSelectElement;
+    const selected = Array.from(select.selectedOptions).map(o => o.value);
+    if (selected.length === 0) return;
+    const nuevoEstado = selected.length === 1 ? selected[0] : selected;
+    const current = this.getEstados(p);
+    await updateDoc(doc(this.firestore, 'pedidos_perfumes', p.id), { estado: nuevoEstado, updatedAt: serverTimestamp() });
+    if (!current.includes('Pagado') && selected.includes('Pagado')) {
+      const items = p.items && p.items.length > 0
+        ? p.items
+        : (p.perfume ? [{ perfume: p.perfume, ml: p.ml, precio: p.precio, precioCompra: p.precioCompra, cantidad: p.cantidad ?? 1 }] : []);
+      const totalVenta = items.reduce((s, i) => s + (i.precio ?? 0) * (i.cantidad ?? 1), 0);
+      if (totalVenta > 0) {
+        const [y, m] = p.fechaPedido.split('-').map(Number);
+        await this.finanzasService.addEntry({
+          tipo: 'Ingreso', persona: 'Katherine San Cristobal', categoria: 'Perfumes',
+          descripcion: `Pedido perfumes - ${p.clienta}`,
+          monto: totalVenta, montoMensual: totalVenta, estado: 'Pagado', mes: m, anio: y,
+        });
+      }
+    }
+  }
+
   // ── WhatsApp ─────────────────────────────────────────────────────────
   abrirWhatsApp(p: PedidoPerfume): void {
     const items = p.items && p.items.length > 0

@@ -116,9 +116,9 @@
 
         <!-- Cambio rápido de estado -->
         <div *ngIf="confirmandoEliminarId !== p.id" class="mt-2">
-          <select [ngModel]="getEstados(p)[0]" (ngModelChange)="cambiarEstado(p, $event)"
+          <select multiple (change)="setEstados(p, $event)"
             class="w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-xs text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-900/50">
-            <option *ngFor="let e of estadoOpciones" [value]="e">{{ e }}</option>
+            <option *ngFor="let e of estadoOpciones" [value]="e" [selected]="hasEstadoP(p, e)">{{ e }}</option>
           </select>
         </div>
 
@@ -272,7 +272,7 @@
       <!-- Estado -->
       <div>
         <label class="mb-1 block text-xs font-semibold text-slate-300">Estado</label>
-        <select [ngModel]="formEstados[0]" (ngModelChange)="formEstados = [$event]"
+        <select multiple [(ngModel)]="formEstados"
           class="w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-900/50">
           <option *ngFor="let e of estadoOpciones" [value]="e">{{ e }}</option>
         </select>
