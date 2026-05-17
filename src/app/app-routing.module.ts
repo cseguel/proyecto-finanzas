@@ -15,6 +15,7 @@ import { NotasComponent } from './notas.component';
 import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
 import { SegurosComponent } from './seguros.component';
+import { GpsComponent } from './gps.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -34,6 +35,7 @@ const routes: Routes = [
   { path: 'notas', component: NotasComponent },
   { path: 'salud', component: SaludComponent },
   { path: 'seguros', component: SegurosComponent },
+  { path: 'gps', component: GpsComponent },
   { path: '**', redirectTo: 'visualizar' },
 ];
 
