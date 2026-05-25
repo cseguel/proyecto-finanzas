@@ -144,12 +144,33 @@
     <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="closeModal()"></div>
     <div class="relative z-10 w-full max-w-lg rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
       <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">{{ editingId ? 'Editar cobranza' : (vista === 'enviados' ? 'Cobrar a ' + otherProfile.split(' ')[0] : 'Registrar cobro recibido') }}</h2>
+        <h2 class="text-base font-bold text-white">{{ editingId ? 'Editar cobranza' : (form.tipo === 'enviado' ? 'Cobrar a ' + otherProfile.split(' ')[0] : 'Registrar cobro de ' + otherProfile.split(' ')[0]) }}</h2>
         <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-700 hover:text-slate-200">
           <span class="material-symbols-rounded text-xl">close</span>
         </button>
       </div>
       <div class="flex flex-col gap-3">
+
+        <!-- Dirección (solo al crear) -->
+        <div *ngIf="!editingId" class="flex gap-2">
+          <button type="button" (click)="form.tipo = 'enviado'"
+            class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 py-2.5 text-xs font-semibold transition"
+            [ngClass]="form.tipo === 'enviado'
+              ? 'border-amber-400 bg-amber-900/30 text-amber-300'
+              : 'border-slate-600 bg-slate-700 text-slate-400 hover:border-slate-500'">
+            <span class="material-symbols-rounded text-base">attach_money</span>
+            Cobro yo a {{ otherProfile.split(' ')[0] }}
+          </button>
+          <button type="button" (click)="form.tipo = 'recibido'"
+            class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 py-2.5 text-xs font-semibold transition"
+            [ngClass]="form.tipo === 'recibido'
+              ? 'border-rose-400 bg-rose-900/30 text-rose-300'
+              : 'border-slate-600 bg-slate-700 text-slate-400 hover:border-slate-500'">
+            <span class="material-symbols-rounded text-base">redeem</span>
+            Me cobra {{ otherProfile.split(' ')[0] }}
+          </button>
+        </div>
+
         <div>
           <label class="text-xs font-semibold text-slate-400">Mes a cobrar</label>
           <select [ngModel]="form.mes + '-' + form.anio" (ngModelChange)="onMesChange($event)" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none">

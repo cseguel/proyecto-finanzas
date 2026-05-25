@@ -22,7 +22,7 @@ export class CobranzasComponent implements OnInit, OnDestroy {
   // Modal agregar / editar
   showModal = false;
   editingId: string | null = null;
-  form: { descripcion: string; monto: number | null; estado: 'Pendiente' | 'Pagado'; mes: number; anio: number } = this.emptyForm();
+  form: { descripcion: string; monto: number | null; estado: 'Pendiente' | 'Pagado'; mes: number; anio: number; tipo: 'enviado' | 'recibido' } = this.emptyForm();
 
   mesesOpciones: { label: string; mes: number; anio: number }[] = [];
 
@@ -107,7 +107,6 @@ export class CobranzasComponent implements OnInit, OnDestroy {
 
   // ── Agregar ──────────────────────────────────────────────
   openAddModal(): void {
-    this.vista = 'enviados';
     this.editingId = null;
     this.form = this.emptyForm();
     this.showModal = true;
@@ -122,6 +121,7 @@ export class CobranzasComponent implements OnInit, OnDestroy {
       estado: entry.estado,
       mes: entry.mes,
       anio: entry.anio,
+      tipo: entry.fuente === this.activeProfile ? 'enviado' : 'recibido',
     };
     this.showModal = true;
   }
@@ -147,8 +147,8 @@ export class CobranzasComponent implements OnInit, OnDestroy {
         anio: this.form.anio,
       });
     } else {
-      const persona = this.vista === 'enviados' ? this.otherProfile : this.activeProfile;
-      const fuente  = this.vista === 'enviados' ? this.activeProfile : this.otherProfile;
+      const persona = this.form.tipo === 'enviado' ? this.otherProfile : this.activeProfile;
+      const fuente  = this.form.tipo === 'enviado' ? this.activeProfile : this.otherProfile;
       await this.finanzasService.addEntry({
         tipo: 'Gasto',
         persona,
@@ -188,6 +188,7 @@ export class CobranzasComponent implements OnInit, OnDestroy {
       estado: 'Pendiente' as 'Pendiente' | 'Pagado',
       mes: sig.getMonth() + 1,
       anio: sig.getFullYear(),
+      tipo: (this.vista === 'enviados' ? 'enviado' : 'recibido') as 'enviado' | 'recibido',
     };
   }
 }

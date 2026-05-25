@@ -159,6 +159,169 @@ exports.notificarCumpleanosHoy = functions.pubsub
   });
 
 /**
+ * Se dispara cuando se actualiza el documento gps/{usuarioId}.
+ * Si 'activo' cambia de false/null a true, notifica al perfil contrario.
+ */
+exports.notificarUbicacionCompartida = functions.firestore
+  .document('gps/{usuarioId}')
+  .onWrite(async (change, context) => {
+    const antes  = change.before.exists ? change.before.data() : null;
+    const despues = change.after.exists  ? change.after.data()  : null;
+
+    if (!despues) return null;
+
+    // Solo notificar cuando activo cambia de false/null → true
+    const activoAntes  = antes?.activo  ?? false;
+    const activoDespues = despues.activo ?? false;
+    if (!activoDespues || activoAntes === true) return null;
+
+    const usuarioId = context.params.usuarioId; // 'carlos' o 'kathy'
+
+    // Mapeo usuario GPS → perfil Firestore
+    const PERFILES = {
+      carlos: { nombre: 'Carlos',  token_key: 'Carlos_Seguel' },
+      kathy:  { nombre: 'Kathy',   token_key: 'Katherine_San_Cristobal' },
+    };
+
+    const emisor   = PERFILES[usuarioId];
+    const receptor = usuarioId === 'carlos' ? PERFILES['kathy'] : PERFILES['carlos'];
+
+    if (!emisor || !receptor) return null;
+
+    const db = admin.firestore();
+    const tokensSnap = await db.collection('fcm_tokens').get();
+    if (tokensSnap.empty) return null;
+
+    const tokenMap = {};
+    tokensSnap.docs.forEach(d => { tokenMap[d.id] = d.data().token; });
+
+    const token = tokenMap[receptor.token_key];
+    if (!token) {
+      console.log(`Sin token para ${receptor.token_key}, saltando.`);
+      return null;
+    }
+
+    try {
+      await admin.messaging().send({
+        token,
+        notification: {
+          title: `📍 ${emisor.nombre} está compartiendo su ubicación`,
+          body: 'Toca para ver dónde está en el mapa.',
+        },
+      });
+      console.log(`Notificado a ${receptor.token_key} sobre ubicación de ${emisor.nombre}`);
+    } catch (err) {
+      console.error(`Error notificando ubicación:`, err);
+    }
+
+    return null;
+  });
+
+/**
+ * Se dispara cuando se crea un nuevo cobro en la colección entradas.
+ * Si la categoría es 'Cobros', notifica al perfil destinatario (persona).
+ */
+exports.notificarNuevoCobro = functions.firestore
+  .document('entradas/{entradaId}')
+  .onCreate(async (snap) => {
+    const entrada = snap.data();
+    if (!entrada || entrada.categoria !== 'Cobros') return null;
+
+    const db = admin.firestore();
+    // Notificar al perfil que recibe el cobro (persona)
+    const destinatario = entrada.persona ?? '';
+    const cobrador     = entrada.fuente  ?? '';
+    if (!destinatario) return null;
+
+    const tokensSnap = await db.collection('fcm_tokens').get();
+    if (tokensSnap.empty) return null;
+
+    const tokenMap = {};
+    tokensSnap.docs.forEach(d => { tokenMap[d.id] = d.data().token; });
+
+    const clave = destinatario.replace(/ /g, '_');
+    const token = tokenMap[clave];
+    if (!token) {
+      console.log(`Sin token para ${destinatario}, saltando.`);
+      return null;
+    }
+
+    const descripcion = entrada.descripcion ?? 'Nuevo cobro';
+    const monto = entrada.montoMensual ?? entrada.monto ?? 0;
+    const fmt = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(monto);
+
+    try {
+      await admin.messaging().send({
+        token,
+        notification: {
+          title: `💸 ${cobrador.split(' ')[0] || 'Tu pareja'} te cobró`,
+          body: `${descripcion} · ${fmt}`,
+        },
+      });
+      console.log(`Notificado a ${destinatario} sobre cobro "${descripcion}"`);
+    } catch (err) {
+      console.error(`Error notificando cobro a ${destinatario}:`, err);
+    }
+
+    return null;
+  });
+
+/**
+ * Se dispara cuando se crea un nuevo evento en Firestore.
+ * Si el evento es Compartido, envía una push notification al perfil contrario.
+ */
+exports.notificarNuevoEventoCompartido = functions.firestore
+  .document('eventos/{eventoId}')
+  .onCreate(async (snap) => {
+    const evento = snap.data();
+    if (!evento || evento.tipo !== 'Compartido') return null;
+
+    const db = admin.firestore();
+    const PERFILES = ['Carlos Seguel', 'Katherine San Cristobal'];
+    const creador = evento.persona ?? '';
+
+    // Notificar al perfil que NO creó el evento (la pareja)
+    const perfilesDestino = PERFILES.filter(p => p !== creador);
+    if (perfilesDestino.length === 0) return null;
+
+    const tokensSnap = await db.collection('fcm_tokens').get();
+    if (tokensSnap.empty) {
+      console.log('Sin tokens FCM registrados.');
+      return null;
+    }
+
+    const tokenMap = {};
+    tokensSnap.docs.forEach(d => { tokenMap[d.id] = d.data().token; });
+
+    const titulo = evento.titulo ?? 'Nuevo evento';
+    const fecha  = evento.fechaInicio ?? '';
+
+    for (const perfil of perfilesDestino) {
+      const clave = perfil.replace(/ /g, '_');
+      const token = tokenMap[clave];
+      if (!token) {
+        console.log(`Sin token para ${perfil}, saltando.`);
+        continue;
+      }
+
+      try {
+        await admin.messaging().send({
+          token,
+          notification: {
+            title: '📅 Nuevo evento compartido',
+            body: `${titulo}${fecha ? ' · ' + fecha : ''}`,
+          },
+        });
+        console.log(`Notificado a ${perfil} sobre "${titulo}"`);
+      } catch (err) {
+        console.error(`Error notificando a ${perfil}:`, err);
+      }
+    }
+
+    return null;
+  });
+
+/**
  * Se ejecuta el último día de cada mes a las 8:00 PM hora de Chile.
  * Envía un resumen financiero mensual por email a Carlos y Katherine.
  */
