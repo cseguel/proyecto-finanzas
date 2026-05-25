@@ -35,7 +35,7 @@
         </div>
         <div class="rounded-xl bg-rose-900/20 border border-rose-800/30 px-2 py-2 text-center">
           <p class="text-[10px] font-semibold text-rose-400 uppercase">Gastos</p>
-          <p class="text-xs font-bold text-rose-300 mt-0.5">{{ totalGastos | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          <p class="text-xs font-bold text-rose-300 mt-0.5">{{ (totalGastos + totalCompartidos) | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
         </div>
         <div class="rounded-xl bg-amber-900/20 border border-amber-800/30 px-2 py-2 text-center">
           <p class="text-[10px] font-semibold text-amber-400 uppercase">Cobros</p>
