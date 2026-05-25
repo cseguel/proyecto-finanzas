@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+import { Firestore, collection, collectionData, query, where, doc, writeBatch } from '@angular/fire/firestore';
+import { Subscription } from 'rxjs';
 
 // 30 minutos de inactividad → cerrar sesión automáticamente
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
@@ -19,8 +21,12 @@ export class AppComponent implements OnInit, OnDestroy {
   perfumesSubmenuOpen = false;
   finanzasSubmenuOpen = false;
   recordatoriosSubmenuOpen = false;
+  notifPanelOpen = false;
   customPhotoUrl = '';
   darkMode = false;
+
+  notificaciones: any[] = [];
+  private notifSub: Subscription | null = null;
 
   // Timeout de inactividad
   mostrarAvisoSesion = false;
@@ -32,6 +38,7 @@ export class AppComponent implements OnInit, OnDestroy {
     public authService: AuthService,
     public router: Router,
     private notificationService: NotificationService,
+    private firestore: Firestore,
   ) {}
 
   get pageTitle(): string {
@@ -67,6 +74,7 @@ export class AppComponent implements OnInit, OnDestroy {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
           if (perfil) {
             this.finanzasService.setActiveProfile(perfil);
+            this.subscribeToNotificaciones(perfil);
             // Redirigir al home según perfil
             const currentUrl = this.router.url;
             const esHomeGenerico = currentUrl === '/' || currentUrl.startsWith('/ingresar');
@@ -81,12 +89,15 @@ export class AppComponent implements OnInit, OnDestroy {
       } else {
         this.customPhotoUrl = '';
         this.detenerTimerInactividad();
+        if (this.notifSub) { this.notifSub.unsubscribe(); this.notifSub = null; }
+        this.notificaciones = [];
       }
     });
   }
 
   ngOnDestroy(): void {
     this.detenerTimerInactividad();
+    if (this.notifSub) this.notifSub.unsubscribe();
   }
 
   // ─── Inactividad ──────────────────────────────────────────────────────
@@ -190,11 +201,48 @@ export class AppComponent implements OnInit, OnDestroy {
     reader.readAsDataURL(input.files[0]);
   }
 
+  private subscribeToNotificaciones(perfil: string): void {
+    if (this.notifSub) this.notifSub.unsubscribe();
+    const q = query(
+      collection(this.firestore, 'notificaciones'),
+      where('para', '==', perfil)
+    );
+    this.notifSub = (collectionData(q, { idField: 'id' }) as any).subscribe((notifs: any[]) => {
+      this.notificaciones = notifs
+        .sort((a, b) => (b.creadoEn?.seconds ?? 0) - (a.creadoEn?.seconds ?? 0))
+        .slice(0, 50);
+    });
+  }
+
+  get notifNoLeidas(): number {
+    return this.notificaciones.filter(n => !n.leido).length;
+  }
+
+  toggleNotifPanel(): void {
+    this.notifPanelOpen = !this.notifPanelOpen;
+    if (this.notifPanelOpen) {
+      this.menuOpen = false;
+      this.profileMenuOpen = false;
+      this.marcarTodasLeidas();
+    }
+  }
+
+  async marcarTodasLeidas(): Promise<void> {
+    const noLeidas = this.notificaciones.filter(n => !n.leido);
+    if (noLeidas.length === 0) return;
+    const batch = writeBatch(this.firestore);
+    noLeidas.forEach(n => {
+      batch.update(doc(this.firestore, 'notificaciones', n['id']), { leido: true });
+    });
+    await batch.commit();
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
     if (!target.closest('#nav-menu-container')) this.menuOpen = false;
     if (!target.closest('#profile-menu-container')) this.profileMenuOpen = false;
+    if (!target.closest('#notif-container')) this.notifPanelOpen = false;
   }
 
   logout(): void {

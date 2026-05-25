@@ -185,6 +185,15 @@ exports.notificarNuevaNota = functions.firestore
     for (const perfil of perfilesDestino) {
       const clave = perfil.replace(/ /g, '_');
       const token = tokenMap[clave];
+      // Guardar en historial de notificaciones
+      await db.collection('notificaciones').add({
+        para: perfil,
+        titulo: '📝 Nueva nota compartida',
+        cuerpo: titulo,
+        tipo: 'nota',
+        leido: false,
+        creadoEn: admin.firestore.FieldValue.serverTimestamp(),
+      });
       if (!token) continue;
       try {
         await admin.messaging().send({
@@ -245,6 +254,16 @@ exports.notificarUbicacionCompartida = functions.firestore
       return null;
     }
 
+    // Guardar en historial de notificaciones
+    const perfilReceptor = receptor.token_key.replace(/_/g, ' ');
+    await db.collection('notificaciones').add({
+      para: perfilReceptor,
+      titulo: `📍 ${emisor.nombre} está compartiendo su ubicación`,
+      cuerpo: 'Toca para ver dónde está en el mapa.',
+      tipo: 'gps',
+      leido: false,
+      creadoEn: admin.firestore.FieldValue.serverTimestamp(),
+    });
     try {
       await admin.messaging().send({
         token,
@@ -294,6 +313,15 @@ exports.notificarNuevoCobro = functions.firestore
     const monto = entrada.montoMensual ?? entrada.monto ?? 0;
     const fmt = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 }).format(monto);
 
+    // Guardar en historial de notificaciones
+    await db.collection('notificaciones').add({
+      para: destinatario,
+      titulo: `💸 ${cobrador.split(' ')[0] || 'Tu pareja'} te cobró`,
+      cuerpo: `${descripcion} · ${fmt}`,
+      tipo: 'cobro',
+      leido: false,
+      creadoEn: admin.firestore.FieldValue.serverTimestamp(),
+    });
     try {
       await admin.messaging().send({
         token,
@@ -343,6 +371,15 @@ exports.notificarNuevoEventoCompartido = functions.firestore
     for (const perfil of perfilesDestino) {
       const clave = perfil.replace(/ /g, '_');
       const token = tokenMap[clave];
+      // Guardar en historial de notificaciones
+      await db.collection('notificaciones').add({
+        para: perfil,
+        titulo: '📅 Nuevo evento compartido',
+        cuerpo: `${titulo}${fecha ? ' · ' + fecha : ''}`,
+        tipo: 'evento',
+        leido: false,
+        creadoEn: admin.firestore.FieldValue.serverTimestamp(),
+      });
       if (!token) {
         console.log(`Sin token para ${perfil}, saltando.`);
         continue;

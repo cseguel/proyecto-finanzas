@@ -155,6 +155,75 @@
           <span class="material-symbols-rounded text-xl">{{ darkMode ? 'light_mode' : 'dark_mode' }}</span>
         </button>
 
+        <!-- Campana de notificaciones -->
+        <div class="relative" id="notif-container">
+          <button type="button" (click)="toggleNotifPanel()"
+            class="flex items-center justify-center rounded-full p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-white"
+            aria-label="Notificaciones">
+            <span class="relative inline-flex">
+              <span class="material-symbols-rounded text-xl">notifications</span>
+              <span *ngIf="notifNoLeidas > 0"
+                class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white leading-none">
+                {{ notifNoLeidas > 9 ? '9+' : notifNoLeidas }}
+              </span>
+            </span>
+          </button>
+
+          <!-- Panel de notificaciones -->
+          <div *ngIf="notifPanelOpen"
+            class="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-slate-800 shadow-xl ring-1 ring-slate-700 z-50 overflow-hidden">
+
+            <!-- Cabecera del panel -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700">
+              <p class="text-xs font-bold text-white uppercase tracking-widest">Notificaciones</p>
+              <span *ngIf="notificaciones.length > 0" class="text-[10px] text-slate-500">
+                {{ notificaciones.length }} total
+              </span>
+            </div>
+
+            <!-- Lista -->
+            <div class="max-h-96 overflow-y-auto divide-y divide-slate-700/50">
+              <ng-container *ngIf="notificaciones.length > 0; else sinNotif">
+                <div *ngFor="let n of notificaciones"
+                  class="flex gap-3 px-4 py-3 transition-colors"
+                  [ngClass]="n.leido ? '' : 'bg-slate-700/25'">
+
+                  <!-- Emoji tipo -->
+                  <span class="mt-0.5 shrink-0 text-base leading-none">
+                    <ng-container [ngSwitch]="n.tipo">
+                      <ng-container *ngSwitchCase="'cobro'">💸</ng-container>
+                      <ng-container *ngSwitchCase="'evento'">📅</ng-container>
+                      <ng-container *ngSwitchCase="'nota'">📝</ng-container>
+                      <ng-container *ngSwitchCase="'gps'">📍</ng-container>
+                      <ng-container *ngSwitchDefault>🔔</ng-container>
+                    </ng-container>
+                  </span>
+
+                  <!-- Contenido -->
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-semibold text-white leading-snug">{{ n.titulo }}</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">{{ n.cuerpo }}</p>
+                    <p class="text-[10px] text-slate-500 mt-1">
+                      {{ n.creadoEn?.toDate() | date:'dd/MM · HH:mm' }}
+                    </p>
+                  </div>
+
+                  <!-- Punto no leído -->
+                  <span *ngIf="!n.leido"
+                    class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-400"></span>
+                </div>
+              </ng-container>
+
+              <ng-template #sinNotif>
+                <div class="flex flex-col items-center py-10 gap-2">
+                  <span class="material-symbols-rounded text-4xl text-slate-600">notifications_off</span>
+                  <p class="text-xs text-slate-500">Sin notificaciones</p>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+
         <!-- Foto con menú de perfil -->
         <div class="relative" id="profile-menu-container">
         <button type="button" (click)="toggleProfileMenu()"
