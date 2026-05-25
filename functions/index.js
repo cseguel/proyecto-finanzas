@@ -159,6 +159,50 @@ exports.notificarCumpleanosHoy = functions.pubsub
   });
 
 /**
+ * Se dispara cuando se crea una nueva nota.
+ * Si el tipo es 'Compartido', notifica al perfil contrario.
+ */
+exports.notificarNuevaNota = functions.firestore
+  .document('notas/{notaId}')
+  .onCreate(async (snap) => {
+    const nota = snap.data();
+    if (!nota || nota.tipo !== 'Compartido') return null;
+
+    const db = admin.firestore();
+    const PERFILES = ['Carlos Seguel', 'Katherine San Cristobal'];
+    const creador = nota.persona ?? '';
+    const perfilesDestino = PERFILES.filter(p => p !== creador);
+    if (perfilesDestino.length === 0) return null;
+
+    const tokensSnap = await db.collection('fcm_tokens').get();
+    if (tokensSnap.empty) return null;
+
+    const tokenMap = {};
+    tokensSnap.docs.forEach(d => { tokenMap[d.id] = d.data().token; });
+
+    const titulo = nota.titulo ?? 'Nueva nota';
+
+    for (const perfil of perfilesDestino) {
+      const clave = perfil.replace(/ /g, '_');
+      const token = tokenMap[clave];
+      if (!token) continue;
+      try {
+        await admin.messaging().send({
+          token,
+          notification: {
+            title: '📝 Nueva nota compartida',
+            body: titulo,
+          },
+        });
+        console.log(`Notificado a ${perfil} sobre nota "${titulo}"`);
+      } catch (err) {
+        console.error(`Error notificando nota a ${perfil}:`, err);
+      }
+    }
+    return null;
+  });
+
+/**
  * Se dispara cuando se actualiza el documento gps/{usuarioId}.
  * Si 'activo' cambia de false/null a true, notifica al perfil contrario.
  */
