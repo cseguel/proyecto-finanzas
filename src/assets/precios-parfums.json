@@ -72,54 +72,6 @@
     "categoria": "ofertas"
   },
   {
-    "nombre": "P-402 PACK LAVIT ROJA",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/p-402-p-402-pack-lavit-roja",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-406 PACK LAVIT ROSADA",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/p-406-p-406-pack-lavit-rosada",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-407 PACK LAVIT GRIS",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/p-407-p-407-pack-lavit-gris",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "T-36 PACK ESSIEN 3 CREMAS",
-    "precio": "$14.000",
-    "link": "https://parfums.cl/t-36-t-36-pack-essien-3-cremas",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "Z-31 PERF. DELUXE RECARGABLE DORADO",
-    "precio": "$4.500",
-    "link": "https://parfums.cl/z-31-z-31-perf-deluxe-recargable-dorado",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "Z-32 PERF. DELUXE RECARGABLE GRIS",
-    "precio": "$4.500",
-    "link": "https://parfums.cl/z-32-z-32-perf-deluxe-recargable-gris",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "Z-33 PERF. DELUXE RECARGABLE ROSADO",
-    "precio": "$4.500",
-    "link": "https://parfums.cl/z-33-z-33-perf-deluxe-recargable-rosado",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "Z-34 PERF. DELUXE RECARGABLE BURDEO",
-    "precio": "$4.500",
-    "link": "https://parfums.cl/z-34-z-34-perf-deluxe-recargable-burdeo",
-    "categoria": "ofertas"
-  },
-  {
     "nombre": "Q-01 ENGLISH PEAR AND FREESIA 100ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-01-q-01-english-pear-and-freesia-100ml",
@@ -1959,271 +1911,271 @@
     "nombre": "H-31 POLO BLACK 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-31-h-31-polo-black-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-31 POLO BLACK 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-31-h-31-polo-black-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-31 POLO BLACK 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-31-h-31-polo-black-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-32 Y EDT (Y.S.L.) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-32-h-32-y-edt-ysl-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-32 Y EDT (Y.S.L.) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-32-h-32-y-edt-ysl-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-32 Y EDT (Y.S.L.) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-32-h-32-y-edt-ysl-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-33 LE BEAU (J.P.GAULTIER) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-33-h-33-le-beau-jpgaultier-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-33 LE BEAU (J.P.GAULTIER) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-33-h-33-le-beau-jpgaultier-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-33 LE BEAU (J.P.GAULTIER) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-33-h-33-le-beau-jpgaultier-50-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-34 ONE MILLON (P.RABANNE) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-34-h-34-one-millon-prabanne-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-34 ONE MILLON 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-34-h-34-one-millon-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-34 ONE MILLON 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-34-h-34-one-millon-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-35 MYSLF (Y.S.L.) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-35-h-35-myslf-ysl-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-35 MYSLF (Y.S.L.) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-35-h-35-myslf-ysl-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-35 MYSLF (Y.S.L.) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-35-h-35-myslf-ysl-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-36 INVICTUS (PACO RABANNE) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-36-h-36-invictus-paco-rabanne-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-36 INVICTUS (PACO RABANNE) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-36-h-36-invictus-paco-rabanne-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-36 INVICTUS (PACO RABANNE) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-36-h-36-invictus-paco-rabanne-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-37 ACQUA DI GIO ABSOLU 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-37-h-37-acqua-di-gio-absolu-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-37 ACQUA DI GIO ABSOLU 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-37-h-37-acqua-di-gio-absolu-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-37 ACQUA DI GIO ABSOLU 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-37-h-37-acqua-di-gio-absolu-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-38 POLO RED (RALPH LAUREN) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-38-h-38-polo-red-ralph-lauren-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-38 POLO RED (RALPH LAUREN) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-38-h-38-polo-red-ralph-lauren-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-38 POLO RED (RALPH LAUREN) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-38-h-38-polo-red-ralph-lauren-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-39 GUCCI GUILTY MEN 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-39-h-39-gucci-guilty-men-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-39 GUCCI GUILTY MEN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-39-h-39-gucci-guilty-men-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-39 GUCCI GUILTY MEN 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-39-h-39-gucci-guilty-men-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-40 212 VIP BLACK (C.HERRERA) 100",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-40-h-40-212-vip-black-cherrera-100",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-40 212 VIP BLACK 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-40-h-40-212-vip-black-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-40 212 VIP BLACK 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-40-h-40-212-vip-black-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-41 BLEU (CHANEL) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-41-h-41-bleu-chanel-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-41 BLEU (CHANEL) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-41-h-41-bleu-chanel-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-41 BLEU (CHANEL) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-41-h-41-bleu-chanel-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-42 STRONGER W.YOU INTEN. 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-42-h-42-stronger-wyou-inten-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-42 STRONGER W.YOU INTEN. 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-42-h-42-stronger-wyou-inten-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-42 STRONGER W.YOU INTEN. 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-42-h-42-stronger-wyou-inten-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-43 BAD BOY (C.HERRERA) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-43-h-43-bad-boy-cherrera-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-43 BAD BOY (C.HERRERA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-43-h-43-bad-boy-cherrera-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-43 BAD BOY (C.HERRERA) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-43-h-43-bad-boy-cherrera-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-44 PHANTOM (P.RABANNE) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-44-h-44-phantom-prabanne-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-44 PHANTOM (P.RABANNE) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-44-h-44-phantom-prabanne-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "H-44 PHANTOM (P.RABANNE) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-44-h-44-phantom-prabanne-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-45 212 VIP BLACK ELIXIR 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-45-h-45-212-vip-black-elixir-100-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-45 212 VIP BLACK ELIXIR 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-45-h-45-212-vip-black-elixir-20-ml",
-    "categoria": "perfumes-parfums"
+    "nombre": "H-31 POLO BLACK 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-31-h-31-polo-black-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-32 Y EDT (Y.S.L.) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-32-h-32-y-edt-ysl-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-33 LE BEAU (J.P.GAULTIER) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-33-h-33-le-beau-jpgaultier-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-34 ONE MILLON 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-34-h-34-one-millon-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-35 MYSLF (Y.S.L.) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-35-h-35-myslf-ysl-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-36 INVICTUS (PACO RABANNE) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-36-h-36-invictus-paco-rabanne-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-37 ACQUA DI GIO ABSOLU 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-37-h-37-acqua-di-gio-absolu-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-38 POLO RED (RALPH LAUREN) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-38-h-38-polo-red-ralph-lauren-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-39 GUCCI GUILTY MEN 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-39-h-39-gucci-guilty-men-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-40 212 VIP BLACK 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-40-h-40-212-vip-black-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-41 BLEU (CHANEL) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-41-h-41-bleu-chanel-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-42 STRONGER W.YOU INTEN. 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-42-h-42-stronger-wyou-inten-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-43 BAD BOY (C.HERRERA) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-43-h-43-bad-boy-cherrera-50-ml",
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-44 PHANTOM (P.RABANNE) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-44-h-44-phantom-prabanne-50-ml",
+    "categoria": "perfumes-varon-50-ml"
   },
   {
     "nombre": "H-45 212 VIP BLACK ELIXIR 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-45-h-45-212-vip-black-elixir-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-31 POLO BLACK 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-31-h-31-polo-black-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-32 Y EDT (Y.S.L.) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-32-h-32-y-edt-ysl-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-33 LE BEAU (J.P.GAULTIER) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-33-h-33-le-beau-jpgaultier-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-34 ONE MILLON (P.RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-34-h-34-one-millon-prabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-35 MYSLF (Y.S.L.) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-35-h-35-myslf-ysl-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-36 INVICTUS (PACO RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-36-h-36-invictus-paco-rabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-37 ACQUA DI GIO ABSOLU 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-37-h-37-acqua-di-gio-absolu-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-38 POLO RED (RALPH LAUREN) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-38-h-38-polo-red-ralph-lauren-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-39 GUCCI GUILTY MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-39-h-39-gucci-guilty-men-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-40 212 VIP BLACK 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-40-h-40-212-vip-black-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-41 BLEU (CHANEL) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-41-h-41-bleu-chanel-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-42 STRONGER W.YOU INTEN. 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-42-h-42-stronger-wyou-inten-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-43 BAD BOY (C.HERRERA) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-43-h-43-bad-boy-cherrera-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-44 PHANTOM (P.RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-44-h-44-phantom-prabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-45 212 VIP BLACK ELIXIR 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-45-h-45-212-vip-black-elixir-20-ml",
+    "categoria": "perfumes-varon-20-ml"
   },
   {
     "nombre": "Y-01 DIFUSOR HOGAR DULCE HOGAR",
@@ -2337,6 +2289,12 @@
     "nombre": "T-16 CREMA DERMACARE",
     "precio": "$4.000",
     "link": "https://parfums.cl/t-16-t-16-crema-dermacare",
+    "categoria": "linea-essien"
+  },
+  {
+    "nombre": "T-36 PACK ESSIEN 3 CREMAS",
+    "precio": "$14.000",
+    "link": "https://parfums.cl/t-36-t-36-pack-essien-3-cremas",
     "categoria": "linea-essien"
   },
   {
@@ -2841,6 +2799,24 @@
     "nombre": "P-136 PACK P.50ml + A.SHAVE INVICTUS",
     "precio": "$6.500",
     "link": "https://parfums.cl/p-136-p-136-pack-p50ml-ashave-invictus",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-402 PACK LAVIT ROJA",
+    "precio": "$5.000",
+    "link": "https://parfums.cl/p-402-p-402-pack-lavit-roja",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-406 PACK LAVIT ROSADA",
+    "precio": "$5.000",
+    "link": "https://parfums.cl/p-406-p-406-pack-lavit-rosada",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-407 PACK LAVIT GRIS",
+    "precio": "$5.000",
+    "link": "https://parfums.cl/p-407-p-407-pack-lavit-gris",
     "categoria": "pack"
   },
   {
@@ -4923,6 +4899,30 @@
     "nombre": "Z-30 CATALOGO PARFUMS 2026",
     "precio": "$900",
     "link": "https://parfums.cl/z-30-z-30-catalogo-parfums-2026",
+    "categoria": "otros-productos"
+  },
+  {
+    "nombre": "Z-31 PERF. DELUXE RECARGABLE DORADO",
+    "precio": "$4.500",
+    "link": "https://parfums.cl/z-31-z-31-perf-deluxe-recargable-dorado",
+    "categoria": "otros-productos"
+  },
+  {
+    "nombre": "Z-32 PERF. DELUXE RECARGABLE GRIS",
+    "precio": "$4.500",
+    "link": "https://parfums.cl/z-32-z-32-perf-deluxe-recargable-gris",
+    "categoria": "otros-productos"
+  },
+  {
+    "nombre": "Z-33 PERF. DELUXE RECARGABLE ROSADO",
+    "precio": "$4.500",
+    "link": "https://parfums.cl/z-33-z-33-perf-deluxe-recargable-rosado",
+    "categoria": "otros-productos"
+  },
+  {
+    "nombre": "Z-34 PERF. DELUXE RECARGABLE BURDEO",
+    "precio": "$4.500",
+    "link": "https://parfums.cl/z-34-z-34-perf-deluxe-recargable-burdeo",
     "categoria": "otros-productos"
   },
   {
