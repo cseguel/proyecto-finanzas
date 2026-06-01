@@ -1,18 +1,25 @@
-<!-- home.component.html -->
-<div class="min-h-screen bg-slate-900">
+<!-- home.component.html — Diseño Premium 2026 -->
+<div class="home-container">
 
-  <!-- Cabecera con saludo -->
-  <div class="relative overflow-hidden bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 px-5 pt-8 pb-6">
-    <!-- Círculos decorativos de fondo -->
-    <div class="absolute -top-10 -right-10 h-48 w-48 rounded-full bg-indigo-600/10 blur-3xl"></div>
-    <div class="absolute -bottom-6 -left-6 h-36 w-36 rounded-full bg-violet-600/10 blur-2xl"></div>
+  <!-- ── HERO ─────────────────────────────────────────────── -->
+  <div class="hero-section">
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-pink"></div>
+    <div class="orb orb-blue"></div>
 
-    <p class="text-sm font-medium text-slate-400 capitalize">{{ fechaHoy }}</p>
-    <h1 class="mt-1 text-2xl font-bold text-white">
-      {{ saludo }}, <span class="text-indigo-300">{{ nombreCorto }}</span> 👋
-    </h1>
-    <p class="mt-1 text-xs text-slate-500">¿A qué sección vamos hoy?</p>
-  </div>
+    <div class="greeting-row">
+      <p class="greeting-date">{{ fechaHoy }}</p>
+      <h1 class="greeting-title">
+        {{ saludo }}, <span class="gradient-name">{{ nombreCorto }}</span> 👋
+      </h1>
+      <div class="greeting-sub-row">
+        <p class="greeting-sub">¿A qué sección vamos hoy?</p>
+        <button type="button" (click)="homeCustomizeOpen = true" class="home-edit-btn">
+          <span class="material-symbols-rounded" style="font-size:14px">tune</span>
+          Editar
+        </button>
+      </div>
+    </div>
 
   <!-- Grid de tarjetas -->
   <div class="px-4 mt-4 pb-10 space-y-3">
@@ -20,282 +27,271 @@
     <!-- ══ WIDGET RESUMEN ══════════════════════════════════════ -->
 
     <!-- Balance del mes -->
-    <div class="rounded-2xl bg-slate-800 border border-slate-700/60 p-4 shadow-md">
-      <div class="flex items-center justify-between mb-3">
-        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">Balance del mes</p>
-        <a routerLink="/totales" class="text-[11px] text-indigo-400 hover:text-indigo-300 transition">Ver detalle →</a>
+    <div class="balance-card">
+      <div class="balance-header">
+        <p class="balance-label">Balance del mes</p>
+        <a routerLink="/totales" class="balance-link">Ver detalle →</a>
       </div>
-      <p class="text-2xl font-extrabold" [ngClass]="balance >= 0 ? 'text-emerald-400' : 'text-rose-400'">
+      <p class="balance-amount" [class.balance-pos]="balance >= 0" [class.balance-neg]="balance < 0">
         {{ balance | currency:'CLP':'$':'1.0-0':'es-CL' }}
       </p>
-      <div class="mt-3 grid grid-cols-3 gap-2">
-        <div class="rounded-xl bg-emerald-900/20 border border-emerald-800/30 px-2 py-2 text-center">
-          <p class="text-[10px] font-semibold text-emerald-400 uppercase">Ingresos</p>
-          <p class="text-xs font-bold text-emerald-300 mt-0.5">{{ totalIngresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+      <div class="balance-stats">
+        <div class="bstat">
+          <span class="bstat-icon income-bg">
+            <span class="material-symbols-rounded">trending_up</span>
+          </span>
+          <div>
+            <p class="bstat-label">Ingresos</p>
+            <p class="bstat-val income-col">{{ totalIngresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          </div>
         </div>
-        <div class="rounded-xl bg-rose-900/20 border border-rose-800/30 px-2 py-2 text-center">
-          <p class="text-[10px] font-semibold text-rose-400 uppercase">Gastos</p>
-          <p class="text-xs font-bold text-rose-300 mt-0.5">{{ (totalGastos + totalCompartidos) | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+        <div class="bstat-sep"></div>
+        <div class="bstat">
+          <span class="bstat-icon expense-bg">
+            <span class="material-symbols-rounded">trending_down</span>
+          </span>
+          <div>
+            <p class="bstat-label">Gastos</p>
+            <p class="bstat-val expense-col">{{ (totalGastos + totalCompartidos) | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          </div>
         </div>
-        <div class="rounded-xl bg-amber-900/20 border border-amber-800/30 px-2 py-2 text-center">
-          <p class="text-[10px] font-semibold text-amber-400 uppercase">Cobros</p>
-          <p class="text-xs font-bold text-amber-300 mt-0.5">{{ cobrosRecibidosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+        <div class="bstat-sep"></div>
+        <div class="bstat">
+          <span class="bstat-icon cobro-bg">
+            <span class="material-symbols-rounded">pending</span>
+          </span>
+          <div>
+            <p class="bstat-label">Por cobrar</p>
+            <p class="bstat-val cobro-col">{{ cobrosRecibidosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+          </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Próximo evento + GPS pareja -->
-    <div class="grid grid-cols-2 gap-3">
+  <!-- ── WIDGETS (Evento + GPS) ────────────────────────────── -->
+  <div class="content-pad" *ngIf="isSectionVisible('widgets')">
+    <div class="widgets-grid">
 
       <!-- Próximo evento -->
-      <a routerLink="/eventos"
-        class="flex flex-col gap-2 rounded-2xl bg-slate-800 border border-slate-700/60 p-4 shadow-md active:scale-95 transition-transform">
-        <div class="flex items-center gap-1.5 mb-0.5">
-          <span class="material-symbols-rounded text-amber-400 text-base">calendar_month</span>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Próximo evento</p>
+      <a routerLink="/eventos" class="widget-card">
+        <div class="wcard-top">
+          <span class="wcard-icon ev-icon"><span class="material-symbols-rounded">calendar_month</span></span>
+          <p class="wcard-title">Próximo evento</p>
         </div>
         <ng-container *ngIf="proximoEvento; else sinEvento">
-          <p class="text-xs font-bold text-white leading-snug line-clamp-2">{{ proximoEvento.titulo }}</p>
-          <span class="mt-auto text-[11px] font-semibold rounded-full px-2 py-0.5 self-start"
-            [ngClass]="diasHasta(proximoEvento.fechaInicio) === 0 ? 'bg-red-500/20 text-red-400' :
-                       diasHasta(proximoEvento.fechaInicio) <= 7 ? 'bg-amber-500/20 text-amber-400' :
-                       'bg-sky-500/20 text-sky-400'">
+          <p class="wcard-body">{{ proximoEvento.titulo }}</p>
+          <span class="ev-badge"
+            [class.badge-today]="diasHasta(proximoEvento.fechaInicio) === 0"
+            [class.badge-soon]="diasHasta(proximoEvento.fechaInicio) > 0 && diasHasta(proximoEvento.fechaInicio) <= 7"
+            [class.badge-far]="diasHasta(proximoEvento.fechaInicio) > 7">
             {{ diasHasta(proximoEvento.fechaInicio) === 0 ? '¡Hoy!' :
                diasHasta(proximoEvento.fechaInicio) === 1 ? 'Mañana' :
                'En ' + diasHasta(proximoEvento.fechaInicio) + ' días' }}
           </span>
         </ng-container>
         <ng-template #sinEvento>
-          <p class="text-xs text-slate-500">Sin próximos eventos</p>
+          <p class="wcard-empty">Sin próximos eventos</p>
         </ng-template>
       </a>
 
       <!-- GPS pareja -->
-      <a routerLink="/gps"
-        class="flex flex-col gap-2 rounded-2xl bg-slate-800 border border-slate-700/60 p-4 shadow-md active:scale-95 transition-transform">
-        <div class="flex items-center gap-1.5 mb-0.5">
-          <span class="material-symbols-rounded text-green-400 text-base">location_on</span>
-          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">GPS {{ nombrePareja }}</p>
+      <a routerLink="/gps" class="widget-card">
+        <div class="wcard-top">
+          <span class="wcard-icon gps-icon"><span class="material-symbols-rounded">favorite</span></span>
+          <p class="wcard-title">{{ nombrePareja }}</p>
         </div>
-        <div class="flex items-center gap-2 mt-1">
-          <span class="h-2.5 w-2.5 rounded-full shrink-0"
-            [ngClass]="parejaCompartiendo ? 'bg-green-400 animate-pulse' : 'bg-slate-600'"></span>
-          <p class="text-xs font-semibold"
-            [ngClass]="parejaCompartiendo ? 'text-green-400' : 'text-slate-500'">
-            {{ parejaCompartiendo ? 'Compartiendo' : 'Sin ubicación' }}
+        <div class="gps-status">
+          <span class="gps-dot" [class.online]="parejaCompartiendo" [class.offline]="!parejaCompartiendo"></span>
+          <p class="gps-text" [class.online-text]="parejaCompartiendo" [class.offline-text]="!parejaCompartiendo">
+            {{ parejaCompartiendo ? 'Activo ahora' : 'Sin señal' }}
           </p>
         </div>
-        <p class="text-[10px] text-slate-500 mt-auto">{{ parejaCompartiendo ? 'Toca para ver en mapa' : 'No está compartiendo' }}</p>
+        <p class="wcard-empty">{{ parejaCompartiendo ? 'Toca para ver mapa' : 'No comparte ubicación' }}</p>
       </a>
 
     </div>
-    <!-- ══ FIN WIDGET ══════════════════════════════════════════ -->
+  </div>
 
-    <!-- === FINANZAS === -->
-    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Finanzas</p>
-    <div class="grid grid-cols-2 gap-3">
+  <!-- ── FINANZAS ──────────────────────────────────────────── -->
+  <div class="content-pad" *ngIf="isSectionVisible('finanzas')">
+    <p class="sec-label">Finanzas</p>
+    <div class="cards-grid">
 
-      <a routerLink="/finanzas"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">credit_card</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Mis finanzas</p>
-          <p class="text-xs text-indigo-200 mt-0.5">Ingresos y gastos</p>
-        </div>
+      <a routerLink="/finanzas" class="nav-card c-indigo">
+        <span class="nc-icon"><span class="material-symbols-rounded">credit_card</span></span>
+        <p class="nc-title">Mis finanzas</p>
+        <p class="nc-sub">Ingresos y gastos</p>
       </a>
 
-      <a routerLink="/totales"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-sky-600 to-sky-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">bar_chart</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Resumen</p>
-          <p class="text-xs text-sky-200 mt-0.5">Totales del mes</p>
-        </div>
+      <a routerLink="/totales" class="nav-card c-sky">
+        <span class="nc-icon"><span class="material-symbols-rounded">bar_chart</span></span>
+        <p class="nc-title">Resumen</p>
+        <p class="nc-sub">Totales del mes</p>
       </a>
 
-      <a routerLink="/cobranzas"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">paid</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Cobros</p>
-          <p class="text-xs text-emerald-200 mt-0.5">Deudas y cuotas</p>
-        </div>
+      <a routerLink="/cobranzas" class="nav-card c-emerald">
+        <span class="nc-icon"><span class="material-symbols-rounded">paid</span></span>
+        <p class="nc-title">Cobros</p>
+        <p class="nc-sub">Deudas y cuotas</p>
       </a>
 
-      <a routerLink="/estado-cuenta"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-slate-600 to-slate-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">receipt_long</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Estados de cuenta</p>
-          <p class="text-xs text-slate-300 mt-0.5">Revisión de PDFs</p>
-        </div>
+      <a routerLink="/estado-cuenta" class="nav-card c-slate">
+        <span class="nc-icon"><span class="material-symbols-rounded">receipt_long</span></span>
+        <p class="nc-title">Estados</p>
+        <p class="nc-sub">Revisión de PDFs</p>
       </a>
 
     </div>
+  </div>
 
-    <!-- === RECORDATORIOS === -->
-    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Recordatorios</p>
-    <div class="grid grid-cols-2 gap-3">
+  <!-- ── RECORDATORIOS ────────────────────────────────────── -->
+  <div class="content-pad" *ngIf="isSectionVisible('recordatorios')">
+    <p class="sec-label">Recordatorios</p>
+    <div class="cards-grid">
 
-      <a routerLink="/eventos"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">calendar_month</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Eventos</p>
-          <p class="text-xs text-amber-100 mt-0.5">Próximas fechas</p>
-        </div>
+      <a routerLink="/eventos" class="nav-card c-amber">
+        <span class="nc-icon"><span class="material-symbols-rounded">calendar_month</span></span>
+        <p class="nc-title">Eventos</p>
+        <p class="nc-sub">Próximas fechas</p>
       </a>
 
-      <a routerLink="/cumpleanos"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-600 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">cake</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Cumpleaños</p>
-          <p class="text-xs text-pink-100 mt-0.5">No te olvides</p>
-        </div>
-      </a>
-
-      <a routerLink="/notas"
-        class="col-span-2 group flex items-center gap-4 rounded-2xl bg-gradient-to-br from-yellow-500 to-amber-500 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 shrink-0">
-          <span class="material-symbols-rounded text-2xl text-white">sticky_note_2</span>
-        </div>
-        <div class="flex-1">
-          <p class="text-sm font-bold text-white">Notas</p>
-          <p class="text-xs text-yellow-100 mt-0.5">Listas, apuntes y pendientes</p>
-        </div>
-        <span class="material-symbols-rounded text-lg text-white/60">chevron_right</span>
+      <a routerLink="/cumpleanos" class="nav-card c-pink">
+        <span class="nc-icon"><span class="material-symbols-rounded">cake</span></span>
+        <p class="nc-title">Cumpleaños</p>
+        <p class="nc-sub">No te olvides</p>
       </a>
 
     </div>
 
-    <!-- === PERFUMES (solo Katherine) === -->
-    <ng-container *ngIf="esKatherine">
-      <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Perfumes</p>
-      <div class="grid grid-cols-2 gap-3">
+    <a routerLink="/notas" class="wide-card c-yellow" style="margin-top:12px">
+      <span class="nc-icon"><span class="material-symbols-rounded">sticky_note_2</span></span>
+      <div class="flex-1">
+        <p class="nc-title">Notas</p>
+        <p class="nc-sub">Listas, apuntes y pendientes</p>
+      </div>
+      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+    </a>
 
-        <a routerLink="/perfumes"
-          class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-violet-600 to-purple-700 p-4 shadow-lg active:scale-95 transition-transform">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-            <span class="material-symbols-rounded text-2xl text-white">local_florist</span>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Mi colección</p>
-            <p class="text-xs text-violet-200 mt-0.5">Catálogo de perfumes</p>
-          </div>
+  </div>
+
+  <!-- ── PERFUMES (solo Katherine) ───────────────────────── -->
+  <ng-container *ngIf="esKatherine && isSectionVisible('perfumes')">
+    <div class="content-pad">
+      <p class="sec-label">✨ Perfumes</p>
+      <div class="cards-grid">
+
+        <a routerLink="/perfumes" class="nav-card c-violet">
+          <span class="nc-icon"><span class="material-symbols-rounded">local_florist</span></span>
+          <p class="nc-title">Mi colección</p>
+          <p class="nc-sub">Catálogo</p>
         </a>
 
-        <a routerLink="/perfumes/pedidos"
-          class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-700 p-4 shadow-lg active:scale-95 transition-transform">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-            <span class="material-symbols-rounded text-2xl text-white">shopping_cart</span>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Pedidos</p>
-            <p class="text-xs text-purple-200 mt-0.5">Ingresar pedido</p>
-          </div>
+        <a routerLink="/perfumes/pedidos" class="nav-card c-purple">
+          <span class="nc-icon"><span class="material-symbols-rounded">shopping_cart</span></span>
+          <p class="nc-title">Pedidos</p>
+          <p class="nc-sub">Ingresar pedido</p>
         </a>
 
-        <a routerLink="/perfumes/totales"
-          class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-pink-700 p-4 shadow-lg active:scale-95 transition-transform">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-            <span class="material-symbols-rounded text-2xl text-white">payments</span>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Resumen</p>
-            <p class="text-xs text-fuchsia-200 mt-0.5">Resumen de pedidos</p>
-          </div>
+        <a routerLink="/perfumes/totales" class="nav-card c-fuchsia">
+          <span class="nc-icon"><span class="material-symbols-rounded">payments</span></span>
+          <p class="nc-title">Resumen</p>
+          <p class="nc-sub">Resumen pedidos</p>
         </a>
 
-        <a routerLink="/perfumes/buscar"
-          class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 p-4 shadow-lg active:scale-95 transition-transform">
-          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-            <span class="material-symbols-rounded text-2xl text-white">search</span>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-white">Buscar</p>
-            <p class="text-xs text-rose-200 mt-0.5">Buscar perfume</p>
-          </div>
+        <a routerLink="/perfumes/buscar" class="nav-card c-rose">
+          <span class="nc-icon"><span class="material-symbols-rounded">search</span></span>
+          <p class="nc-title">Buscar</p>
+          <p class="nc-sub">Buscar perfume</p>
         </a>
 
       </div>
-    </ng-container>
+    </div>
+  </ng-container>
 
-    <!-- === SALUD === -->
-    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Salud</p>
-    <div class="grid grid-cols-1 gap-3">
+  <!-- ── BIENESTAR ─────────────────────────────────────────── -->
+  <div class="content-pad" *ngIf="isSectionVisible('bienestar')">
+    <p class="sec-label">Bienestar</p>
 
-      <a routerLink="/salud"
-        class="group flex items-center gap-4 rounded-2xl bg-gradient-to-br from-teal-600 to-emerald-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 shrink-0">
-          <span class="material-symbols-rounded text-2xl text-white">health_and_safety</span>
-        </div>
-        <div class="flex-1">
-          <p class="text-sm font-bold text-white">Plan de salud</p>
-          <p class="text-xs text-teal-100 mt-0.5">Urgencias, clínicas y coberturas</p>
-        </div>
-        <span class="material-symbols-rounded text-lg text-white/60">chevron_right</span>
+    <a routerLink="/salud" class="wide-card c-teal" style="margin-bottom:12px">
+      <span class="nc-icon"><span class="material-symbols-rounded">health_and_safety</span></span>
+      <div class="flex-1">
+        <p class="nc-title">Plan de salud</p>
+        <p class="nc-sub">Urgencias, clínicas y coberturas</p>
+      </div>
+      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+    </a>
+
+    <a routerLink="/gps" class="wide-card c-green">
+      <span class="nc-icon"><span class="material-symbols-rounded">location_on</span></span>
+      <div class="flex-1">
+        <p class="nc-title">GPS</p>
+        <p class="nc-sub">Ubicación en tiempo real</p>
+      </div>
+      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+    </a>
+
+  </div>
+
+  <!-- ── SEGUROS ───────────────────────────────────────────── -->
+  <div class="content-pad" style="padding-bottom: 24px" *ngIf="isSectionVisible('seguros')">
+    <p class="sec-label">Seguros</p>
+    <div class="cards-grid">
+
+      <a routerLink="/seguros" [queryParams]="{tab: 'salud'}" class="nav-card c-cyan">
+        <span class="nc-icon"><span class="material-symbols-rounded">medical_information</span></span>
+        <p class="nc-title">Seguro Salud</p>
+        <p class="nc-sub">MetLife Catastrófico</p>
+      </a>
+
+      <a routerLink="/seguros" [queryParams]="{tab: 'auto'}" class="nav-card c-blue">
+        <span class="nc-icon"><span class="material-symbols-rounded">directions_car</span></span>
+        <p class="nc-title">Seguro Auto</p>
+        <p class="nc-sub">SURA · JAC JS4</p>
       </a>
 
     </div>
+  </div>
 
-    <!-- === GPS === -->
-    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Seguridad</p>
-    <div class="grid grid-cols-1 gap-3">
+</div>
 
-      <a routerLink="/gps"
-        class="group flex items-center gap-4 rounded-2xl bg-gradient-to-br from-green-600 to-emerald-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 shrink-0">
-          <span class="material-symbols-rounded text-2xl text-white">location_on</span>
-        </div>
-        <div class="flex-1">
-          <p class="text-sm font-bold text-white">GPS</p>
-          <p class="text-xs text-green-100 mt-0.5">Ubicación en tiempo real</p>
-        </div>
-        <span class="material-symbols-rounded text-lg text-white/60">chevron_right</span>
-      </a>
+<!-- ── SHEET: PERSONALIZAR INICIO ──────────────────────── -->
+<div *ngIf="homeCustomizeOpen" class="home-customize-backdrop" (click)="homeCustomizeOpen = false">
+  <div class="home-customize-sheet" (click)="$event.stopPropagation()">
 
+    <div class="sheet-handle"></div>
+
+    <div class="flex items-center justify-between px-5 pt-4 pb-3">
+      <div>
+        <p class="text-base font-bold text-white">Personalizar inicio</p>
+        <p class="text-xs text-slate-400 mt-0.5">Activa o desactiva las secciones que quieres ver</p>
+      </div>
+      <button type="button" (click)="homeCustomizeOpen = false" class="hc-close-btn">
+        <span class="material-symbols-rounded">close</span>
+      </button>
     </div>
 
-    <!-- === SEGUROS === -->
-    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest pt-4 pb-1">Seguros</p>
-    <div class="grid grid-cols-2 gap-3">
-
-      <a routerLink="/seguros" [queryParams]="{tab: 'salud'}"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-cyan-600 to-teal-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">medical_information</span>
+    <!-- Lista de secciones con toggle -->
+    <div class="hc-list">
+      <div *ngFor="let section of homeSections; let last = last" class="hc-item">
+        <span class="hc-icon">
+          <span class="material-symbols-rounded ms-filled" style="font-size:20px">{{ section.icon }}</span>
+        </span>
+        <div class="hc-info">
+          <p class="hc-label">{{ section.label }}</p>
+          <p class="hc-sub">{{ section.sub }}</p>
         </div>
-        <div>
-          <p class="text-sm font-bold text-white">Seguro Salud</p>
-          <p class="text-xs text-cyan-100 mt-0.5">MetLife Catastrófico</p>
-        </div>
-      </a>
-
-      <a routerLink="/seguros" [queryParams]="{tab: 'auto'}"
-        class="group flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 p-4 shadow-lg active:scale-95 transition-transform">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <span class="material-symbols-rounded text-2xl text-white">directions_car</span>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">Seguro Auto</p>
-          <p class="text-xs text-blue-100 mt-0.5">SURA · JAC JS4</p>
-        </div>
-      </a>
-
+        <button type="button"
+          class="hc-toggle"
+          [class.hc-toggle-on]="isSectionVisible(section.id)"
+          (click)="toggleSection(section.id)"
+          [attr.aria-label]="(isSectionVisible(section.id) ? 'Ocultar' : 'Mostrar') + ' ' + section.label">
+          <span class="hc-thumb"></span>
+        </button>
+        <div *ngIf="!last" class="hc-divider"></div>
+      </div>
     </div>
 
+    <div style="height: env(safe-area-inset-bottom, 20px)"></div>
   </div>
 </div>
