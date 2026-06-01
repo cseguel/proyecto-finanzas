@@ -1,247 +1,98 @@
-<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
+﻿<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
 
-  <header class="bg-slate-900 text-slate-50 shadow-sm sticky top-0 z-30">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-3 py-2 sm:px-6">
+  <!-- ── HEADER PREMIUM ──────────────────────────────────── -->
+  <header class="app-header">
 
-      <!-- Izquierda: icono menú con dropdown -->
-      <div class="relative" id="nav-menu-container">
-        <button type="button" (click)="toggleMenu()"
-          class="flex items-center justify-center rounded-full p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-white"
-          aria-label="Menú de navegación">
-          <span class="material-symbols-rounded text-xl">menu</span>
+    <!-- Branding -->
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-rounded ms-filled" style="color:#f472b6;font-size:18px">favorite</span>
+      <a routerLink="/home" class="text-sm font-bold text-white tracking-wide" style="text-decoration:none">NuestrApp</a>
+    </div>
+
+    <!-- Titulo de pagina (centro, absoluto) -->
+    <a routerLink="/home"
+      class="absolute left-1/2 -translate-x-1/2 text-sm font-semibold text-slate-300 hover:text-white transition"
+      style="text-decoration:none">{{ pageTitle }}</a>
+
+    <!-- Acciones -->
+    <div class="flex items-center gap-1">
+
+      <!-- Modo oscuro / claro -->
+      <button type="button" (click)="toggleDarkMode()" class="icon-btn"
+        [title]="darkMode ? 'Modo claro' : 'Modo oscuro'">
+        <span class="material-symbols-rounded">{{ darkMode ? 'light_mode' : 'dark_mode' }}</span>
+      </button>
+
+      <!-- Campana de notificaciones -->
+      <div class="relative" id="notif-container">
+        <button type="button" (click)="toggleNotifPanel()" class="icon-btn" aria-label="Notificaciones">
+          <span class="relative inline-flex">
+            <span class="material-symbols-rounded">notifications</span>
+            <span *ngIf="notifNoLeidas > 0"
+              class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white leading-none">
+              {{ notifNoLeidas > 9 ? '9+' : notifNoLeidas }}
+            </span>
+          </span>
         </button>
 
-        <!-- Dropdown -->
-        <div *ngIf="menuOpen"
-          class="absolute left-0 top-full mt-2 w-48 rounded-2xl bg-slate-800 py-1.5 shadow-xl ring-1 ring-slate-700 z-50">
-
-          <!-- Mis finanzas con submenú expandible -->
-          <button type="button" (click)="finanzasSubmenuOpen = !finanzasSubmenuOpen"
-            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-indigo-400">credit_card</span>
-            <span class="flex-1 text-left">Finanzas</span>
-            <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (finanzasSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
-          </button>
-
-          <!-- Sub-items de Mis finanzas -->
-          <div *ngIf="finanzasSubmenuOpen" class="bg-slate-700/50 pb-1">
-            <a routerLink="/finanzas" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-indigo-400">credit_card</span>
-              Mis finanzas
-            </a>
-            <a routerLink="/totales" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-sky-400">bar_chart</span>
-              Resumen
-            </a>
-            <a routerLink="/cobranzas" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-emerald-400">paid</span>
-              Cobros
-            </a>
-            <a routerLink="/estado-cuenta" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-violet-400">receipt_long</span>
-              Estados de cuenta
-            </a>
+        <!-- Panel notificaciones -->
+        <div *ngIf="notifPanelOpen" class="notif-panel">
+          <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700">
+            <p class="text-xs font-bold text-white uppercase tracking-widest">Notificaciones</p>
+            <span *ngIf="notificaciones.length > 0" class="text-[10px] text-slate-500">
+              {{ notificaciones.length }} total
+            </span>
           </div>
-
-          <hr class="my-1 border-slate-700" />
-
-          <!-- Recordatorios con submenú expandible -->
-          <button type="button" (click)="recordatoriosSubmenuOpen = !recordatoriosSubmenuOpen"
-            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-amber-400">notifications</span>
-            <span class="flex-1 text-left">Recordatorios</span>
-            <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (recordatoriosSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
-          </button>
-
-          <!-- Sub-items de Recordatorios -->
-          <div *ngIf="recordatoriosSubmenuOpen" class="bg-slate-700/50 pb-1">
-            <a routerLink="/eventos" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-amber-400">calendar_month</span>
-              Eventos
-            </a>
-            <a routerLink="/cumpleanos" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-pink-400">cake</span>
-              Cumplea&#241;os
-            </a>
-            <a routerLink="/notas" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-amber-400">sticky_note_2</span>
-              Notas
-            </a>
+          <div class="max-h-96 overflow-y-auto divide-y divide-slate-700/50">
+            <ng-container *ngIf="notificaciones.length > 0; else sinNotif">
+              <div *ngFor="let n of notificaciones"
+                class="flex gap-3 px-4 py-3 transition-colors"
+                [ngClass]="n.leido ? '' : 'bg-slate-700/25'">
+                <span class="mt-0.5 shrink-0 text-base leading-none">
+                  <ng-container [ngSwitch]="n.tipo">
+                    <ng-container *ngSwitchCase="'cobro'">&#128184;</ng-container>
+                    <ng-container *ngSwitchCase="'evento'">&#128197;</ng-container>
+                    <ng-container *ngSwitchCase="'nota'">&#128221;</ng-container>
+                    <ng-container *ngSwitchCase="'gps'">&#128205;</ng-container>
+                    <ng-container *ngSwitchDefault>&#128276;</ng-container>
+                  </ng-container>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-semibold text-white leading-snug">{{ n.titulo }}</p>
+                  <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">{{ n.cuerpo }}</p>
+                  <p class="text-[10px] text-slate-500 mt-1">
+                    {{ n.creadoEn?.toDate() | date:'dd/MM HH:mm' }}
+                  </p>
+                </div>
+                <span *ngIf="!n.leido"
+                  class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-400"></span>
+              </div>
+            </ng-container>
+            <ng-template #sinNotif>
+              <div class="flex flex-col items-center py-10 gap-2">
+                <span class="material-symbols-rounded text-4xl text-slate-600">notifications_off</span>
+                <p class="text-xs text-slate-500">Sin notificaciones</p>
+              </div>
+            </ng-template>
           </div>
-
-          <ng-container *ngIf="activeProfile === 'Katherine San Cristobal'">
-            <hr class="my-1 border-slate-700" />
-
-            <!-- Perfumes con submenú expandible -->
-            <button type="button" (click)="perfumesSubmenuOpen = !perfumesSubmenuOpen"
-              class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-base text-fuchsia-400">local_florist</span>
-              <span class="flex-1 text-left">Perfumes</span>
-              <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (perfumesSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
-            </button>
-
-            <!-- Sub-items -->
-            <div *ngIf="perfumesSubmenuOpen" class="bg-slate-700/50 pb-1">
-              <a routerLink="/perfumes" (click)="closeMenu()"
-                class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-                <span class="material-symbols-rounded text-sm text-violet-400">format_list_bulleted</span>
-                Mi colección
-              </a>
-              <a routerLink="/perfumes/pedidos" (click)="closeMenu()"
-                class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-                <span class="material-symbols-rounded text-sm text-purple-400">shopping_cart</span>
-                Ingresar Pedido
-              </a>
-              <a routerLink="/perfumes/totales" (click)="closeMenu()"
-                class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-                <span class="material-symbols-rounded text-sm text-fuchsia-400">payments</span>
-                Resumen de Pedidos
-              </a>
-              <a routerLink="/perfumes/buscar" (click)="closeMenu()"
-                class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-                <span class="material-symbols-rounded text-sm text-rose-400">search</span>
-                Buscar Perfume
-              </a>
-            </div>
-          </ng-container>
-
-          <hr class="my-1 border-slate-700" />
-
-          <!-- Salud -->
-          <a routerLink="/salud" (click)="closeMenu()"
-            class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-teal-400">health_and_safety</span>
-            <span class="flex-1 text-left">Salud</span>
-          </a>
-
-          <hr class="my-1 border-slate-700" />
-
-          <!-- Seguros -->
-          <a routerLink="/seguros" (click)="closeMenu()"
-            class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-cyan-400">verified_user</span>
-            <span class="flex-1 text-left">Seguros</span>
-          </a>
-
-          <hr class="my-1 border-slate-700" />
-
-          <!-- GPS -->
-          <a routerLink="/gps" (click)="closeMenu()"
-            class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-green-400">location_on</span>
-            <span class="flex-1 text-left">GPS</span>
-          </a>
-
         </div>
       </div>
 
-      <!-- Centro: título clickeable → home -->
-      <a routerLink="/home" class="text-sm font-bold text-white tracking-wide hover:text-slate-300 transition">{{ pageTitle }}</a>
-
-      <!-- Derecha: modo oscuro + foto perfil -->
-      <div class="flex items-center gap-1">
-
-        <!-- Botón luna / sol -->
-        <button type="button" (click)="toggleDarkMode()"
-          class="flex items-center justify-center rounded-full p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-white"
-          [title]="darkMode ? 'Modo claro' : 'Modo oscuro'">
-          <span class="material-symbols-rounded text-xl">{{ darkMode ? 'light_mode' : 'dark_mode' }}</span>
-        </button>
-
-        <!-- Campana de notificaciones -->
-        <div class="relative" id="notif-container">
-          <button type="button" (click)="toggleNotifPanel()"
-            class="flex items-center justify-center rounded-full p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-white"
-            aria-label="Notificaciones">
-            <span class="relative inline-flex">
-              <span class="material-symbols-rounded text-xl">notifications</span>
-              <span *ngIf="notifNoLeidas > 0"
-                class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white leading-none">
-                {{ notifNoLeidas > 9 ? '9+' : notifNoLeidas }}
-              </span>
-            </span>
-          </button>
-
-          <!-- Panel de notificaciones -->
-          <div *ngIf="notifPanelOpen"
-            class="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-slate-800 shadow-xl ring-1 ring-slate-700 z-50 overflow-hidden">
-
-            <!-- Cabecera del panel -->
-            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700">
-              <p class="text-xs font-bold text-white uppercase tracking-widest">Notificaciones</p>
-              <span *ngIf="notificaciones.length > 0" class="text-[10px] text-slate-500">
-                {{ notificaciones.length }} total
-              </span>
-            </div>
-
-            <!-- Lista -->
-            <div class="max-h-96 overflow-y-auto divide-y divide-slate-700/50">
-              <ng-container *ngIf="notificaciones.length > 0; else sinNotif">
-                <div *ngFor="let n of notificaciones"
-                  class="flex gap-3 px-4 py-3 transition-colors"
-                  [ngClass]="n.leido ? '' : 'bg-slate-700/25'">
-
-                  <!-- Emoji tipo -->
-                  <span class="mt-0.5 shrink-0 text-base leading-none">
-                    <ng-container [ngSwitch]="n.tipo">
-                      <ng-container *ngSwitchCase="'cobro'">💸</ng-container>
-                      <ng-container *ngSwitchCase="'evento'">📅</ng-container>
-                      <ng-container *ngSwitchCase="'nota'">📝</ng-container>
-                      <ng-container *ngSwitchCase="'gps'">📍</ng-container>
-                      <ng-container *ngSwitchDefault>🔔</ng-container>
-                    </ng-container>
-                  </span>
-
-                  <!-- Contenido -->
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-semibold text-white leading-snug">{{ n.titulo }}</p>
-                    <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">{{ n.cuerpo }}</p>
-                    <p class="text-[10px] text-slate-500 mt-1">
-                      {{ n.creadoEn?.toDate() | date:'dd/MM · HH:mm' }}
-                    </p>
-                  </div>
-
-                  <!-- Punto no leído -->
-                  <span *ngIf="!n.leido"
-                    class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-indigo-400"></span>
-                </div>
-              </ng-container>
-
-              <ng-template #sinNotif>
-                <div class="flex flex-col items-center py-10 gap-2">
-                  <span class="material-symbols-rounded text-4xl text-slate-600">notifications_off</span>
-                  <p class="text-xs text-slate-500">Sin notificaciones</p>
-                </div>
-              </ng-template>
-            </div>
-          </div>
-        </div>
-
-        <!-- Foto con menú de perfil -->
-        <div class="relative" id="profile-menu-container">
+      <!-- Foto con menu de perfil -->
+      <div class="relative" id="profile-menu-container">
         <button type="button" (click)="toggleProfileMenu()"
-          class="flex items-center gap-2 rounded-full outline-none transition hover:ring-2 hover:ring-white/40"
-          aria-label="Menú de perfil">
-          <span class="text-xs font-semibold text-slate-200 hidden sm:inline">{{ activeProfile.split(' ')[0] }}</span>
+          class="flex items-center outline-none transition hover:ring-2 hover:ring-white/30 rounded-full"
+          aria-label="Menu de perfil">
           <img
             [src]="profilePhoto"
             [alt]="activeProfile"
-            class="h-8 w-8 rounded-full object-cover ring-2 ring-white/30"
+            class="h-8 w-8 rounded-full object-cover ring-2 ring-white/20"
             [ngClass]="profileObjectPos" />
         </button>
 
         <!-- Dropdown perfil -->
         <div *ngIf="profileMenuOpen"
           class="absolute right-0 top-full mt-2 w-48 rounded-2xl bg-slate-800 py-1.5 shadow-xl ring-1 ring-slate-700 z-50">
-
-          <!-- Info perfil -->
           <div class="flex items-center gap-3 px-4 py-2.5 border-b border-slate-700">
             <img [src]="profilePhoto" [alt]="activeProfile"
               class="h-8 w-8 rounded-full object-cover"
@@ -251,53 +102,269 @@
               <p class="text-xs text-slate-400">Perfil activo</p>
             </div>
           </div>
-
-          <!-- Cambiar foto desde galería -->
           <label
             class="flex cursor-pointer items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
             <span class="material-symbols-rounded text-base text-slate-400">photo_library</span>
-            Elegir de galería
+            Elegir de galeria
             <input type="file" accept="image/*" class="hidden" (change)="onPhotoSelected($event)" />
           </label>
-
-          <!-- Tomar foto con cámara -->
           <label
             class="flex cursor-pointer items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
             <span class="material-symbols-rounded text-base text-slate-400">photo_camera</span>
             Tomar foto
             <input type="file" accept="image/*" capture="user" class="hidden" (change)="onPhotoSelected($event)" />
           </label>
-
           <hr class="my-1 border-slate-700" />
-
           <button type="button" (click)="logout(); closeProfileMenu()"
             class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-rose-400 hover:bg-red-900/30 transition">
             <span class="material-symbols-rounded text-base">logout</span>
-            Cerrar sesión
+            Cerrar sesion
           </button>
-
         </div>
-        <!-- cierre div#profile-menu-container -->
-      </div>
-      <!-- cierre flex items-center gap-1 -->
       </div>
 
     </div>
   </header>
 
-  <main class="min-h-[calc(100vh-52px)] bg-transparent">
+  <main class="app-main">
     <router-outlet></router-outlet>
   </main>
 
-  <!-- Aviso de sesión por expirar -->
-  <div *ngIf="mostrarAvisoSesion"
-    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm
-           rounded-2xl bg-amber-900/95 border border-amber-500/40 shadow-2xl px-5 py-4
-           flex items-center gap-4 backdrop-blur-sm">
+  <!-- ── BARRA DE NAVEGACION INFERIOR ────────────────────── -->
+  <nav class="bottom-nav">
+
+    <!-- Tabs configurables izquierda (slots 0 y 1) -->
+    <a *ngFor="let tabId of navTabs.slice(0, 2)"
+      [routerLink]="getNavItem(tabId)?.route ?? '/home'"
+      class="bnav-tab"
+      [class.bnav-active]="isTabActive(getNavItem(tabId))">
+      <span class="material-symbols-rounded bnav-icon"
+        [class.ms-filled]="isTabActive(getNavItem(tabId))">{{ getNavItem(tabId)?.icon }}</span>
+      <span class="bnav-label">{{ getNavItem(tabId)?.label }}</span>
+    </a>
+
+    <!-- FAB central -->
+    <a routerLink="/ingresar" class="bnav-fab">
+      <span class="material-symbols-rounded" style="font-size:26px">add</span>
+    </a>
+
+    <!-- Tab configurable derecha (slot 2) -->
+    <a *ngFor="let tabId of navTabs.slice(2, 3)"
+      [routerLink]="getNavItem(tabId)?.route ?? '/home'"
+      class="bnav-tab"
+      [class.bnav-active]="isTabActive(getNavItem(tabId))">
+      <span class="material-symbols-rounded bnav-icon"
+        [class.ms-filled]="isTabActive(getNavItem(tabId))">{{ getNavItem(tabId)?.icon }}</span>
+      <span class="bnav-label">{{ getNavItem(tabId)?.label }}</span>
+    </a>
+
+    <!-- Mas (menu completo) -->
+    <div class="relative" id="nav-menu-container">
+      <button type="button" (click)="toggleMenu()" class="bnav-tab"
+        [class.bnav-active]="menuOpen">
+        <span class="material-symbols-rounded bnav-icon"
+          [class.ms-filled]="menuOpen">apps</span>
+        <span class="bnav-label">Mas</span>
+      </button>
+
+      <!-- Dropdown hacia arriba -->
+      <div *ngIf="menuOpen"
+        class="absolute right-0 bottom-full mb-3 w-56 rounded-2xl bg-slate-800 py-1.5 shadow-2xl ring-1 ring-slate-700 z-50 overflow-hidden">
+
+        <!-- Finanzas submenu -->
+        <button type="button" (click)="finanzasSubmenuOpen = !finanzasSubmenuOpen"
+          class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-indigo-400">credit_card</span>
+          <span class="flex-1 text-left">Finanzas</span>
+          <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (finanzasSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
+        </button>
+        <div *ngIf="finanzasSubmenuOpen" class="bg-slate-700/50 pb-1">
+          <a routerLink="/finanzas" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-indigo-400">credit_card</span>
+            Mis finanzas
+          </a>
+          <a routerLink="/totales" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-sky-400">bar_chart</span>
+            Resumen
+          </a>
+          <a routerLink="/cobranzas" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-emerald-400">paid</span>
+            Cobros
+          </a>
+          <a routerLink="/estado-cuenta" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-violet-400">receipt_long</span>
+            Estados de cuenta
+          </a>
+        </div>
+
+        <hr class="my-1 border-slate-700" />
+
+        <!-- Recordatorios submenu -->
+        <button type="button" (click)="recordatoriosSubmenuOpen = !recordatoriosSubmenuOpen"
+          class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-amber-400">notifications</span>
+          <span class="flex-1 text-left">Recordatorios</span>
+          <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (recordatoriosSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
+        </button>
+        <div *ngIf="recordatoriosSubmenuOpen" class="bg-slate-700/50 pb-1">
+          <a routerLink="/eventos" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-amber-400">calendar_month</span>
+            Eventos
+          </a>
+          <a routerLink="/cumpleanos" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-pink-400">cake</span>
+            Cumplea&#241;os
+          </a>
+          <a routerLink="/notas" (click)="closeMenu()"
+            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-sm text-amber-400">sticky_note_2</span>
+            Notas
+          </a>
+        </div>
+
+        <!-- Perfumes (Katherine only) -->
+        <ng-container *ngIf="activeProfile === 'Katherine San Cristobal'">
+          <hr class="my-1 border-slate-700" />
+          <button type="button" (click)="perfumesSubmenuOpen = !perfumesSubmenuOpen"
+            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+            <span class="material-symbols-rounded text-base text-fuchsia-400">local_florist</span>
+            <span class="flex-1 text-left">Perfumes</span>
+            <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (perfumesSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
+          </button>
+          <div *ngIf="perfumesSubmenuOpen" class="bg-slate-700/50 pb-1">
+            <a routerLink="/perfumes" (click)="closeMenu()"
+              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+              <span class="material-symbols-rounded text-sm text-violet-400">format_list_bulleted</span>
+              Mi coleccion
+            </a>
+            <a routerLink="/perfumes/pedidos" (click)="closeMenu()"
+              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+              <span class="material-symbols-rounded text-sm text-purple-400">shopping_cart</span>
+              Ingresar Pedido
+            </a>
+            <a routerLink="/perfumes/totales" (click)="closeMenu()"
+              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+              <span class="material-symbols-rounded text-sm text-fuchsia-400">payments</span>
+              Resumen de Pedidos
+            </a>
+            <a routerLink="/perfumes/buscar" (click)="closeMenu()"
+              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
+              <span class="material-symbols-rounded text-sm text-rose-400">search</span>
+              Buscar Perfume
+            </a>
+          </div>
+        </ng-container>
+
+        <hr class="my-1 border-slate-700" />
+
+        <a routerLink="/salud" (click)="closeMenu()"
+          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-teal-400">health_and_safety</span>
+          <span class="flex-1 text-left">Salud</span>
+        </a>
+
+        <hr class="my-1 border-slate-700" />
+
+        <a routerLink="/seguros" (click)="closeMenu()"
+          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-cyan-400">verified_user</span>
+          <span class="flex-1 text-left">Seguros</span>
+        </a>
+
+        <hr class="my-1 border-slate-700" />
+
+        <a routerLink="/gps" (click)="closeMenu()"
+          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-green-400">location_on</span>
+          <span class="flex-1 text-left">GPS</span>
+        </a>
+
+        <hr class="my-1 border-slate-700" />
+
+        <button type="button" (click)="openCustomizeNav()"
+          class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-violet-300 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-violet-400">tune</span>
+          <span class="flex-1 text-left">Personalizar nav</span>
+          <span class="material-symbols-rounded text-xs text-slate-500">chevron_right</span>
+        </button>
+
+      </div>
+    </div>
+
+  </nav>
+
+  <!-- ── SHEET: PERSONALIZAR NAV ──────────────────────── -->
+  <div *ngIf="customizeNavOpen" class="nav-customize-backdrop" (click)="customizeNavOpen = false">
+    <div class="nav-customize-sheet" (click)="$event.stopPropagation()">
+
+      <div class="sheet-handle"></div>
+
+      <!-- Header del sheet -->
+      <div class="flex items-center justify-between px-5 pt-4 pb-2">
+        <div>
+          <p class="text-base font-bold text-white">Personalizar navegaci&#243;n</p>
+          <p class="text-xs text-slate-400 mt-0.5">Pestaña editando: <span class="text-violet-400 font-semibold">{{ editingSlot + 1 }} de 3</span></p>
+        </div>
+        <button type="button" (click)="customizeNavOpen = false" class="icon-btn">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <!-- Preview de los 3 slots + FAB + Más -->
+      <div class="flex items-center justify-center gap-2 px-5 py-3">
+        <button *ngFor="let tabId of navTabs; let i = index"
+          type="button"
+          (click)="editingSlot = i"
+          class="slot-preview"
+          [class.slot-editing]="editingSlot === i">
+          <span class="material-symbols-rounded ms-filled" style="font-size:20px">{{ getNavItem(tabId)?.icon }}</span>
+          <span style="font-size:0.58rem;font-weight:600">{{ getNavItem(tabId)?.label }}</span>
+          <span *ngIf="editingSlot === i" class="slot-editing-dot"></span>
+        </button>
+        <div class="slot-preview slot-fab-preview">
+          <span class="material-symbols-rounded" style="font-size:20px">add</span>
+        </div>
+        <div class="slot-preview slot-mas-preview">
+          <span class="material-symbols-rounded" style="font-size:20px">apps</span>
+          <span style="font-size:0.58rem;font-weight:600">M&#225;s</span>
+        </div>
+      </div>
+
+      <p class="px-5 pb-2 text-[11px] text-slate-500">Toca una secci&#243;n para asignarla a la pestaña {{ editingSlot + 1 }}</p>
+
+      <!-- Grid de opciones -->
+      <div class="nav-items-grid">
+        <button *ngFor="let item of availableNavItems"
+          type="button"
+          (click)="pickNavItem(item.id)"
+          class="nav-pick-btn"
+          [class.nav-pick-active]="navTabs[editingSlot] === item.id">
+          <span class="nav-pick-icon">
+            <span class="material-symbols-rounded" [class.ms-filled]="navTabs[editingSlot] === item.id"
+              style="font-size:22px">{{ item.icon }}</span>
+          </span>
+          <span class="nav-pick-label">{{ item.label }}</span>
+          <span *ngIf="navTabs.includes(item.id) && navTabs[editingSlot] !== item.id"
+            class="nav-pick-used"></span>
+        </button>
+      </div>
+
+      <div style="height: env(safe-area-inset-bottom, 16px)"></div>
+    </div>
+  </div>
+
+  <!-- Aviso de sesion por expirar -->
+  <div *ngIf="mostrarAvisoSesion" class="session-toast">
     <span class="material-symbols-rounded text-2xl text-amber-400 shrink-0">timer</span>
     <div class="flex-1">
-      <p class="text-sm font-bold text-amber-100">Sesión por cerrar</p>
-      <p class="text-xs text-amber-300 mt-0.5">La sesión se cerrará en 1 minuto por inactividad.</p>
+      <p class="text-sm font-bold text-amber-100">Sesion por cerrar</p>
+      <p class="text-xs text-amber-300 mt-0.5">La sesion se cerrara en 1 minuto por inactividad.</p>
     </div>
     <button (click)="seguirActivo()"
       class="shrink-0 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-white active:scale-95 transition-transform">
@@ -310,4 +377,3 @@
 <ng-template #loginView>
   <app-login></app-login>
 </ng-template>
-

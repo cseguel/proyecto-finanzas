@@ -4,6 +4,23 @@ import { Firestore, collection, collectionData, doc, onSnapshot, Unsubscribe } f
 import { Subscription } from 'rxjs';
 import { Evento } from './eventos.component';
 
+export interface HomeSection {
+  id: string;
+  label: string;
+  icon: string;
+  sub: string;
+  kathaOnly?: boolean;
+}
+
+export const HOME_SECTIONS: HomeSection[] = [
+  { id: 'widgets',       label: 'Widgets',       icon: 'widgets',           sub: 'Próximo evento y GPS' },
+  { id: 'finanzas',      label: 'Finanzas',      icon: 'credit_card',       sub: 'Mis finanzas, resumen, cobros...' },
+  { id: 'recordatorios', label: 'Recordatorios', icon: 'notifications',     sub: 'Eventos, Cumpleaños, Notas' },
+  { id: 'perfumes',      label: 'Perfumes',      icon: 'local_florist',     sub: 'Colección y pedidos', kathaOnly: true },
+  { id: 'bienestar',     label: 'Bienestar',     icon: 'health_and_safety', sub: 'Salud y GPS' },
+  { id: 'seguros',       label: 'Seguros',       icon: 'verified_user',     sub: 'Seguro salud y auto' },
+];
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -24,6 +41,10 @@ export class HomeComponent implements OnInit, OnDestroy {
   parejaCompartiendo = false;
   nombrePareja = '';
 
+  // Personalización del inicio
+  homeCustomizeOpen = false;
+  private visibleSections = new Set<string>();
+
   private subs = new Subscription();
   private gpsUnsub: Unsubscribe | null = null;
 
@@ -33,19 +54,29 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    this.loadHomeSections();
     // Datos financieros del mes actual
     this.subs.add(
       this.finanzasService.entradas$.subscribe((entradas: EntradaFinanciera[]) => {
         const perfil = this.activeProfile;
+
+        // Descripciones que ya están cubiertas por una entrada Compartida propia
+        // (evita doble conteo cuando un Gasto y su Compartido coexisten en Firestore)
+        const compartidoDescs = new Set(
+          entradas
+            .filter(e => e.tipo === 'Compartido' && e.persona === perfil)
+            .map(e => e.descripcion)
+        );
+
         this.totalIngresos = entradas
           .filter(e => e.tipo === 'Ingreso' && e.persona === perfil)
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
         this.totalGastos = entradas
-          .filter(e => e.tipo === 'Gasto' && e.persona === perfil && e.categoria !== 'Cobros')
+          .filter(e => e.tipo === 'Gasto' && e.persona === perfil && e.categoria !== 'Cobros' && !compartidoDescs.has(e.descripcion))
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
         this.totalCompartidos = entradas
-          .filter(e => e.tipo === 'Compartido')
-          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0) / 2, 0);
+          .filter(e => e.tipo === 'Compartido' && e.persona === perfil)
+          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
         this.cobrosRecibidosPendientes = entradas
           .filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === perfil && e.estado === 'Pendiente')
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
@@ -97,6 +128,47 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   get activeProfile(): string { return this.finanzasService.getActiveProfile(); }
+
+  get homeSections(): HomeSection[] {
+    return HOME_SECTIONS.filter(s => !s.kathaOnly || this.esKatherine);
+  }
+
+  isSectionVisible(id: string): boolean {
+    return this.visibleSections.has(id);
+  }
+
+  toggleSection(id: string): void {
+    if (this.visibleSections.has(id)) {
+      this.visibleSections.delete(id);
+    } else {
+      this.visibleSections.add(id);
+    }
+    this.saveHomeSections();
+  }
+
+  private loadHomeSections(): void {
+    const profile = this.finanzasService.getActiveProfile();
+    const saved = localStorage.getItem(`homeSections-${profile}`);
+    if (saved) {
+      try {
+        const arr = JSON.parse(saved);
+        if (Array.isArray(arr)) {
+          this.visibleSections = new Set<string>(arr);
+          return;
+        }
+      } catch {}
+    }
+    // Defaults
+    const defaults = profile === 'Katherine San Cristobal'
+      ? ['widgets', 'finanzas', 'recordatorios', 'perfumes', 'bienestar', 'seguros']
+      : ['widgets', 'finanzas', 'recordatorios', 'bienestar', 'seguros'];
+    this.visibleSections = new Set<string>(defaults);
+  }
+
+  private saveHomeSections(): void {
+    const profile = this.finanzasService.getActiveProfile();
+    localStorage.setItem(`homeSections-${profile}`, JSON.stringify([...this.visibleSections]));
+  }
 
   get esKatherine(): boolean { return this.activeProfile === 'Katherine San Cristobal'; }
 

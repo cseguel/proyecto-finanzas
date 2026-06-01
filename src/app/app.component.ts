@@ -6,6 +6,29 @@ import { NotificationService } from './notification.service';
 import { Firestore, collection, collectionData, query, where, doc, writeBatch } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 
+export interface NavItem {
+  id: string;
+  label: string;
+  icon: string;
+  route: string;
+  activeRoutes: string[];
+  kathaOnly?: boolean;
+}
+
+export const ALL_NAV_ITEMS: NavItem[] = [
+  { id: 'home',       label: 'Inicio',         icon: 'home',              route: '/home',       activeRoutes: ['/home'] },
+  { id: 'finanzas',   label: 'Finanzas',       icon: 'credit_card',       route: '/finanzas',   activeRoutes: ['/finanzas', '/totales', '/cobranzas', '/estado-cuenta'] },
+  { id: 'eventos',    label: 'Agenda',         icon: 'calendar_month',    route: '/eventos',    activeRoutes: ['/eventos', '/cumpleanos', '/notas'] },
+  { id: 'salud',      label: 'Salud',          icon: 'health_and_safety', route: '/salud',      activeRoutes: ['/salud'] },
+  { id: 'seguros',    label: 'Seguros',        icon: 'verified_user',     route: '/seguros',    activeRoutes: ['/seguros'] },
+  { id: 'gps',        label: 'GPS',            icon: 'location_on',       route: '/gps',        activeRoutes: ['/gps'] },
+  { id: 'notas',      label: 'Notas',          icon: 'sticky_note_2',     route: '/notas',      activeRoutes: ['/notas'] },
+  { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
+  { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
+  { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
+  { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
+];
+
 // 30 minutos de inactividad → cerrar sesión automáticamente
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
 const WARNING_BEFORE_MS     =  1 * 60 * 1000; // aviso 1 min antes
@@ -24,6 +47,11 @@ export class AppComponent implements OnInit, OnDestroy {
   notifPanelOpen = false;
   customPhotoUrl = '';
   darkMode = false;
+
+  // Nav personalizable
+  navTabs: string[] = ['home', 'finanzas', 'eventos'];
+  customizeNavOpen = false;
+  editingSlot = 0;
 
   notificaciones: any[] = [];
   private notifSub: Subscription | null = null;
@@ -74,6 +102,7 @@ export class AppComponent implements OnInit, OnDestroy {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
           if (perfil) {
             this.finanzasService.setActiveProfile(perfil);
+            this.loadNavTabs();
             this.subscribeToNotificaciones(perfil);
             // Redirigir al home según perfil
             const currentUrl = this.router.url;
@@ -243,6 +272,58 @@ export class AppComponent implements OnInit, OnDestroy {
     if (!target.closest('#nav-menu-container')) this.menuOpen = false;
     if (!target.closest('#profile-menu-container')) this.profileMenuOpen = false;
     if (!target.closest('#notif-container')) this.notifPanelOpen = false;
+  }
+
+  // ─── Nav personalizable ─────────────────────────────────────────────────
+
+  getNavItem(id: string): NavItem | null {
+    return ALL_NAV_ITEMS.find(i => i.id === id) ?? null;
+  }
+
+  isTabActive(item: NavItem | null): boolean {
+    if (!item) return false;
+    return item.activeRoutes.some(r => this.router.url.startsWith(r));
+  }
+
+  get availableNavItems(): NavItem[] {
+    return ALL_NAV_ITEMS.filter(i => !i.kathaOnly || this.activeProfile === 'Katherine San Cristobal');
+  }
+
+  loadNavTabs(): void {
+    const profile = this.finanzasService.getActiveProfile();
+    const saved = localStorage.getItem(`navTabs-${profile}`);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === 3) {
+          this.navTabs = parsed;
+          return;
+        }
+      } catch {}
+    }
+    // Defaults por perfil
+    this.navTabs = profile === 'Katherine San Cristobal'
+      ? ['home', 'perfumes', 'eventos']
+      : ['home', 'finanzas', 'eventos'];
+  }
+
+  saveNavTabs(): void {
+    const profile = this.finanzasService.getActiveProfile();
+    localStorage.setItem(`navTabs-${profile}`, JSON.stringify(this.navTabs));
+  }
+
+  openCustomizeNav(): void {
+    this.editingSlot = 0;
+    this.customizeNavOpen = true;
+    this.closeMenu();
+  }
+
+  pickNavItem(id: string): void {
+    const newTabs = [...this.navTabs];
+    newTabs[this.editingSlot] = id;
+    this.navTabs = newTabs;
+    this.saveNavTabs();
+    if (this.editingSlot < 2) this.editingSlot++;
   }
 
   logout(): void {
