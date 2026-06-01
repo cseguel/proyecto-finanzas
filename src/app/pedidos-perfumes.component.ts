@@ -126,19 +126,28 @@ export class PedidosPerfumesComponent implements OnInit {
   mostrarTop = false;
 
   pedidosFiltrados(lista: PedidoPerfume[]): PedidoPerfume[] {
-    return lista.filter(p => {
+    let resultado = lista.filter(p => {
       const t = this.filtroTexto.toLowerCase();
-      const textoOk = !t ||
+      return !t ||
         p.clienta.toLowerCase().includes(t) ||
         (p.items ?? []).some(i => i.perfume.toLowerCase().includes(t));
-      const estadoOk = !this.filtroEstado || this.getEstados(p).includes(this.filtroEstado);
-      return textoOk && estadoOk;
     });
+    if (this.filtroEstado) {
+      resultado = [
+        ...resultado.filter(p => this.getEstados(p).includes(this.filtroEstado)),
+        ...resultado.filter(p => !this.getEstados(p).includes(this.filtroEstado)),
+      ];
+    }
+    return resultado;
   }
 
   filtrarPorClienta(nombre: string): void {
     this.filtroTexto = nombre;
     this.filtroEstado = '';
+  }
+
+  contarEstado(lista: PedidoPerfume[], estado: string): number {
+    return lista.filter(p => this.getEstados(p).includes(estado)).length;
   }
 
   // ── Días en espera ───────────────────────────────────────────────────

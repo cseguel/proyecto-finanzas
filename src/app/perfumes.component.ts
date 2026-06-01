@@ -26,6 +26,7 @@ export class PerfumesComponent implements OnInit {
   modalAbierto = false;
   editandoId: string | null = null;
   confirmandoEliminarId: string | null = null;
+  filtroEstado: 'Todos' | 'Tengo' | 'Agotado' = 'Todos';
 
   form: Omit<Perfume, 'id'> = this.emptyForm();
 
@@ -114,5 +115,10 @@ export class PerfumesComponent implements OnInit {
 
   countEstado(lista: Perfume[], estado: string): number {
     return lista.filter(p => p.estado === estado).length;
+  }
+
+  filtrarLista(lista: Perfume[]): Perfume[] {
+    if (this.filtroEstado === 'Todos') return lista;
+    return lista.filter(p => p.estado === this.filtroEstado);
   }
 }
