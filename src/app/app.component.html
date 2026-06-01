@@ -1,5 +1,15 @@
 ﻿<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
 
+  <!-- ── LOCK SCREEN ─────────────────────────────────────── -->
+  <app-lockscreen
+    *ngIf="locked"
+    [userId]="authService.getLoggedUser() || ''"
+    [userName]="activeProfile"
+    [userPhoto]="profilePhoto"
+    (unlocked)="onUnlocked()"
+    (logoutRequest)="logout()">
+  </app-lockscreen>
+
   <!-- ── HEADER PREMIUM ──────────────────────────────────── -->
   <header class="app-header">
 
@@ -115,6 +125,20 @@
             <input type="file" accept="image/*" capture="user" class="hidden" (change)="onPhotoSelected($event)" />
           </label>
           <hr class="my-1 border-slate-700" />
+          <!-- Biométrico toggle -->
+          <button type="button" (click)="toggleBiometric()"
+            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition"
+            [disabled]="biometricSetupPending">
+            <span class="material-symbols-rounded text-base"
+              [ngClass]="biometricEnabled ? 'text-violet-400' : 'text-slate-400'">
+              fingerprint
+            </span>
+            <span>{{ biometricEnabled ? 'Huella activa' : 'Activar huella' }}</span>
+            <span *ngIf="biometricSetupPending" class="ml-auto text-xs text-slate-400">...</span>
+            <span *ngIf="biometricEnabled && !biometricSetupPending"
+              class="ml-auto text-xs text-violet-400 material-symbols-rounded" style="font-size:14px">check_circle</span>
+          </button>
+          <hr class="my-1 border-slate-700" />
           <button type="button" (click)="logout(); closeProfileMenu()"
             class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-rose-400 hover:bg-red-900/30 transition">
             <span class="material-symbols-rounded text-base">logout</span>
@@ -126,7 +150,7 @@
     </div>
   </header>
 
-  <main class="app-main" style="position:relative;overflow:hidden;">
+  <main class="app-main">
     <router-outlet #outlet="outlet"></router-outlet>
   </main>
 

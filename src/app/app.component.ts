@@ -3,6 +3,7 @@ import { Router, RouterOutlet } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+import { BiometricService } from './biometric.service';
 import { Firestore, collection, collectionData, query, where, doc, writeBatch } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 import { routeAnimations } from './route-animations';
@@ -31,9 +32,10 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
 
-// 30 minutos de inactividad → cerrar sesión automáticamente
+// 30 minutos de inactividad → bloquear/cerrar sesión automáticamente
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
 const WARNING_BEFORE_MS     =  1 * 60 * 1000; // aviso 1 min antes
+const LOCK_AFTER_BG_MS      =  2 * 60 * 1000; // bloquear si vuelve del fondo tras 2 min
 
 @Component({
   selector: 'app-root',
@@ -50,8 +52,12 @@ export class AppComponent implements OnInit, OnDestroy {
   notifPanelOpen = false;
   customPhotoUrl = '';
   darkMode = false;
+  locked = false;
+  biometricSetupPending = false;
   private _systemDarkQuery: MediaQueryList | null = null;
   private _systemDarkListener: ((e: MediaQueryListEvent) => void) | null = null;
+  private hiddenAt: number | null = null;
+  private visibilityChangeHandler: () => void = () => {};
 
   // Nav personalizable
   navTabs: string[] = ['home', 'finanzas', 'eventos'];
@@ -72,6 +78,7 @@ export class AppComponent implements OnInit, OnDestroy {
     public router: Router,
     private notificationService: NotificationService,
     private firestore: Firestore,
+    public bioService: BiometricService,
   ) {}
 
   get pageTitle(): string {
@@ -114,6 +121,22 @@ export class AppComponent implements OnInit, OnDestroy {
     };
     this._systemDarkQuery.addEventListener('change', this._systemDarkListener);
 
+    // Bloquear pantalla al volver del fondo después de 2 min
+    this.visibilityChangeHandler = () => {
+      if (document.hidden) {
+        this.hiddenAt = Date.now();
+      } else {
+        const user = this.authService.getLoggedUser();
+        if (this.hiddenAt && user &&
+            Date.now() - this.hiddenAt > LOCK_AFTER_BG_MS &&
+            this.bioService.isRegistered(user)) {
+          this.locked = true;
+        }
+        this.hiddenAt = null;
+      }
+    };
+    document.addEventListener('visibilitychange', this.visibilityChangeHandler);
+
     this.authService.loggedIn$.subscribe(loggedIn => {
       if (loggedIn) {
         this.iniciarTimerInactividad();
@@ -150,6 +173,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this._systemDarkQuery && this._systemDarkListener) {
       this._systemDarkQuery.removeEventListener('change', this._systemDarkListener);
     }
+    document.removeEventListener('visibilitychange', this.visibilityChangeHandler);
   }
 
   // ─── Inactividad ──────────────────────────────────────────────────────
@@ -171,7 +195,16 @@ export class AppComponent implements OnInit, OnDestroy {
       this.mostrarAvisoSesion = true;
     }, INACTIVITY_TIMEOUT_MS - WARNING_BEFORE_MS);
     this.timerLogout = setTimeout(() => {
-      this.logout();
+      const user = this.authService.getLoggedUser();
+      if (user && this.bioService.isRegistered(user)) {
+        // Biométrico activo: bloquear la pantalla en vez de cerrar sesión
+        this.locked = true;
+        this.mostrarAvisoSesion = false;
+        // Si no desbloquea en 5 min, cerrar sesión definitivamente
+        this.timerLogout = setTimeout(() => this.logout(), 5 * 60 * 1000);
+      } else {
+        this.logout();
+      }
     }, INACTIVITY_TIMEOUT_MS);
   }
 
@@ -361,9 +394,35 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
+    this.locked = false;
     this.detenerTimerInactividad();
     this.authService.logout();
     this.menuOpen = false;
     this.profileMenuOpen = false;
+  }
+
+  // ─── Biométrico ───────────────────────────────────────────────────────
+
+  get biometricEnabled(): boolean {
+    const user = this.authService.getLoggedUser();
+    return user ? this.bioService.isRegistered(user) : false;
+  }
+
+  async toggleBiometric(): Promise<void> {
+    const user = this.authService.getLoggedUser();
+    if (!user) return;
+    if (this.biometricEnabled) {
+      this.bioService.unregister(user);
+    } else {
+      this.biometricSetupPending = true;
+      await this.bioService.register(user);
+      this.biometricSetupPending = false;
+    }
+    this.profileMenuOpen = false;
+  }
+
+  onUnlocked(): void {
+    this.locked = false;
+    this.iniciarTimerInactividad();
   }
 }

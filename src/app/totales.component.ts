@@ -1,10 +1,7 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FinanzasService, EntradaFinanciera } from './finanzas.service';
 import { Subscription } from 'rxjs';
-import { Chart, registerables } from 'chart.js';
 import jsPDF from 'jspdf';
-
-Chart.register(...registerables);
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const KATHY_RATIO = 0.3421;
@@ -85,8 +82,7 @@ export interface MesHistorial {
   styleUrls: ['./totales.component.scss'],
 })
 export class TotalesComponent implements OnInit, OnDestroy {
-  @ViewChild('balanceChart') balanceChartRef!: ElementRef<HTMLCanvasElement>;
-  private chart: Chart | null = null;
+  private destroyed = false;
 
   // Presupuesto por categoría
   presupuestoOpen = false;
@@ -120,6 +116,7 @@ export class TotalesComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.sub.unsubscribe();
   }
 
@@ -260,43 +257,48 @@ export class TotalesComponent implements OnInit, OnDestroy {
       meses.push({ mes: d.getMonth() + 1, anio: d.getFullYear(), label: MESES[d.getMonth()].slice(0, 3) });
     }
 
-    const resultados: MesHistorial[] = [];
-    for (const m of meses) {
-      const data = await this.finanzasService.getEntradasMes(m.mes, m.anio);
-      const perfil = this.activeProfile;
+    try {
+      const resultados: MesHistorial[] = [];
+      for (const m of meses) {
+        if (this.destroyed) return;
+        const data = await this.finanzasService.getEntradasMes(m.mes, m.anio);
+        const perfil = this.activeProfile;
 
-      const gastos = data
-        .filter(e => e.tipo === 'Gasto' && e.persona === perfil)
-        .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        const gastos = data
+          .filter(e => e.tipo === 'Gasto' && e.persona === perfil)
+          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
 
-      // Compartidos Kathy
-      let compartidos = 0;
-      if (perfil === 'Katherine San Cristobal') {
-        const base = data.filter(e => e.tipo === 'Compartido' && e.persona === perfil);
-        compartidos = base.reduce((s, e) => {
-          const gastoCarlos = data.find(g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion);
-          if (gastoCarlos) return s + Math.round((gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0) * KATHY_RATIO);
-          return s + (e.montoMensual ?? e.monto ?? 0);
-        }, 0);
+        let compartidos = 0;
+        if (perfil === 'Katherine San Cristobal') {
+          const base = data.filter(e => e.tipo === 'Compartido' && e.persona === perfil);
+          compartidos = base.reduce((s, e) => {
+            const gastoCarlos = data.find(g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion);
+            if (gastoCarlos) return s + Math.round((gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0) * KATHY_RATIO);
+            return s + (e.montoMensual ?? e.monto ?? 0);
+          }, 0);
+        }
+
+        const ingresos = data
+          .filter(e => e.tipo === 'Ingreso' && e.persona === perfil && e.estado === 'Pagado')
+          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+
+        resultados.push({ label: m.label, gastos: gastos + compartidos, ingresos, barHeight: 0, barHeightIng: 0 });
       }
 
-      const ingresos = data
-        .filter(e => e.tipo === 'Ingreso' && e.persona === perfil && e.estado === 'Pagado')
-        .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+      if (this.destroyed) return;
 
-      resultados.push({ label: m.label, gastos: gastos + compartidos, ingresos, barHeight: 0, barHeightIng: 0 });
+      const maxVal = Math.max(...resultados.map(r => Math.max(r.gastos, r.ingresos)), 1);
+      for (const r of resultados) {
+        r.barHeight = Math.round((r.gastos / maxVal) * 100);
+        r.barHeightIng = Math.round((r.ingresos / maxVal) * 100);
+      }
+
+      this.historial = resultados;
+      this.cargandoHistorial = false;
+    } catch (err) {
+      console.error('Error al cargar historial:', err);
+      this.cargandoHistorial = false;
     }
-
-    // Normalizar alturas de barras (0-100)
-    const maxVal = Math.max(...resultados.map(r => Math.max(r.gastos, r.ingresos)), 1);
-    for (const r of resultados) {
-      r.barHeight = Math.round((r.gastos / maxVal) * 100);
-      r.barHeightIng = Math.round((r.ingresos / maxVal) * 100);
-    }
-
-    this.historial = resultados;
-    this.cargandoHistorial = false;
-    setTimeout(() => this.renderChart(), 50);
   }
 
   // ─── Presupuesto por categoría ──────────────────────────
@@ -416,80 +418,5 @@ export class TotalesComponent implements OnInit, OnDestroy {
     doc.text(`Generado el ${new Date().toLocaleDateString('es-CL')} — NuestrApp`, 20, 287);
 
     doc.save(`NuestrApp-${mesLabel.replace(' ', '-')}-${perfil.split(' ')[0]}.pdf`);
-  }
-
-  private renderChart(): void {
-    if (!this.balanceChartRef?.nativeElement) return;
-    if (this.chart) { this.chart.destroy(); this.chart = null; }
-
-    const labels = this.historial.map(h => h.label);
-    const balances = this.historial.map(h => h.ingresos - h.gastos);
-    const ingresos = this.historial.map(h => h.ingresos);
-    const gastos = this.historial.map(h => h.gastos);
-
-    this.chart = new Chart(this.balanceChartRef.nativeElement, {
-      type: 'line',
-      data: {
-        labels,
-        datasets: [
-          {
-            label: 'Balance',
-            data: balances,
-            borderColor: '#6366f1',
-            backgroundColor: 'rgba(99,102,241,0.1)',
-            fill: true,
-            tension: 0.4,
-            pointBackgroundColor: '#6366f1',
-            pointRadius: 4,
-          },
-          {
-            label: 'Ingresos',
-            data: ingresos,
-            borderColor: '#10b981',
-            backgroundColor: 'transparent',
-            tension: 0.4,
-            pointBackgroundColor: '#10b981',
-            pointRadius: 3,
-          },
-          {
-            label: 'Gastos',
-            data: gastos,
-            borderColor: '#f43f5e',
-            backgroundColor: 'transparent',
-            tension: 0.4,
-            pointBackgroundColor: '#f43f5e',
-            pointRadius: 3,
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            labels: { color: '#94a3b8', font: { family: 'Inter', size: 11 }, boxWidth: 12 },
-          },
-          tooltip: {
-            callbacks: {
-              label: (ctx) => {
-                const val = ctx.raw as number;
-                return ` ${ctx.dataset.label}: $${Math.abs(val).toLocaleString('es-CL')}`;
-              },
-            },
-          },
-        },
-        scales: {
-          x: { ticks: { color: '#64748b', font: { family: 'Inter', size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
-          y: {
-            ticks: {
-              color: '#64748b',
-              font: { family: 'Inter', size: 10 },
-              callback: (v) => '$' + (Number(v) / 1000).toFixed(0) + 'k',
-            },
-            grid: { color: 'rgba(255,255,255,0.05)' },
-          },
-        },
-      },
-    });
   }
 }
