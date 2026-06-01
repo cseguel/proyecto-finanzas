@@ -447,289 +447,97 @@
     "nombre": "F-13 HEROES WOMAN 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-13-f-13-heroes-woman-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-13-f-13-heroes-woman-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-13-f-13-heroes-woman-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-14 CAROLINA CH 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-14-f-14-carolina-ch-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-14 CAROLINA CH 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-14-f-14-carolina-ch-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-14 CH CAROLINA HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-14-f-14-ch-carolina-herrera-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-15 LOLITA LEMPICKA 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-15-f-15-lolita-lempicka-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-15-f-15-lolita-lempicka-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-15-f-15-lolita-lempicka-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-16 ANAIS ANAIS 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-16-f-16-anais-anais-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-16 ANAIS ANAIS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-16-f-16-anais-anais-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-16 ANAIS-ANAIS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-16-f-16-anais-anais-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-17 Ô DE LANCOME 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-17-f-17-o-de-lancome-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-17 O DE LANCOME 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-17-f-17-o-de-lancome-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-17 Ô DE LANCOME 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-17-f-17-o-de-lancome-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-18 CAROLINA HERRERA 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-18-f-18-carolina-herrera-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-18-f-18-carolina-herrera-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-18-f-18-carolina-herrera-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-19 LA BOMBA (C.HERRERA) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-19-f-19-la-bomba-cherrera-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-19-f-19-la-bomba-cherrera-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-19-f-19-la-bomba-cherrera-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-20 ETERNITY 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-20-f-20-eternity-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-20 ETERNITY 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-20-f-20-eternity-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-20 ETERNITY 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-20-f-20-eternity-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-21 ORGANZA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-21-f-21-organza-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-21 ORGANZA 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-21-f-21-organza-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-21 ORGANZA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-21-f-21-organza-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-22 WOMAN (R.LAUREN) 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-22-f-22-woman-rlauren-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-22-f-22-woman-rlauren-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-22-f-22-woman-rlauren-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-23 MY WAY (ARMANI) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-23-f-23-my-way-armani-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-23-f-23-my-way-armani-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-23-f-23-my-way-armani-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-24 BLOOM (GUCCI) 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-24-f-24-bloom-gucci-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-24-f-24-bloom-gucci-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-24-f-24-bloom-gucci-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-25 BURBERRY HER 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-25-f-25-burberry-her-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-25 BURBERRY HER 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-25-f-25-burberry-her-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-25 BURBERRY HER 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-25-f-25-burberry-her-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-26 PARIS 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-26-f-26-paris-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-26 PARIS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-26-f-26-paris-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-26 PARIS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-26-f-26-paris-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-27 BE DELICIOUS 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-27-f-27-be-delicious-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-27 BE DELICIOUS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-27-f-27-be-delicious-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-27 BE DELICIOUS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-27-f-27-be-delicious-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-28 C.K. ONE 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-28-f-28-ck-one-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-28 CK ONE 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-28-f-28-ck-one-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-28 CK ONE C.KLEIN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-28-f-28-ck-one-cklein-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-29 212 100 ML.",
@@ -960,6 +768,102 @@
     "categoria": "perfumes-dama-100-ml"
   },
   {
+    "nombre": "F-13 HEROES WOMAN 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-13-f-13-heroes-woman-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-14 CAROLINA CH 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-14-f-14-carolina-ch-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-15 LOLITA LEMPICKA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-15-f-15-lolita-lempicka-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-16 ANAIS ANAIS 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-16-f-16-anais-anais-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-17 Ô DE LANCOME 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-17-f-17-o-de-lancome-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-18 CAROLINA HERRERA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-18-f-18-carolina-herrera-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-19 LA BOMBA (C.HERRERA) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-19-f-19-la-bomba-cherrera-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-20 ETERNITY 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-20-f-20-eternity-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-21 ORGANZA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-21-f-21-organza-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-22 WOMAN (R.LAUREN) 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-22-f-22-woman-rlauren-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-23 MY WAY (ARMANI) 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-23-f-23-my-way-armani-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-24 BLOOM (GUCCI) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-24-f-24-bloom-gucci-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-25 BURBERRY HER 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-25-f-25-burberry-her-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-26 PARIS 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-26-f-26-paris-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-27 BE DELICIOUS 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-27-f-27-be-delicious-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-28 CK ONE 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-28-f-28-ck-one-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
     "nombre": "F-29 212 50",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-29-f-29-212-50",
@@ -1186,6 +1090,102 @@
     "precio": "$5.500",
     "link": "https://parfums.cl/n-66-f-66-very-good-girl-50-ml",
     "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-13 HEROES WOMAN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-13-f-13-heroes-woman-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-14 CH CAROLINA HERRERA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-14-f-14-ch-carolina-herrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-15 LOLITA LEMPICKA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-15-f-15-lolita-lempicka-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-16 ANAIS-ANAIS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-16-f-16-anais-anais-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-17 O DE LANCOME 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-17-f-17-o-de-lancome-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-18 CAROLINA HERRERA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-18-f-18-carolina-herrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-19 LA BOMBA (C.HERRERA) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-19-f-19-la-bomba-cherrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-20 ETERNITY 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-20-f-20-eternity-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-21 ORGANZA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-21-f-21-organza-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-22 WOMAN (R.LAUREN) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-22-f-22-woman-rlauren-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-23 MY WAY (ARMANI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-23-f-23-my-way-armani-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-24 BLOOM (GUCCI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-24-f-24-bloom-gucci-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-25 BURBERRY HER 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-25-f-25-burberry-her-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-26 PARIS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-26-f-26-paris-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-27 BE DELICIOUS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-27-f-27-be-delicious-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-28 CK ONE C.KLEIN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-28-f-28-ck-one-cklein-20-ml",
+    "categoria": "perfumes-dama-20-ml"
   },
   {
     "nombre": "F-29 212 C.HERRERA 20 ML",
