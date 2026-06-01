@@ -1,5 +1,365 @@
 [
   {
+    "nombre": "B-101 COLONIA SPLASH CELESTE",
+    "precio": "$3.300",
+    "link": "https://parfums.cl/b-101-b-101-colonia-splash-celeste",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "B-102 BODY SPLASH ROJO",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-102-b-102-body-splash-rojo",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "B-103 BODY SPLASH VERDE",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-103-b-103-body-splash-verde",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "B-104 BODY SPLASH VIOLETA",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-104-b-104-body-splash-violeta",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-01 PALOMA PICASSO 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-01-f-01-paloma-picasso-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-04 ANGEL (T.MUGLER) 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-04-f-04-angel-tmugler-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-04 ANGEL (T.MUGLER) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-04-f-04-angel-tmugler-50-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-16 ANAIS ANAIS 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-16-f-16-anais-anais-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-16 ANAIS ANAIS 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-16-f-16-anais-anais-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-16 ANAIS-ANAIS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-16-f-16-anais-anais-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-19 LA BOMBA (C.HERRERA) 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-19-f-19-la-bomba-cherrera-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-21 ORGANZA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-21-f-21-organza-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-21 ORGANZA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-21-f-21-organza-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-26 PARIS 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-26-f-26-paris-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-26 PARIS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-26-f-26-paris-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-26 PARIS 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-26-f-26-paris-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-32 ESCAPE 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-32-f-32-escape-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-32 ESCAPE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-32-f-32-escape-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-32 ESCAPE 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-32-f-32-escape-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-34 LADY MILLION EMPIRE 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-34-f-34-lady-million-empire-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-34 LADY MILLION EMPIRE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-34-f-34-lady-million-empire-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-34 LADY MILLION EMPIRE 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-34-f-34-lady-million-empire-50-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-39 BOSS WOMAN 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-39-f-39-boss-woman-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-39 BOSS WOMAN 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-39-f-39-boss-woman-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-51 SI (ARMANI) 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-51-f-51-si-armani-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-52 ULTRAVIOLET 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-52-f-52-ultraviolet-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-52 ULTRAVIOLET 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-52-f-52-ultraviolet-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-62 DOLCE (DOLCE & GABBANA) 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-62-f-62-dolce-dolce-gabbana-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-63 LIVE IRRESISTIBLE (GIV) 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/d-63-f-63-live-irresistible-giv-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-63 LIVE IRRESISTIBLE (GIV) 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-63-f-63-live-irresistible-giv-50",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-01 DRAKKAR NOIR 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-01-h-01-drakkar-noir-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-01 DRAKKAR NOIR ATOM",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-01-h-01-drakkar-noir-atom",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-03 QUORUM 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-03-h-03-quorum-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-03 QUORUM 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-03-h-03-quorum-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-03 QUORUM 50 ATOM.",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-03-h-03-quorum-50-atom",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-08 ARMANI CODE SPORT 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-08-h-08-armani-code-sport-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-10 CAROLINA HERRERA 50 ATOM.",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-10-h-10-carolina-herrera-50-atom",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-11 AGUA BRAVA 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-11-h-11-agua-brava-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-11 AGUA BRAVA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-11-h-11-agua-brava-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-11 AGUA BRAVA 50 ATOM.",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-11-h-11-agua-brava-50-atom",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-12 TED LAPIDUS 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-12-h-12-ted-lapidus-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-12 TED LAPIDUS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-12-h-12-ted-lapidus-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-12 TED LAPIDUS 50 ATOM.",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-12-h-12-ted-lapidus-50-atom",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-15 SAUVAGE ELIXIR (DIOR) 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-15-h-15-sauvage-elixir-dior-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-19 FAHRANHEIT 50 ML.",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-19-h-19-fahranheit-50-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-21 ELEMENT 50 ML.ATOM.",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-21-h-21-element-50-mlatom",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-21 ELEMENT BOSS 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-21-h-21-element-boss-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-21 ELEMENT BOSS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-21-h-21-element-boss-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-26 ONE C.K. 50 ML. VARON",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-26-h-26-one-ck-50-ml-varon",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-26 ONE CK 100 ML VARON",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-26-h-26-one-ck-100-ml-varon",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-32 Y EDT (Y.S.L.) 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-32-h-32-y-edt-ysl-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-32 Y EDT (Y.S.L.) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-32-h-32-y-edt-ysl-50-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-35 MYSLF (Y.S.L.) 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-35-h-35-myslf-ysl-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-39 GUCCI GUILTY MEN 100 ML",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-39-h-39-gucci-guilty-men-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-39 GUCCI GUILTY MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-39-h-39-gucci-guilty-men-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-39 GUCCI GUILTY MEN 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/g-39-h-39-gucci-guilty-men-50-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-42 STRONGER W.YOU INTEN. 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-42-h-42-stronger-wyou-inten-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "H-45 212 VIP BLACK ELIXIR 100 ML.",
+    "precio": "$8.500",
+    "link": "https://parfums.cl/v-45-h-45-212-vip-black-elixir-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "J-05 TEEN MEOW (KATY PERRY)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-05-j-05-teen-meow-katy-perry",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "J-08 TEEN SPIRIT OF THE BRAVE",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-08-j-08-teen-spirit-of-the-brave",
+    "categoria": "ofertas"
+  },
+  {
     "nombre": "P-005 PACK P.50ml + CREMA CHANEL 5",
     "precio": "$7.000",
     "link": "https://parfums.cl/p-005-p-005-pack-p50ml-crema-chanel-5",
@@ -72,6 +432,60 @@
     "categoria": "ofertas"
   },
   {
+    "nombre": "P-106 PACK P.50ml + A.SHAVE POLO B.",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-106-p-106-pack-p50ml-ashave-polo-b",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-110 PACK P.50ml + A.SHAVE CAROLINA",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-110-p-110-pack-p50ml-ashave-carolina",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-114 PACK P.50ml + A.SHAVE 212",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-114-p-114-pack-p50ml-ashave-212",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-118 PACK P.50ml + A.SHAVE SAUVAGE",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-118-p-118-pack-p50ml-ashave-sauvage",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-122 PACK P.50ml + A.SHAVE ACQUA G.",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-122-p-122-pack-p50ml-ashave-acqua-g",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-124 PACK P.50ml + A.SHAVE BOSS",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-124-p-124-pack-p50ml-ashave-boss",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-127 PACK P.50ml + A.SHAVE XS BLACK",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-127-p-127-pack-p50ml-ashave-xs-black",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-134 PACK P.50ml + A.SHAVE ONE M.",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-134-p-134-pack-p50ml-ashave-one-m",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "P-136 PACK P.50ml + A.SHAVE INVICTUS",
+    "precio": "$6.500",
+    "link": "https://parfums.cl/p-136-p-136-pack-p50ml-ashave-invictus",
+    "categoria": "ofertas"
+  },
+  {
     "nombre": "P-402 PACK LAVIT ROJA",
     "precio": "$5.000",
     "link": "https://parfums.cl/p-402-p-402-pack-lavit-roja",
@@ -90,9 +504,177 @@
     "categoria": "ofertas"
   },
   {
+    "nombre": "Q-01 ENGLISH PEAR AND FREESIA 100ML",
+    "precio": "$13.000",
+    "link": "https://parfums.cl/q-01-q-01-english-pear-and-freesia-100ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Q-02 BLACK ORCHID 100 ML",
+    "precio": "$13.000",
+    "link": "https://parfums.cl/q-02-q-02-black-orchid-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Q-04 SOLEIL BLANC 100 ML",
+    "precio": "$13.000",
+    "link": "https://parfums.cl/q-04-q-04-soleil-blanc-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Q-51 SANTAL 33 100 ML",
+    "precio": "$13.000",
+    "link": "https://parfums.cl/q-51-q-51-santal-33-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Q-52 OMBRÈ LEATHER 100 ML",
+    "precio": "$13.000",
+    "link": "https://parfums.cl/q-52-q-52-ombre-leather-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Q-55 NEROLI PORTOFINO 100 ML",
+    "precio": "$13.000",
+    "link": "https://parfums.cl/q-55-q-55-neroli-portofino-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "R-105 S-400 C.HERRERA",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/r-105-r-105-s-400-cherrera",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "R-113 S-400 212 FOR MEN",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/r-113-r-113-s-400-212-for-men",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "R-116 S-400 POLO RED (R.LAUREN)",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/r-116-r-116-s-400-polo-red-rlauren",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "S-07 S-400 ANAIS ANAIS",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/s-07-s-07-s-400-anais-anais",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "S-15 S-400 NINA",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/s-15-s-15-s-400-nina",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "S-21 S-400 212 VIP (C.H)",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/s-21-s-21-s-400-212-vip-ch",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "T-16 CREMA DERMACARE",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/t-16-t-16-crema-dermacare",
+    "categoria": "ofertas"
+  },
+  {
     "nombre": "T-36 PACK ESSIEN 3 CREMAS",
     "precio": "$14.000",
     "link": "https://parfums.cl/t-36-t-36-pack-essien-3-cremas",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "T-50 SHAMPOO - ACONDICIONADOR",
+    "precio": "$6.000",
+    "link": "https://parfums.cl/t-50-t-50-shampoo-acondicionador",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-106 A.SHAVE POLO BLUE 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-106-w-106-ashave-polo-blue-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-114 A.SHAVE 212 FOR MEN 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-114-w-114-ashave-212-for-men-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-118 A.SHAVE 212 SAUVAGE 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-118-w-118-ashave-212-sauvage-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-122 A.SHAVE ACQUA D.GIO 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-122-w-122-ashave-acqua-dgio-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-124 A.SHAVE BOSS 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-124-w-124-ashave-boss-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-127 A.SHAVE XS BLACK MEN 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-127-w-127-ashave-xs-black-men-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-134 A.SHAVE ONE MILLION 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-134-w-134-ashave-one-million-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-136 A.SHAVE INVICTUS 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-136-w-136-ashave-invictus-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Y-01 DIFUSOR HOGAR DULCE HOGAR",
+    "precio": "$7.500",
+    "link": "https://parfums.cl/y-01-y-01-difusor-hogar-dulce-hogar",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Y-02 DIFUSOR SINFONIA AROMATICA",
+    "precio": "$7.500",
+    "link": "https://parfums.cl/y-02-y-02-difusor-sinfonia-aromatica",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Y-03 DIFUSOR SUSURROS DEL BOSQUE",
+    "precio": "$7.500",
+    "link": "https://parfums.cl/y-03-y-03-difusor-susurros-del-bosque",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Y-11 AMBIENTADOR HOGAR DULCE HOGAR",
+    "precio": "$5.000",
+    "link": "https://parfums.cl/y-11-y-11-ambientador-hogar-dulce-hogar",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Y-12 AMBIENTADOR SINFONIA AROMATICA",
+    "precio": "$5.000",
+    "link": "https://parfums.cl/y-12-y-12-ambientador-sinfonia-aromatica",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "Y-13 AMBIENTADOR SUSURROS DE BOSQUE",
+    "precio": "$5.000",
+    "link": "https://parfums.cl/y-13-y-13-ambientador-susurros-de-bosque",
     "categoria": "ofertas"
   },
   {
@@ -120,27 +702,9 @@
     "categoria": "ofertas"
   },
   {
-    "nombre": "Q-01 ENGLISH PEAR AND FREESIA 100ML",
-    "precio": "$13.000",
-    "link": "https://parfums.cl/q-01-q-01-english-pear-and-freesia-100ml",
-    "categoria": "perfumes-nicho"
-  },
-  {
-    "nombre": "Q-02 BLACK ORCHID 100 ML",
-    "precio": "$13.000",
-    "link": "https://parfums.cl/q-02-q-02-black-orchid-100-ml",
-    "categoria": "perfumes-nicho"
-  },
-  {
     "nombre": "Q-03 LOVE DON`T BE SHY KILIAN 100ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-03-q-03-love-dont-be-shy-kilian-100ml",
-    "categoria": "perfumes-nicho"
-  },
-  {
-    "nombre": "Q-04 SOLEIL BLANC 100 ML",
-    "precio": "$13.000",
-    "link": "https://parfums.cl/q-04-q-04-soleil-blanc-100-ml",
     "categoria": "perfumes-nicho"
   },
   {
@@ -174,18 +738,6 @@
     "categoria": "perfumes-nicho"
   },
   {
-    "nombre": "Q-51 SANTAL 33 100 ML",
-    "precio": "$13.000",
-    "link": "https://parfums.cl/q-51-q-51-santal-33-100-ml",
-    "categoria": "perfumes-nicho"
-  },
-  {
-    "nombre": "Q-52 OMBRÈ LEATHER 100 ML",
-    "precio": "$13.000",
-    "link": "https://parfums.cl/q-52-q-52-ombre-leather-100-ml",
-    "categoria": "perfumes-nicho"
-  },
-  {
     "nombre": "Q-53 SILVER MOUNTAIN WATER EDP 100",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-53-q-53-silver-mountain-water-edp-100",
@@ -195,12 +747,6 @@
     "nombre": "Q-54 AVENTUS EDP 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-54-q-54-aventus-edp-100-ml",
-    "categoria": "perfumes-nicho"
-  },
-  {
-    "nombre": "Q-55 NEROLI PORTOFINO 100 ML",
-    "precio": "$13.000",
-    "link": "https://parfums.cl/q-55-q-55-neroli-portofino-100-ml",
     "categoria": "perfumes-nicho"
   },
   {
@@ -240,12 +786,6 @@
     "categoria": "perfumes-parfums"
   },
   {
-    "nombre": "F-01 PALOMA PICASSO 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-01-f-01-paloma-picasso-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
     "nombre": "F-02 POISON 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-02-f-02-poison-100-ml",
@@ -282,1155 +822,63 @@
     "categoria": "perfumes-parfums"
   },
   {
-    "nombre": "F-04 ANGEL (T.MUGLER) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-04-f-04-angel-tmugler-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
     "nombre": "F-04 ANGEL (T.MUGLER) 20 ML",
     "precio": "$3.250",
     "link": "https://parfums.cl/e-04-f-04-angel-tmugler-20-ml",
     "categoria": "perfumes-parfums"
   },
   {
-    "nombre": "F-04 ANGEL (T.MUGLER) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-04-f-04-angel-tmugler-50-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-05 CHANEL N.5 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-05-f-05-chanel-n5-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-05 CHANEL N.5 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-05-f-05-chanel-n5-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
     "nombre": "F-05 CHANEL N.5 50",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-05-f-05-chanel-n5-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-06 VIP ROSE (C.H.) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-06-f-06-vip-rose-ch-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-06 VIP ROSE (C.H.) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-06-f-06-vip-rose-ch-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-06 VIP ROSE (C.H.) 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-06-f-06-vip-rose-ch-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-07 RALPH 50",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-07-f-07-ralph-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-07 RALPH 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-07-f-07-ralph-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-07 RALPH 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-07-f-07-ralph-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-08 PARADOX (PRADA) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-08-f-08-paradox-prada-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-08 PARADOX (PRADA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-08-f-08-paradox-prada-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-08 PARADOX (PRADA) 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-08-f-08-paradox-prada-50-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-09 TRESOR 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-09-f-09-tresor-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-09 TRESOR 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-09-f-09-tresor-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-09 TRESOR 50",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-09-f-09-tresor-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-10 COCO MADEMOISELLE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-10-f-10-coco-mademoiselle-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-10 COCO MADEMOISELLE 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-10-f-10-coco-mademoiselle-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-10 COCO MADEMOISELLE 50",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-10-f-10-coco-mademoiselle-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-11 COCO CHANEL 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-11-f-11-coco-chanel-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-11 COCO CHANEL 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-11-f-11-coco-chanel-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-11 COCO CHANEL 50",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-11-f-11-coco-chanel-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-12 BLACK OPIUM (YSL) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-12-f-12-black-opium-ysl-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-12 BLACK OPIUM (YSL) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-12-f-12-black-opium-ysl-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-50-ml"
   },
   {
     "nombre": "F-12 BLACK OPIUM (YSL) 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-12-f-12-black-opium-ysl-50-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-13-f-13-heroes-woman-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-14 CAROLINA CH 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-14-f-14-carolina-ch-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-15-f-15-lolita-lempicka-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-16 ANAIS ANAIS 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-16-f-16-anais-anais-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-17 Ô DE LANCOME 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-17-f-17-o-de-lancome-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-18-f-18-carolina-herrera-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-19-f-19-la-bomba-cherrera-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-20 ETERNITY 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-20-f-20-eternity-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-21 ORGANZA 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-21-f-21-organza-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-22-f-22-woman-rlauren-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-23-f-23-my-way-armani-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-24-f-24-bloom-gucci-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-25 BURBERRY HER 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-25-f-25-burberry-her-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-26 PARIS 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-26-f-26-paris-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-27 BE DELICIOUS 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-27-f-27-be-delicious-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-28 C.K. ONE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-28-f-28-ck-one-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-29 212 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-29-f-29-212-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-30 DEVOTION (D&G) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-30-f-30-devotion-dg-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-31 EDEN 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-31-f-31-eden-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-32 ESCAPE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-32-f-32-escape-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-33 L.V.ES BELLA INTENSE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-33-f-33-lves-bella-intense-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-34 LADY MILLION EMPIRE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-34-f-34-lady-million-empire-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-35 FLOWERS 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-35-f-35-flowers-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-36 TOMMY GIRL 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-36-f-36-tommy-girl-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-37 XS BLACK WOMAN 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-37-f-37-xs-black-woman-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-38 JADORE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-38-f-38-jadore-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-39 BOSS WOMAN 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-39-f-39-boss-woman-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-40 AMOR AMOR 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-40-f-40-amor-amor-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-41 CAN CAN (P.HILTON) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-41-f-41-can-can-philton-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-42 SCANDAL (J.P.G.) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-42-f-42-scandal-jpg-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-43 GOOD GIRL (C.H.) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-43-f-43-good-girl-ch-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-44 OLYMPEA (PACO R.) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-44-f-44-olympea-paco-r-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-45 HALLOWEEN 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-45-f-45-halloween-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-46 212 SEXY (C.HERRERA) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-46-f-46-212-sexy-cherrera-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-47 LA VIDA ES BELLA ROSE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-47-f-47-la-vida-es-bella-rose-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-48 DUENDE (J.DEL POZO) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-48-f-48-duende-jdel-pozo-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-49 NINA (N.RICCI) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-49-f-49-nina-nricci-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-50 LIGHT BLUE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-50-f-50-light-blue-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-51 SI (ARMANI) 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-51-f-51-si-armani-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-52 ULTRAVIOLET 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-52-f-52-ultraviolet-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-53 EUPHORIA 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-53-f-53-euphoria-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-54 LADY MILLON 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-54-f-54-lady-millon-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-55 212 VIP 100 ML ( C.H )",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-55-f-55-212-vip-100-ml-ch",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-56 MISS DIOR ROSE 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-56-f-56-miss-dior-rose-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-57 LA VIDA ES BELLA 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-57-f-57-la-vida-es-bella-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-58 LIBRE (Y.S.L.) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-58-f-58-libre-ysl-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-59 IDOLE (LANCOME) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-59-f-59-idole-lancome-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-60 ACQUA DI GIOIA (ARMANI) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-60-f-60-acqua-di-gioia-armani-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-61 LA VIDA ES BELLA ELIXIR 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-61-f-61-la-vida-es-bella-elixir-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-62 DOLCE (DOLCE & GABBANA) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-62-f-62-dolce-dolce-gabbana-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-63 LIVE IRRESISTIBLE (GIV) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-63-f-63-live-irresistible-giv-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-64 LA NUIT TRESOR 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-64-f-64-la-nuit-tresor-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-65 FAME (P.RABANNE) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-65-f-65-fame-prabanne-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-66 VERY GOOD GIRL 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/d-66-f-66-very-good-girl-100-ml",
-    "categoria": "perfumes-dama-100-ml"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-13-f-13-heroes-woman-50-ml",
     "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-14 CAROLINA CH 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-14-f-14-carolina-ch-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-15-f-15-lolita-lempicka-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-16 ANAIS ANAIS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-16-f-16-anais-anais-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-17 Ô DE LANCOME 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-17-f-17-o-de-lancome-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-18-f-18-carolina-herrera-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-19-f-19-la-bomba-cherrera-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-20 ETERNITY 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-20-f-20-eternity-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-21 ORGANZA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-21-f-21-organza-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-22-f-22-woman-rlauren-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-23-f-23-my-way-armani-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-24-f-24-bloom-gucci-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-25 BURBERRY HER 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-25-f-25-burberry-her-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-26 PARIS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-26-f-26-paris-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-27 BE DELICIOUS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-27-f-27-be-delicious-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-28 CK ONE 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-28-f-28-ck-one-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-29 212 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-29-f-29-212-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-30 DEVOTION (D&G) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-30-f-30-devotion-dg-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-31 EDEN 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-31-f-31-eden-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-32 ESCAPE 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-32-f-32-escape-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-33 L.V.ES BELLA INTENSE 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-33-f-33-lves-bella-intense-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-34 LADY MILLION EMPIRE 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-34-f-34-lady-million-empire-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-35 FLOWERS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-35-f-35-flowers-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-36 TOMMY GIRL 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-36-f-36-tommy-girl-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-37 XS BLACK WOMAN 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-37-f-37-xs-black-woman-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-38 JADORE 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-38-f-38-jadore-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-39 BOSS WOMAN 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-39-f-39-boss-woman-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-40 AMOR AMOR 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-40-f-40-amor-amor-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-41 CAN CAN (P.HILTON) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-41-f-41-can-can-philton-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-42 SCANDAL (J.P.G.) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-42-f-42-scandal-jpg-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-43 GOOD GIRL (C.H.) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-43-f-43-good-girl-ch-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-44 OLYMPEA (PACO R.) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-44-f-44-olympea-paco-r-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-45 HALLOWEEN 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-45-f-45-halloween-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-46 212 SEXY C.HERRERA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-46-f-46-212-sexy-cherrera-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-47 LA VIDA ES BELLA ROSE 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-47-f-47-la-vida-es-bella-rose-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-48 DUENDE (J.DEL POZO) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-48-f-48-duende-jdel-pozo-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-49 NINA (N.RICCI) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-49-f-49-nina-nricci-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-50 LIGHT BLUE 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-50-f-50-light-blue-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-51 SI (ARMANI) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-51-f-51-si-armani-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-52 ULTRAVIOLET 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-52-f-52-ultraviolet-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-53 EUPHORIA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-53-f-53-euphoria-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-54 LADY MILLON 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-54-f-54-lady-millon-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-55 212 VIP 50 ML ( C.H )",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-55-f-55-212-vip-50-ml-ch",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-56 MISS DIOR ROSE 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-56-f-56-miss-dior-rose-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-57 LA VIDA ES BELLA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-57-f-57-la-vida-es-bella-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-58 LIBRE (Y.S.L.) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-58-f-58-libre-ysl-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-59 IDOLE (LANCOME) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-59-f-59-idole-lancome-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-60 ACQUA DI GIOIA (ARMANI) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-60-f-60-acqua-di-gioia-armani-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-61 LA VIDA ES BELLA ELIXIR 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-61-f-61-la-vida-es-bella-elixir-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-62 DOLCE (DOLCE & GABBANA) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-62-f-62-dolce-dolce-gabbana-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-63 LIVE IRRESISTIBLE (GIV) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-63-f-63-live-irresistible-giv-50",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-64 LA NUIT TRESOR 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-64-f-64-la-nuit-tresor-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-65 FAME (P.RABANNE) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-65-f-65-fame-prabanne-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-66 VERY GOOD GIRL 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-66-f-66-very-good-girl-50-ml",
-    "categoria": "perfumes-dama-50-ml"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-13-f-13-heroes-woman-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-14 CH CAROLINA HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-14-f-14-ch-carolina-herrera-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-15-f-15-lolita-lempicka-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-16 ANAIS-ANAIS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-16-f-16-anais-anais-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-17 O DE LANCOME 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-17-f-17-o-de-lancome-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-18-f-18-carolina-herrera-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-19-f-19-la-bomba-cherrera-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-20 ETERNITY 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-20-f-20-eternity-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-21 ORGANZA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-21-f-21-organza-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-22-f-22-woman-rlauren-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-23-f-23-my-way-armani-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-24-f-24-bloom-gucci-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-25 BURBERRY HER 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-25-f-25-burberry-her-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-26 PARIS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-26-f-26-paris-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-27 BE DELICIOUS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-27-f-27-be-delicious-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-28 CK ONE C.KLEIN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-28-f-28-ck-one-cklein-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-29 212 C.HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-29-f-29-212-cherrera-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-30 DEVOTION (D&G) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-30-f-30-devotion-dg-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-31 EDEN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-31-f-31-eden-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-32 ESCAPE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-32-f-32-escape-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-33 L.V.ES BELLA INTENSE 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-33-f-33-lves-bella-intense-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-34 LADY MILLION EMPIRE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-34-f-34-lady-million-empire-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-35 FLOWERS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-35-f-35-flowers-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-36 TOMMY GIRL 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-36-f-36-tommy-girl-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-37 XS BLACK WOMAN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-37-f-37-xs-black-woman-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-38 JADORE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-38-f-38-jadore-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-39 BOSS WOMAN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-39-f-39-boss-woman-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-40 AMOR AMOR 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-40-f-40-amor-amor-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-41 CAN CAN (P.HILTON) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-41-f-41-can-can-philton-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-42 SCANDAL (J.P.G.) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-42-f-42-scandal-jpg-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-43 GOOD GIRL 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-43-f-43-good-girl-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-44 OLYMPEA (P.RABANNE) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-44-f-44-olympea-prabanne-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-45 HALLOWEEN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-45-f-45-halloween-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-46 212 SEXY C.HERERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-46-f-46-212-sexy-cherera-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-47 LA VIDA ES BELLA EN ROSE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-47-f-47-la-vida-es-bella-en-rose-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-48 DUENDE (J.DEL POZO) 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-48-f-48-duende-jdel-pozo-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-49 NINA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-49-f-49-nina-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-50 LIGHT BLUE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-50-f-50-light-blue-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-51 SI (ARMANI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-51-f-51-si-armani-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-52 ULTRAVIOLET 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-52-f-52-ultraviolet-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-53 EUPHORIA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-53-f-53-euphoria-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-54 LADY MILLON 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-54-f-54-lady-millon-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-55 212 VIP (C.HERRERA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-55-f-55-212-vip-cherrera-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-56 MISS DIOR ROSE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-56-f-56-miss-dior-rose-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-57 LA VIDA ES BELLA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-57-f-57-la-vida-es-bella-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-58 LIBRE (Y.S.L.) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-58-f-58-libre-ysl-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-59 IDOLE (LANCOME) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-59-f-59-idole-lancome-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-60 ACQUA DI GIOIA (ARMANI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-60-f-60-acqua-di-gioia-armani-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-61 LA VIDA ES BELLA ELIXIR 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-61-f-61-la-vida-es-bella-elixir-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-62 DOLCE (DOLCE & GABBANA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-62-f-62-dolce-dolce-gabbana-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-63 LIVE IRRESISTIBLE (GIV) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-63-f-63-live-irresistible-giv-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-64 LA NUIT TRESOR 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-64-f-64-la-nuit-tresor-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-65 FAME (P.RABANNE) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-65-f-65-fame-prabanne-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "F-66 VERY GOOD GIRL 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-66-f-66-very-good-girl-20-ml",
-    "categoria": "perfumes-dama-20-ml"
-  },
-  {
-    "nombre": "H-01 DRAKKAR NOIR 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-01-h-01-drakkar-noir-100-ml",
-    "categoria": "perfumes-varon-100-ml"
   },
   {
     "nombre": "H-02 AZZARO 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-02-h-02-azzaro-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-03 QUORUM 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-03-h-03-quorum-100-ml",
     "categoria": "perfumes-varon-100-ml"
   },
   {
@@ -1458,12 +906,6 @@
     "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-08 ARMANI CODE SPORT 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-08-h-08-armani-code-sport-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
     "nombre": "H-09 TOMMY T.H. 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-09-h-09-tommy-th-100-ml",
@@ -1476,18 +918,6 @@
     "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-11 AGUA BRAVA 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-11-h-11-agua-brava-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-12 TED LAPIDUS 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-12-h-12-ted-lapidus-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
     "nombre": "H-13 POLO SPORT 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-13-h-13-polo-sport-100-ml",
@@ -1497,12 +927,6 @@
     "nombre": "H-14 212 FOR MEN 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-14-h-14-212-for-men-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-15 SAUVAGE ELIXIR (DIOR) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-15-h-15-sauvage-elixir-dior-100-ml",
     "categoria": "perfumes-varon-100-ml"
   },
   {
@@ -1536,12 +960,6 @@
     "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-21 ELEMENT BOSS 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-21-h-21-element-boss-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
     "nombre": "H-22 ACQUA D`GIO 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-22-h-22-acqua-dgio-100-ml",
@@ -1563,12 +981,6 @@
     "nombre": "H-25 212 VIP MEN (C.H) 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-25-h-25-212-vip-men-ch-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-26 ONE CK 100 ML VARON",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-26-h-26-one-ck-100-ml-varon",
     "categoria": "perfumes-varon-100-ml"
   },
   {
@@ -1602,12 +1014,6 @@
     "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-32 Y EDT (Y.S.L.) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-32-h-32-y-edt-ysl-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
     "nombre": "H-33 LE BEAU (J.P.GAULTIER) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-33-h-33-le-beau-jpgaultier-100-ml",
@@ -1617,12 +1023,6 @@
     "nombre": "H-34 ONE MILLON 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-34-h-34-one-millon-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-35 MYSLF (Y.S.L.) 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-35-h-35-myslf-ysl-100-ml",
     "categoria": "perfumes-varon-100-ml"
   },
   {
@@ -1644,12 +1044,6 @@
     "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-39 GUCCI GUILTY MEN 100 ML",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-39-h-39-gucci-guilty-men-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
     "nombre": "H-40 212 VIP BLACK (C.HERRERA) 100",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-40-h-40-212-vip-black-cherrera-100",
@@ -1659,12 +1053,6 @@
     "nombre": "H-41 BLEU (CHANEL) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/v-41-h-41-bleu-chanel-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-42 STRONGER W.YOU INTEN. 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-42-h-42-stronger-wyou-inten-100-ml",
     "categoria": "perfumes-varon-100-ml"
   },
   {
@@ -1680,27 +1068,9 @@
     "categoria": "perfumes-varon-100-ml"
   },
   {
-    "nombre": "H-45 212 VIP BLACK ELIXIR 100 ML.",
-    "precio": "$8.500",
-    "link": "https://parfums.cl/v-45-h-45-212-vip-black-elixir-100-ml",
-    "categoria": "perfumes-varon-100-ml"
-  },
-  {
-    "nombre": "H-01 DRAKKAR NOIR ATOM",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-01-h-01-drakkar-noir-atom",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
     "nombre": "H-02 AZZARO 50 ATOM.",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-02-h-02-azzaro-50-atom",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-03 QUORUM 50 ATOM.",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-03-h-03-quorum-50-atom",
     "categoria": "perfumes-varon-50-ml"
   },
   {
@@ -1740,24 +1110,6 @@
     "categoria": "perfumes-varon-50-ml"
   },
   {
-    "nombre": "H-10 CAROLINA HERRERA 50 ATOM.",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-10-h-10-carolina-herrera-50-atom",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-11 AGUA BRAVA 50 ATOM.",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-11-h-11-agua-brava-50-atom",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-12 TED LAPIDUS 50 ATOM.",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-12-h-12-ted-lapidus-50-atom",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
     "nombre": "H-13 POLO SPORT 50 ATOM.",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-13-h-13-polo-sport-50-atom",
@@ -1794,21 +1146,9 @@
     "categoria": "perfumes-varon-50-ml"
   },
   {
-    "nombre": "H-19 FAHRANHEIT 50 ML.",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-19-h-19-fahranheit-50-ml",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
     "nombre": "H-20 ACQUA D GIO PROFONDO 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-20-h-20-acqua-d-gio-profondo-50-ml",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-21 ELEMENT 50 ML.ATOM.",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-21-h-21-element-50-mlatom",
     "categoria": "perfumes-varon-50-ml"
   },
   {
@@ -1833,12 +1173,6 @@
     "nombre": "H-25 212 VIP MEN 50 ATOM",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-25-h-25-212-vip-men-50-atom",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-26 ONE C.K. 50 ML. VARON",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-26-h-26-one-ck-50-ml-varon",
     "categoria": "perfumes-varon-50-ml"
   },
   {
@@ -1869,12 +1203,6 @@
     "nombre": "H-31 POLO BLACK 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-31-h-31-polo-black-50-ml",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-32 Y EDT (Y.S.L.) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-32-h-32-y-edt-ysl-50-ml",
     "categoria": "perfumes-varon-50-ml"
   },
   {
@@ -1911,12 +1239,6 @@
     "nombre": "H-38 POLO RED (RALPH LAUREN) 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/g-38-h-38-polo-red-ralph-lauren-50-ml",
-    "categoria": "perfumes-varon-50-ml"
-  },
-  {
-    "nombre": "H-39 GUCCI GUILTY MEN 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/g-39-h-39-gucci-guilty-men-50-ml",
     "categoria": "perfumes-varon-50-ml"
   },
   {
@@ -1968,12 +1290,6 @@
     "categoria": "perfumes-varon-20-ml"
   },
   {
-    "nombre": "H-03 QUORUM 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-03-h-03-quorum-20-ml",
-    "categoria": "perfumes-varon-20-ml"
-  },
-  {
     "nombre": "H-04 PACO RABANNE 20 ML",
     "precio": "$3.250",
     "link": "https://parfums.cl/u-04-h-04-paco-rabanne-20-ml",
@@ -2013,18 +1329,6 @@
     "nombre": "H-10 CAROLINA HERRERA 20 ML",
     "precio": "$3.250",
     "link": "https://parfums.cl/u-10-h-10-carolina-herrera-20-ml",
-    "categoria": "perfumes-varon-20-ml"
-  },
-  {
-    "nombre": "H-11 AGUA BRAVA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-11-h-11-agua-brava-20-ml",
-    "categoria": "perfumes-varon-20-ml"
-  },
-  {
-    "nombre": "H-12 TED LAPIDUS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-12-h-12-ted-lapidus-20-ml",
     "categoria": "perfumes-varon-20-ml"
   },
   {
@@ -2073,12 +1377,6 @@
     "nombre": "H-20 ACQUA D GIO PROFONDO 20 ML",
     "precio": "$3.250",
     "link": "https://parfums.cl/u-20-h-20-acqua-d-gio-profondo-20-ml",
-    "categoria": "perfumes-varon-20-ml"
-  },
-  {
-    "nombre": "H-21 ELEMENT BOSS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-21-h-21-element-boss-20-ml",
     "categoria": "perfumes-varon-20-ml"
   },
   {
@@ -2184,12 +1482,6 @@
     "categoria": "perfumes-varon-20-ml"
   },
   {
-    "nombre": "H-39 GUCCI GUILTY MEN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/u-39-h-39-gucci-guilty-men-20-ml",
-    "categoria": "perfumes-varon-20-ml"
-  },
-  {
     "nombre": "H-40 212 VIP BLACK 20 ML.",
     "precio": "$3.250",
     "link": "https://parfums.cl/u-40-h-40-212-vip-black-20-ml",
@@ -2224,42 +1516,6 @@
     "precio": "$3.250",
     "link": "https://parfums.cl/u-45-h-45-212-vip-black-elixir-20-ml",
     "categoria": "perfumes-varon-20-ml"
-  },
-  {
-    "nombre": "Y-01 DIFUSOR HOGAR DULCE HOGAR",
-    "precio": "$7.500",
-    "link": "https://parfums.cl/y-01-y-01-difusor-hogar-dulce-hogar",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-02 DIFUSOR SINFONIA AROMATICA",
-    "precio": "$7.500",
-    "link": "https://parfums.cl/y-02-y-02-difusor-sinfonia-aromatica",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-03 DIFUSOR SUSURROS DEL BOSQUE",
-    "precio": "$7.500",
-    "link": "https://parfums.cl/y-03-y-03-difusor-susurros-del-bosque",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-11 AMBIENTADOR HOGAR DULCE HOGAR",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/y-11-y-11-ambientador-hogar-dulce-hogar",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-12 AMBIENTADOR SINFONIA AROMATICA",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/y-12-y-12-ambientador-sinfonia-aromatica",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-13 AMBIENTADOR SUSURROS DE BOSQUE",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/y-13-y-13-ambientador-susurros-de-bosque",
-    "categoria": "linea-home-care"
   },
   {
     "nombre": "Y-21 RECARGA HOGAR DULCE HOGAR",
@@ -2334,12 +1590,6 @@
     "categoria": "linea-essien"
   },
   {
-    "nombre": "T-16 CREMA DERMACARE",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/t-16-t-16-crema-dermacare",
-    "categoria": "linea-essien"
-  },
-  {
     "nombre": "T-41 MASCARA DE TRATAMIENTO",
     "precio": "$2.500",
     "link": "https://parfums.cl/t-41-t-41-mascara-de-tratamiento",
@@ -2361,12 +1611,6 @@
     "nombre": "T-44 ACONDICIONADOR",
     "precio": "$3.200",
     "link": "https://parfums.cl/t-44-t-44-acondicionador",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-50 SHAMPOO - ACONDICIONADOR",
-    "precio": "$6.000",
-    "link": "https://parfums.cl/t-50-t-50-shampoo-acondicionador",
     "categoria": "linea-essien"
   },
   {
@@ -2400,12 +1644,6 @@
     "categoria": "linea-juvenil"
   },
   {
-    "nombre": "J-05 TEEN MEOW (KATY PERRY)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-05-j-05-teen-meow-katy-perry",
-    "categoria": "linea-juvenil"
-  },
-  {
     "nombre": "J-06 TEEN SWEET LIKE CANDY (ARIANA)",
     "precio": "$4.000",
     "link": "https://parfums.cl/j-06-j-06-teen-sweet-like-candy-ariana",
@@ -2415,12 +1653,6 @@
     "nombre": "J-07 TEEN LEGACY (C.RONALDO)",
     "precio": "$4.000",
     "link": "https://parfums.cl/j-07-j-07-teen-legacy-cronaldo",
-    "categoria": "linea-juvenil"
-  },
-  {
-    "nombre": "J-08 TEEN SPIRIT OF THE BRAVE",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-08-j-08-teen-spirit-of-the-brave",
     "categoria": "linea-juvenil"
   },
   {
@@ -2457,30 +1689,6 @@
     "nombre": "B-076 LAVIT CARNAV.76 AMARILLO 100ML",
     "precio": "$2.500",
     "link": "https://parfums.cl/b-076-b-076-lavit-carnav76-amarillo-100ml",
-    "categoria": "colonias"
-  },
-  {
-    "nombre": "B-101 COLONIA SPLASH CELESTE",
-    "precio": "$3.300",
-    "link": "https://parfums.cl/b-101-b-101-colonia-splash-celeste",
-    "categoria": "colonias"
-  },
-  {
-    "nombre": "B-102 BODY SPLASH ROJO",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-102-b-102-body-splash-rojo",
-    "categoria": "colonias"
-  },
-  {
-    "nombre": "B-103 BODY SPLASH VERDE",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-103-b-103-body-splash-verde",
-    "categoria": "colonias"
-  },
-  {
-    "nombre": "B-104 BODY SPLASH VIOLETA",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-104-b-104-body-splash-violeta",
     "categoria": "colonias"
   },
   {
@@ -2532,12 +1740,6 @@
     "categoria": "colonias"
   },
   {
-    "nombre": "R-105 S-400 C.HERRERA",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/r-105-r-105-s-400-cherrera",
-    "categoria": "colonias"
-  },
-  {
     "nombre": "R-106 S-400 AGUA BRAVA",
     "precio": "$3.000",
     "link": "https://parfums.cl/r-106-r-106-s-400-agua-brava",
@@ -2580,12 +1782,6 @@
     "categoria": "colonias"
   },
   {
-    "nombre": "R-113 S-400 212 FOR MEN",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/r-113-r-113-s-400-212-for-men",
-    "categoria": "colonias"
-  },
-  {
     "nombre": "R-114 S-400 INVICTUS",
     "precio": "$3.000",
     "link": "https://parfums.cl/r-114-r-114-s-400-invictus",
@@ -2595,12 +1791,6 @@
     "nombre": "R-115 S-400 POLO BLUE MEN (R.LAUREN)",
     "precio": "$3.000",
     "link": "https://parfums.cl/r-115-r-115-s-400-polo-blue-men-rlauren",
-    "categoria": "colonias"
-  },
-  {
-    "nombre": "R-116 S-400 POLO RED (R.LAUREN)",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/r-116-r-116-s-400-polo-red-rlauren",
     "categoria": "colonias"
   },
   {
@@ -2646,12 +1836,6 @@
     "categoria": "colonias"
   },
   {
-    "nombre": "S-07 S-400 ANAIS ANAIS",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/s-07-s-07-s-400-anais-anais",
-    "categoria": "colonias"
-  },
-  {
     "nombre": "S-08 S-400 O DE LANCOME",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-08-s-08-s-400-o-de-lancome",
@@ -2694,12 +1878,6 @@
     "categoria": "colonias"
   },
   {
-    "nombre": "S-15 S-400 NINA",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/s-15-s-15-s-400-nina",
-    "categoria": "colonias"
-  },
-  {
     "nombre": "S-16 S-400 RALPH (R.L.)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-16-s-16-s-400-ralph-rl",
@@ -2727,12 +1905,6 @@
     "nombre": "S-20 S-400 TOMMY GIRL",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-20-s-20-s-400-tommy-girl",
-    "categoria": "colonias"
-  },
-  {
-    "nombre": "S-21 S-400 212 VIP (C.H)",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/s-21-s-21-s-400-212-vip-ch",
     "categoria": "colonias"
   },
   {
@@ -2788,60 +1960,6 @@
     "precio": "$3.000",
     "link": "https://parfums.cl/s-30-s-30-s-400-212-vip-rose-cherrera",
     "categoria": "colonias"
-  },
-  {
-    "nombre": "P-106 PACK P.50ml + A.SHAVE POLO B.",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-106-p-106-pack-p50ml-ashave-polo-b",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-110 PACK P.50ml + A.SHAVE CAROLINA",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-110-p-110-pack-p50ml-ashave-carolina",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-114 PACK P.50ml + A.SHAVE 212",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-114-p-114-pack-p50ml-ashave-212",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-118 PACK P.50ml + A.SHAVE SAUVAGE",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-118-p-118-pack-p50ml-ashave-sauvage",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-122 PACK P.50ml + A.SHAVE ACQUA G.",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-122-p-122-pack-p50ml-ashave-acqua-g",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-124 PACK P.50ml + A.SHAVE BOSS",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-124-p-124-pack-p50ml-ashave-boss",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-127 PACK P.50ml + A.SHAVE XS BLACK",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-127-p-127-pack-p50ml-ashave-xs-black",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-134 PACK P.50ml + A.SHAVE ONE M.",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-134-p-134-pack-p50ml-ashave-one-m",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-136 PACK P.50ml + A.SHAVE INVICTUS",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/p-136-p-136-pack-p50ml-ashave-invictus",
-    "categoria": "pack"
   },
   {
     "nombre": "T-17 LAVIT FANTASY OF LOVE",
@@ -2925,54 +2043,6 @@
     "nombre": "W-057 CREMA LA VIDA ES BELLA 250 ML",
     "precio": "$2.800",
     "link": "https://parfums.cl/w-057-w-057-crema-la-vida-es-bella-250-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-106 A.SHAVE POLO BLUE 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-106-w-106-ashave-polo-blue-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-114 A.SHAVE 212 FOR MEN 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-114-w-114-ashave-212-for-men-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-118 A.SHAVE 212 SAUVAGE 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-118-w-118-ashave-212-sauvage-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-122 A.SHAVE ACQUA D.GIO 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-122-w-122-ashave-acqua-dgio-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-124 A.SHAVE BOSS 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-124-w-124-ashave-boss-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-127 A.SHAVE XS BLACK MEN 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-127-w-127-ashave-xs-black-men-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-134 A.SHAVE ONE MILLION 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-134-w-134-ashave-one-million-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-136 A.SHAVE INVICTUS 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-136-w-136-ashave-invictus-100-ml",
     "categoria": "cremas-y-jabones"
   },
   {
