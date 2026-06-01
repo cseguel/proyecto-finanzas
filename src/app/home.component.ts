@@ -3,6 +3,7 @@ import { FinanzasService, EntradaFinanciera } from './finanzas.service';
 import { Firestore, collection, collectionData, doc, onSnapshot, Unsubscribe } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 import { Evento } from './eventos.component';
+import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 
 export interface HomeSection {
   id: string;
@@ -34,6 +35,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   totalCompartidos = 0;
   cobrosRecibidosPendientes = 0;
 
+  // Estado de carga
+  loading = true;
+
   // Widget eventos
   proximoEvento: Evento | null = null;
 
@@ -44,6 +48,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   // Personalización del inicio
   homeCustomizeOpen = false;
   private visibleSections = new Set<string>();
+  sectionsOrder: string[] = [];
 
   private subs = new Subscription();
   private gpsUnsub: Unsubscribe | null = null;
@@ -80,6 +85,7 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.cobrosRecibidosPendientes = entradas
           .filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === perfil && e.estado === 'Pendiente')
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        this.loading = false;
       })
     );
 
@@ -130,7 +136,27 @@ export class HomeComponent implements OnInit, OnDestroy {
   get activeProfile(): string { return this.finanzasService.getActiveProfile(); }
 
   get homeSections(): HomeSection[] {
-    return HOME_SECTIONS.filter(s => !s.kathaOnly || this.esKatherine);
+    const filtered = HOME_SECTIONS.filter(s => !s.kathaOnly || this.esKatherine);
+    if (this.sectionsOrder.length > 0) {
+      return [...filtered].sort((a, b) => {
+        const ai = this.sectionsOrder.indexOf(a.id);
+        const bi = this.sectionsOrder.indexOf(b.id);
+        return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+      });
+    }
+    return filtered;
+  }
+
+  dropSection(event: CdkDragDrop<HomeSection[]>): void {
+    const arr = [...this.homeSections.map(s => s.id)];
+    moveItemInArray(arr, event.previousIndex, event.currentIndex);
+    this.sectionsOrder = arr;
+    this.saveSectionsOrder();
+  }
+
+  private saveSectionsOrder(): void {
+    const profile = this.finanzasService.getActiveProfile();
+    localStorage.setItem(`homeSectionsOrder-${profile}`, JSON.stringify(this.sectionsOrder));
   }
 
   isSectionVisible(id: string): boolean {
@@ -154,15 +180,19 @@ export class HomeComponent implements OnInit, OnDestroy {
         const arr = JSON.parse(saved);
         if (Array.isArray(arr)) {
           this.visibleSections = new Set<string>(arr);
-          return;
         }
       } catch {}
+    } else {
+      // Defaults
+      const defaults = profile === 'Katherine San Cristobal'
+        ? ['widgets', 'finanzas', 'recordatorios', 'perfumes', 'bienestar', 'seguros']
+        : ['widgets', 'finanzas', 'recordatorios', 'bienestar', 'seguros'];
+      this.visibleSections = new Set<string>(defaults);
     }
-    // Defaults
-    const defaults = profile === 'Katherine San Cristobal'
-      ? ['widgets', 'finanzas', 'recordatorios', 'perfumes', 'bienestar', 'seguros']
-      : ['widgets', 'finanzas', 'recordatorios', 'bienestar', 'seguros'];
-    this.visibleSections = new Set<string>(defaults);
+    const savedOrder = localStorage.getItem(`homeSectionsOrder-${profile}`);
+    if (savedOrder) {
+      try { this.sectionsOrder = JSON.parse(savedOrder); } catch {}
+    }
   }
 
   private saveHomeSections(): void {

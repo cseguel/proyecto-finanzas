@@ -217,6 +217,14 @@ export class FinanzasService {
     }
   }
 
+  getDefaultEntriesForProfile(profile: string): Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] {
+    if (profile === 'Carlos Seguel') {
+      return [...DEFAULT_ENTRIES_CARLOS, ...DEFAULT_ENTRIES_COMPARTIDOS_CARLOS];
+    } else {
+      return [...DEFAULT_ENTRIES_KATHY, ...DEFAULT_ENTRIES_COMPARTIDOS_KATHY];
+    }
+  }
+
   async getEntradasMes(mes: number, anio: number): Promise<EntradaFinanciera[]> {
     const ref = collection(this.firestore, 'entradas');
     const q = query(ref, where('mes', '==', mes), where('anio', '==', anio));

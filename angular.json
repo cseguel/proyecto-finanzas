@@ -21,6 +21,8 @@
             "assets": [
               "src/assets",
               { "glob": "firebase-messaging-sw.js", "input": "src", "output": "/" },
+              { "glob": "nuestrapp-sw.js", "input": "src", "output": "/" },
+              { "glob": "manifest.webmanifest", "input": "src", "output": "/" },
               { "glob": "pdf.worker.min.js", "input": "node_modules/pdfjs-dist/build", "output": "/assets" }
             ],
             "styles": [

@@ -146,44 +146,69 @@
 
     <!-- Historial últimos 6 meses -->
     <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
-      <h3 class="mb-4 text-sm font-bold text-white">Últimos 6 meses</h3>
+      <h3 class="mb-4 text-sm font-bold text-white">Tendencia últimos 6 meses</h3>
 
       <div *ngIf="cargandoHistorial" class="flex justify-center py-6">
         <div class="h-6 w-6 animate-spin rounded-full border-2 border-slate-600 border-t-brand-600"></div>
       </div>
 
-      <div *ngIf="!cargandoHistorial">
-        <!-- Barras -->
-        <div class="flex items-end justify-between gap-1 h-28 mb-2">
-          <div *ngFor="let m of historial" class="flex flex-1 flex-col items-center gap-1">
-            <div class="relative flex w-full items-end justify-center gap-0.5 h-24">
-              <!-- Barra gastos -->
-              <div class="w-2/5 rounded-t-sm bg-rose-400 transition-all duration-500"
-                [style.height]="m.barHeight + '%'"
-                [title]="m.gastos | currency:'CLP':'$':'1.0-0':'es-CL'">
-              </div>
-              <!-- Barra ingresos -->
-              <div class="w-2/5 rounded-t-sm bg-emerald-400 transition-all duration-500"
-                [style.height]="m.barHeightIng + '%'"
-                [title]="m.ingresos | currency:'CLP':'$':'1.0-0':'es-CL'">
-              </div>
+      <!-- Gráfico Chart.js de línea -->
+      <div *ngIf="!cargandoHistorial" style="position:relative;height:180px;">
+        <canvas #balanceChart></canvas>
+      </div>
+    </div>
+
+    <!-- ── PRESUPUESTO MENSUAL ──────────────────────────────── -->
+    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-sm font-bold text-white">Presupuesto mensual</h3>
+        <button type="button" (click)="presupuestoOpen = !presupuestoOpen"
+          class="text-xs text-indigo-400 font-medium">
+          {{ presupuestoOpen ? 'Ocultar' : 'Ver / Editar' }}
+        </button>
+      </div>
+
+      <div *ngIf="presupuestoOpen">
+        <div *ngFor="let item of presupuestoItems" class="mb-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs font-medium text-slate-300">{{ item.categoria }}</span>
+            <span *ngIf="presupuestoEditing !== item.categoria"
+              class="text-xs text-slate-400 cursor-pointer"
+              (click)="startEditPresupuesto(item.categoria)">
+              {{ item.limite > 0 ? (item.gasto | currency:'CLP':'$':'1.0-0':'es-CL') + ' / ' + (item.limite | currency:'CLP':'$':'1.0-0':'es-CL') : 'Sin límite — click para agregar' }}
+            </span>
+            <span *ngIf="presupuestoEditing === item.categoria" class="flex items-center gap-1">
+              <input type="number" [(ngModel)]="presupuestoEditValue" class="w-24 text-xs rounded-lg bg-slate-700 border border-slate-600 text-white px-2 py-1" />
+              <button type="button" (click)="confirmEditPresupuesto()" class="text-xs text-emerald-400 font-bold">✓</button>
+            </span>
+          </div>
+          <div *ngIf="item.limite > 0" class="h-1.5 rounded-full bg-slate-700 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500"
+              [style.width]="item.porcentaje + '%'"
+              [style.background-color]="item.porcentaje >= 90 ? '#f43f5e' : item.color">
             </div>
-            <span class="text-xs text-slate-400">{{ m.label }}</span>
-          </div>
-        </div>
-        <!-- Referencias -->
-        <div class="flex gap-4 justify-end">
-          <div class="flex items-center gap-1.5">
-            <span class="h-2 w-3 rounded-sm bg-rose-400"></span>
-            <span class="text-xs text-slate-500">Gastos</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span class="h-2 w-3 rounded-sm bg-emerald-400"></span>
-            <span class="text-xs text-slate-500">Ingresos</span>
           </div>
         </div>
       </div>
+
+      <!-- Resumen compacto si está cerrado -->
+      <div *ngIf="!presupuestoOpen" class="grid grid-cols-3 gap-2">
+        <div *ngFor="let item of presupuestoItems.slice(0,6)" class="text-center" [style.display]="item.limite > 0 ? 'block' : 'none'">
+          <div class="text-xs text-slate-400 truncate">{{ item.categoria }}</div>
+          <div class="h-1 rounded-full bg-slate-700 mt-1 overflow-hidden">
+            <div class="h-full rounded-full" [style.width]="item.porcentaje + '%'" [style.background-color]="item.color"></div>
+          </div>
+          <div class="text-xs mt-0.5" [class.text-rose-400]="item.porcentaje >= 90" [class.text-slate-500]="item.porcentaje < 90">{{ item.porcentaje }}%</div>
+        </div>
+      </div>
     </div>
+
+    <!-- Botón exportar PDF -->
+    <button type="button" (click)="exportarPDF()"
+      class="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-bold text-sm py-3.5 rounded-2xl transition">
+      <span class="material-symbols-rounded">picture_as_pdf</span>
+      Exportar resumen a PDF
+    </button>
 
     </ng-container><!-- fin !cargando -->
   </section>

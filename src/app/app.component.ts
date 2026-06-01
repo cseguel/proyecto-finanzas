@@ -1,10 +1,11 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
 import { Firestore, collection, collectionData, query, where, doc, writeBatch } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
+import { routeAnimations } from './route-animations';
 
 export interface NavItem {
   id: string;
@@ -26,6 +27,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
+  { id: 'metas',      label: 'Metas',          icon: 'flag',              route: '/metas',      activeRoutes: ['/metas'] },
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
 
@@ -37,6 +39,7 @@ const WARNING_BEFORE_MS     =  1 * 60 * 1000; // aviso 1 min antes
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
+  animations: [routeAnimations],
 })
 export class AppComponent implements OnInit, OnDestroy {
   menuOpen = false;
@@ -47,6 +50,8 @@ export class AppComponent implements OnInit, OnDestroy {
   notifPanelOpen = false;
   customPhotoUrl = '';
   darkMode = false;
+  private _systemDarkQuery: MediaQueryList | null = null;
+  private _systemDarkListener: ((e: MediaQueryListEvent) => void) | null = null;
 
   // Nav personalizable
   navTabs: string[] = ['home', 'finanzas', 'eventos'];
@@ -90,9 +95,24 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // Default: dark mode (para usuarios existentes). Solo light si fue explícitamente guardado como 'false'
-    this.darkMode = localStorage.getItem('finanzas-dark-mode') !== 'false';
+    // Respetar preferencia guardada; si no hay, usar preferencia del sistema
+    const saved = localStorage.getItem('finanzas-dark-mode');
+    if (saved !== null) {
+      this.darkMode = saved !== 'false';
+    } else {
+      this.darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
     this.applyDarkMode();
+
+    // Escuchar cambios de tema del sistema (si no hay preferencia manual)
+    this._systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    this._systemDarkListener = (e: MediaQueryListEvent) => {
+      if (localStorage.getItem('finanzas-dark-mode') === null) {
+        this.darkMode = e.matches;
+        this.applyDarkMode();
+      }
+    };
+    this._systemDarkQuery.addEventListener('change', this._systemDarkListener);
 
     this.authService.loggedIn$.subscribe(loggedIn => {
       if (loggedIn) {
@@ -127,6 +147,9 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.detenerTimerInactividad();
     if (this.notifSub) this.notifSub.unsubscribe();
+    if (this._systemDarkQuery && this._systemDarkListener) {
+      this._systemDarkQuery.removeEventListener('change', this._systemDarkListener);
+    }
   }
 
   // ─── Inactividad ──────────────────────────────────────────────────────
@@ -189,7 +212,14 @@ export class AppComponent implements OnInit, OnDestroy {
 
   toggleDarkMode(): void {
     this.darkMode = !this.darkMode;
+    // Guardar preferencia manual; null significaría "seguir al sistema"
     localStorage.setItem('finanzas-dark-mode', String(this.darkMode));
+    this.applyDarkMode();
+  }
+
+  resetDarkModeToSystem(): void {
+    localStorage.removeItem('finanzas-dark-mode');
+    this.darkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
     this.applyDarkMode();
   }
 
@@ -310,6 +340,10 @@ export class AppComponent implements OnInit, OnDestroy {
   saveNavTabs(): void {
     const profile = this.finanzasService.getActiveProfile();
     localStorage.setItem(`navTabs-${profile}`, JSON.stringify(this.navTabs));
+  }
+
+  getRouteState(outlet: RouterOutlet): string {
+    return outlet?.activatedRouteData?.['animation'] ?? outlet?.activatedRoute?.snapshot?.url?.[0]?.path ?? 'page';
   }
 
   openCustomizeNav(): void {

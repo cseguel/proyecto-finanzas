@@ -24,6 +24,14 @@
   <!-- Grid de tarjetas -->
   <div class="px-4 mt-4 pb-10 space-y-3">
 
+    <!-- ══ SKELETON LOADERS (mientras carga) ══════════════════ -->
+    <ng-container *ngIf="loading">
+      <div class="skeleton-card skeleton-balance"></div>
+    </ng-container>
+
+    <!-- Balance del mes (solo cuando ya cargó) -->
+    <ng-container *ngIf="!loading">
+
     <!-- ══ WIDGET RESUMEN ══════════════════════════════════════ -->
 
     <!-- Balance del mes -->
@@ -67,6 +75,7 @@
         </div>
       </div>
     </div>
+    </ng-container><!-- /!loading balance -->
   </div>
 
   <!-- ── WIDGETS (Evento + GPS) ────────────────────────────── -->
@@ -271,9 +280,13 @@
       </button>
     </div>
 
-    <!-- Lista de secciones con toggle -->
-    <div class="hc-list">
-      <div *ngFor="let section of homeSections; let last = last" class="hc-item">
+    <!-- Lista de secciones con toggle + drag & drop -->
+    <div class="hc-list" cdkDropList (cdkDropListDropped)="dropSection($event)">
+      <div *ngFor="let section of homeSections; let last = last"
+        class="hc-item" cdkDrag cdkDragLockAxis="y">
+        <span class="hc-drag-handle" cdkDragHandle>
+          <span class="material-symbols-rounded" style="font-size:18px;color:#4a5168">drag_indicator</span>
+        </span>
         <span class="hc-icon">
           <span class="material-symbols-rounded ms-filled" style="font-size:20px">{{ section.icon }}</span>
         </span>

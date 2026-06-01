@@ -126,8 +126,8 @@
     </div>
   </header>
 
-  <main class="app-main">
-    <router-outlet></router-outlet>
+  <main class="app-main" style="position:relative;overflow:hidden;">
+    <router-outlet #outlet="outlet"></router-outlet>
   </main>
 
   <!-- ── BARRA DE NAVEGACION INFERIOR ────────────────────── -->

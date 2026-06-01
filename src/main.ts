@@ -9,4 +9,10 @@ if (environment.production) {
 
 platformBrowserDynamic()
   .bootstrapModule(AppModule)
+  .then(() => {
+    // Registrar service worker PWA en producción
+    if ('serviceWorker' in navigator && environment.production) {
+      navigator.serviceWorker.register('/nuestrapp-sw.js').catch(() => {});
+    }
+  })
   .catch((err) => console.error(err));

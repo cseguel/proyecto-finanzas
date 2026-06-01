@@ -2,7 +2,62 @@
 //  HOME COMPONENT — Diseño Premium 2026
 // ══════════════════════════════════════════════════════════
 
-// ─── CONTENEDOR PRINCIPAL ─────────────────────────────────
+// ─── SKELETON LOADERS ─────────────────────────────────────
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+%skeleton-base {
+  background: linear-gradient(90deg, #1e2035 25%, #2a2d4a 50%, #1e2035 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 16px;
+}
+
+.skeleton-card {
+  @extend %skeleton-base;
+}
+
+.skeleton-balance {
+  height: 160px;
+  width: 100%;
+}
+
+.skeleton-widget-row {
+  display: flex;
+  gap: 12px;
+  background: transparent;
+  animation: none;
+
+  .skeleton-widget {
+    @extend %skeleton-base;
+    flex: 1;
+    height: 96px;
+  }
+}
+
+.skeleton-nav-row {
+  display: flex;
+  gap: 12px;
+  background: transparent;
+  animation: none;
+
+  .skeleton-nav {
+    @extend %skeleton-base;
+    flex: 1;
+    height: 72px;
+  }
+}
+
+:host-context(.dark) .skeleton-card,
+:host-context(.dark) .skeleton-widget,
+:host-context(.dark) .skeleton-nav {
+  background: linear-gradient(90deg, #111225 25%, #1e2040 50%, #111225 75%);
+  background-size: 800px 100%;
+}
+
+
 .home-container {
   min-height: 100vh;
   background: #07091a;
@@ -467,7 +522,30 @@
   gap: 14px;
   padding: 14px 0;
   position: relative;
+  cursor: default;
+
+  &.cdk-drag-preview {
+    background: #1e2035;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  &.cdk-drag-placeholder { opacity: 0; }
 }
+
+.hc-drag-handle {
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  &:active { cursor: grabbing; }
+}
+
+.cdk-drag-animating { transition: transform 150ms ease; }
+.cdk-drop-list-dragging .hc-item:not(.cdk-drag-placeholder) { transition: transform 150ms ease; }
+
+
 
 .hc-divider {
   position: absolute;

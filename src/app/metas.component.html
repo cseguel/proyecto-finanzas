@@ -1,0 +1,115 @@
+<div class="metas-container">
+
+  <!-- ── HEADER ─────────────────────────────────────────── -->
+  <header class="metas-header">
+    <div class="metas-header-content">
+      <div>
+        <h1 class="metas-title">Metas</h1>
+        <p class="metas-sub">{{ metasCompletadas }} / {{ totalMetas }} completadas</p>
+      </div>
+      <button type="button" (click)="openNew()" class="metas-add-btn">
+        <span class="material-symbols-rounded">add</span>
+        Nueva meta
+      </button>
+    </div>
+  </header>
+
+  <!-- ── LOADING ────────────────────────────────────────── -->
+  <div *ngIf="cargando" class="metas-loading">
+    <div class="spin-ring"></div>
+  </div>
+
+  <!-- ── LISTA DE METAS ─────────────────────────────────── -->
+  <section class="metas-list" *ngIf="!cargando">
+
+    <div *ngIf="metas.length === 0" class="metas-empty">
+      <span class="material-symbols-rounded" style="font-size:48px;color:#4a5168">flag</span>
+      <p>No tienes metas todavía</p>
+      <p class="metas-empty-sub">Crea una meta compartida para empezar</p>
+    </div>
+
+    <div *ngFor="let m of metas" class="meta-card" [class.meta-done]="m.completada">
+      <div class="meta-card-top">
+        <span class="meta-emoji">{{ m.emoji }}</span>
+        <div class="meta-info">
+          <h2 class="meta-titulo" [class.line-through]="m.completada">{{ m.titulo }}</h2>
+          <p class="meta-desc" *ngIf="m.descripcion">{{ m.descripcion }}</p>
+        </div>
+        <div class="meta-actions">
+          <button type="button" (click)="toggleCompletada(m)" class="meta-check-btn"
+            [class.meta-check-done]="m.completada"
+            title="{{ m.completada ? 'Marcar pendiente' : 'Marcar completada' }}">
+            <span class="material-symbols-rounded">{{ m.completada ? 'check_circle' : 'radio_button_unchecked' }}</span>
+          </button>
+          <button type="button" (click)="openEdit(m)" class="meta-icon-btn">
+            <span class="material-symbols-rounded">edit</span>
+          </button>
+          <button type="button" (click)="confirmDelete(m)" class="meta-icon-btn meta-del-btn">
+            <span class="material-symbols-rounded">delete</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div *ngIf="m.meta > 0" class="meta-progress-section">
+        <div class="meta-progress-labels">
+          <span>{{ m.actual | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+          <span class="meta-progress-pct">{{ porcentaje(m) }}%</span>
+          <span>{{ m.meta | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+        </div>
+        <div class="meta-progress-bar">
+          <div class="meta-progress-fill" [style.width]="porcentaje(m) + '%'"
+            [class.meta-fill-done]="m.completada || porcentaje(m) >= 100"></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ── MODAL CREAR / EDITAR ────────────────────────────── -->
+<div *ngIf="showModal" class="meta-modal-backdrop" (click)="showModal = false">
+  <div class="meta-modal" (click)="$event.stopPropagation()">
+    <h2 class="meta-modal-title">{{ editingId ? 'Editar meta' : 'Nueva meta' }}</h2>
+
+    <div class="meta-modal-field">
+      <label>Emoji</label>
+      <input type="text" [(ngModel)]="form.emoji" maxlength="2" class="meta-input meta-input-emoji" />
+    </div>
+    <div class="meta-modal-field">
+      <label>Título</label>
+      <input type="text" [(ngModel)]="form.titulo" placeholder="Ej: Vacaciones Europa" class="meta-input" />
+    </div>
+    <div class="meta-modal-field">
+      <label>Descripción (opcional)</label>
+      <textarea [(ngModel)]="form.descripcion" rows="2" class="meta-input"></textarea>
+    </div>
+    <div class="meta-modal-row">
+      <div class="meta-modal-field">
+        <label>Meta ($)</label>
+        <input type="number" [(ngModel)]="form.meta" class="meta-input" />
+      </div>
+      <div class="meta-modal-field">
+        <label>Ahorrado ($)</label>
+        <input type="number" [(ngModel)]="form.actual" class="meta-input" />
+      </div>
+    </div>
+
+    <div class="meta-modal-actions">
+      <button type="button" (click)="showModal = false" class="meta-btn-cancel">Cancelar</button>
+      <button type="button" (click)="save()" class="meta-btn-save">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL ELIMINAR ──────────────────────────────────── -->
+<div *ngIf="showDeleteModal" class="meta-modal-backdrop" (click)="showDeleteModal = false">
+  <div class="meta-modal" (click)="$event.stopPropagation()">
+    <h2 class="meta-modal-title">¿Eliminar meta?</h2>
+    <p class="meta-delete-msg">"{{ deleteTarget?.titulo }}" será eliminada permanentemente.</p>
+    <div class="meta-modal-actions">
+      <button type="button" (click)="showDeleteModal = false" class="meta-btn-cancel">Cancelar</button>
+      <button type="button" (click)="doDelete()" class="meta-btn-danger">Eliminar</button>
+    </div>
+  </div>
+</div>
