@@ -29,6 +29,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
   { id: 'metas',      label: 'Metas',          icon: 'flag',              route: '/metas',      activeRoutes: ['/metas'] },
+  { id: 'casanueva',  label: 'Nuevo Hogar',    icon: 'home',              route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
 
@@ -60,7 +61,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private visibilityChangeHandler: () => void = () => {};
 
   // Nav personalizable
-  navTabs: string[] = ['home', 'finanzas', 'eventos'];
+  navTabs: string[] = ['home', 'finanzas', 'eventos', 'salud'];
   customizeNavOpen = false;
   editingSlot = 0;
 
@@ -365,7 +366,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === 3) {
+        if (Array.isArray(parsed) && parsed.length === 4) {
           this.navTabs = parsed;
           return;
         }
@@ -373,8 +374,8 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     // Defaults por perfil
     this.navTabs = profile === 'Katherine San Cristobal'
-      ? ['home', 'perfumes', 'eventos']
-      : ['home', 'finanzas', 'eventos'];
+      ? ['home', 'perfumes', 'eventos', 'metas']
+      : ['home', 'finanzas', 'eventos', 'salud'];
   }
 
   saveNavTabs(): void {
@@ -397,7 +398,7 @@ export class AppComponent implements OnInit, OnDestroy {
     newTabs[this.editingSlot] = id;
     this.navTabs = newTabs;
     this.saveNavTabs();
-    if (this.editingSlot < 2) this.editingSlot++;
+    if (this.editingSlot < 3) this.editingSlot++;
   }
 
   logout(): void {

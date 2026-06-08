@@ -78,202 +78,183 @@
     </ng-container><!-- /!loading balance -->
   </div>
 
-  <!-- ── WIDGETS (Evento + GPS) ────────────────────────────── -->
-  <div class="content-pad" *ngIf="isSectionVisible('widgets')">
-    <div class="widgets-grid">
+  <!-- ── SECCIONES DINÁMICAS (orden controlado por drag & drop) ── -->
+  <ng-container *ngFor="let section of homeSectionsVisible">
+    <ng-container [ngSwitch]="section.id">
 
-      <!-- Próximo evento -->
-      <a routerLink="/eventos" class="widget-card">
-        <div class="wcard-top">
-          <span class="wcard-icon ev-icon"><span class="material-symbols-rounded">calendar_month</span></span>
-          <p class="wcard-title">Próximo evento</p>
+      <!-- WIDGETS -->
+      <div class="content-pad" *ngSwitchCase="'widgets'">
+        <div class="widgets-grid">
+          <a routerLink="/eventos" class="widget-card">
+            <div class="wcard-top">
+              <span class="wcard-icon ev-icon"><span class="material-symbols-rounded">calendar_month</span></span>
+              <p class="wcard-title">Próximo evento</p>
+            </div>
+            <ng-container *ngIf="proximoEvento; else sinEvento">
+              <p class="wcard-body">{{ proximoEvento.titulo }}</p>
+              <span class="ev-badge"
+                [class.badge-today]="diasHasta(proximoEvento.fechaInicio) === 0"
+                [class.badge-soon]="diasHasta(proximoEvento.fechaInicio) > 0 && diasHasta(proximoEvento.fechaInicio) <= 7"
+                [class.badge-far]="diasHasta(proximoEvento.fechaInicio) > 7">
+                {{ diasHasta(proximoEvento.fechaInicio) === 0 ? '¡Hoy!' :
+                   diasHasta(proximoEvento.fechaInicio) === 1 ? 'Mañana' :
+                   'En ' + diasHasta(proximoEvento.fechaInicio) + ' días' }}
+              </span>
+            </ng-container>
+            <ng-template #sinEvento>
+              <p class="wcard-empty">Sin próximos eventos</p>
+            </ng-template>
+          </a>
+          <a routerLink="/gps" class="widget-card">
+            <div class="wcard-top">
+              <span class="wcard-icon gps-icon"><span class="material-symbols-rounded">favorite</span></span>
+              <p class="wcard-title">{{ nombrePareja }}</p>
+            </div>
+            <div class="gps-status">
+              <span class="gps-dot" [class.online]="parejaCompartiendo" [class.offline]="!parejaCompartiendo"></span>
+              <p class="gps-text" [class.online-text]="parejaCompartiendo" [class.offline-text]="!parejaCompartiendo">
+                {{ parejaCompartiendo ? 'Activo ahora' : 'Sin señal' }}
+              </p>
+            </div>
+            <p class="wcard-empty">{{ parejaCompartiendo ? 'Toca para ver mapa' : 'No comparte ubicación' }}</p>
+          </a>
         </div>
-        <ng-container *ngIf="proximoEvento; else sinEvento">
-          <p class="wcard-body">{{ proximoEvento.titulo }}</p>
-          <span class="ev-badge"
-            [class.badge-today]="diasHasta(proximoEvento.fechaInicio) === 0"
-            [class.badge-soon]="diasHasta(proximoEvento.fechaInicio) > 0 && diasHasta(proximoEvento.fechaInicio) <= 7"
-            [class.badge-far]="diasHasta(proximoEvento.fechaInicio) > 7">
-            {{ diasHasta(proximoEvento.fechaInicio) === 0 ? '¡Hoy!' :
-               diasHasta(proximoEvento.fechaInicio) === 1 ? 'Mañana' :
-               'En ' + diasHasta(proximoEvento.fechaInicio) + ' días' }}
-          </span>
-        </ng-container>
-        <ng-template #sinEvento>
-          <p class="wcard-empty">Sin próximos eventos</p>
-        </ng-template>
-      </a>
-
-      <!-- GPS pareja -->
-      <a routerLink="/gps" class="widget-card">
-        <div class="wcard-top">
-          <span class="wcard-icon gps-icon"><span class="material-symbols-rounded">favorite</span></span>
-          <p class="wcard-title">{{ nombrePareja }}</p>
-        </div>
-        <div class="gps-status">
-          <span class="gps-dot" [class.online]="parejaCompartiendo" [class.offline]="!parejaCompartiendo"></span>
-          <p class="gps-text" [class.online-text]="parejaCompartiendo" [class.offline-text]="!parejaCompartiendo">
-            {{ parejaCompartiendo ? 'Activo ahora' : 'Sin señal' }}
-          </p>
-        </div>
-        <p class="wcard-empty">{{ parejaCompartiendo ? 'Toca para ver mapa' : 'No comparte ubicación' }}</p>
-      </a>
-
-    </div>
-  </div>
-
-  <!-- ── FINANZAS ──────────────────────────────────────────── -->
-  <div class="content-pad" *ngIf="isSectionVisible('finanzas')">
-    <p class="sec-label">Finanzas</p>
-    <div class="cards-grid">
-
-      <a routerLink="/finanzas" class="nav-card c-indigo">
-        <span class="nc-icon"><span class="material-symbols-rounded">credit_card</span></span>
-        <p class="nc-title">Mis finanzas</p>
-        <p class="nc-sub">Ingresos y gastos</p>
-      </a>
-
-      <a routerLink="/totales" class="nav-card c-sky">
-        <span class="nc-icon"><span class="material-symbols-rounded">bar_chart</span></span>
-        <p class="nc-title">Resumen</p>
-        <p class="nc-sub">Totales del mes</p>
-      </a>
-
-      <a routerLink="/cobranzas" class="nav-card c-emerald">
-        <span class="nc-icon"><span class="material-symbols-rounded">paid</span></span>
-        <p class="nc-title">Cobros</p>
-        <p class="nc-sub">Deudas y cuotas</p>
-      </a>
-
-      <a routerLink="/estado-cuenta" class="nav-card c-slate">
-        <span class="nc-icon"><span class="material-symbols-rounded">receipt_long</span></span>
-        <p class="nc-title">Estados</p>
-        <p class="nc-sub">Revisión de PDFs</p>
-      </a>
-
-    </div>
-  </div>
-
-  <!-- ── RECORDATORIOS ────────────────────────────────────── -->
-  <div class="content-pad" *ngIf="isSectionVisible('recordatorios')">
-    <p class="sec-label">Recordatorios</p>
-    <div class="cards-grid">
-
-      <a routerLink="/eventos" class="nav-card c-amber">
-        <span class="nc-icon"><span class="material-symbols-rounded">calendar_month</span></span>
-        <p class="nc-title">Eventos</p>
-        <p class="nc-sub">Próximas fechas</p>
-      </a>
-
-      <a routerLink="/cumpleanos" class="nav-card c-pink">
-        <span class="nc-icon"><span class="material-symbols-rounded">cake</span></span>
-        <p class="nc-title">Cumpleaños</p>
-        <p class="nc-sub">No te olvides</p>
-      </a>
-
-    </div>
-
-    <a routerLink="/notas" class="wide-card c-yellow" style="margin-top:12px">
-      <span class="nc-icon"><span class="material-symbols-rounded">sticky_note_2</span></span>
-      <div class="flex-1">
-        <p class="nc-title">Notas</p>
-        <p class="nc-sub">Listas, apuntes y pendientes</p>
       </div>
-      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
-    </a>
 
-  </div>
-
-  <!-- ── PERFUMES (solo Katherine) ───────────────────────── -->
-  <ng-container *ngIf="esKatherine && isSectionVisible('perfumes')">
-    <div class="content-pad">
-      <p class="sec-label">✨ Perfumes</p>
-      <div class="cards-grid">
-
-        <a routerLink="/perfumes" class="nav-card c-violet">
-          <span class="nc-icon"><span class="material-symbols-rounded">local_florist</span></span>
-          <p class="nc-title">Mi colección</p>
-          <p class="nc-sub">Catálogo</p>
-        </a>
-
-        <a routerLink="/perfumes/pedidos" class="nav-card c-purple">
-          <span class="nc-icon"><span class="material-symbols-rounded">shopping_cart</span></span>
-          <p class="nc-title">Pedidos</p>
-          <p class="nc-sub">Ingresar pedido</p>
-        </a>
-
-        <a routerLink="/perfumes/totales" class="nav-card c-fuchsia">
-          <span class="nc-icon"><span class="material-symbols-rounded">payments</span></span>
-          <p class="nc-title">Resumen</p>
-          <p class="nc-sub">Resumen pedidos</p>
-        </a>
-
-        <a routerLink="/perfumes/buscar" class="nav-card c-rose">
-          <span class="nc-icon"><span class="material-symbols-rounded">search</span></span>
-          <p class="nc-title">Buscar</p>
-          <p class="nc-sub">Buscar perfume</p>
-        </a>
-
+      <!-- FINANZAS -->
+      <div class="content-pad" *ngSwitchCase="'finanzas'">
+        <p class="sec-label">Finanzas</p>
+        <div class="cards-grid">
+          <a routerLink="/finanzas" class="nav-card c-indigo">
+            <span class="nc-icon"><span class="material-symbols-rounded">credit_card</span></span>
+            <p class="nc-title">Mis finanzas</p>
+            <p class="nc-sub">Ingresos y gastos</p>
+          </a>
+          <a routerLink="/totales" class="nav-card c-sky">
+            <span class="nc-icon"><span class="material-symbols-rounded">bar_chart</span></span>
+            <p class="nc-title">Resumen</p>
+            <p class="nc-sub">Totales del mes</p>
+          </a>
+          <a routerLink="/cobranzas" class="nav-card c-emerald">
+            <span class="nc-icon"><span class="material-symbols-rounded">paid</span></span>
+            <p class="nc-title">Cobros</p>
+            <p class="nc-sub">Deudas y cuotas</p>
+          </a>
+          <a routerLink="/estado-cuenta" class="nav-card c-slate">
+            <span class="nc-icon"><span class="material-symbols-rounded">receipt_long</span></span>
+            <p class="nc-title">Estados</p>
+            <p class="nc-sub">Revisión de PDFs</p>
+          </a>
+        </div>
       </div>
-    </div>
+
+      <!-- RECORDATORIOS -->
+      <div class="content-pad" *ngSwitchCase="'recordatorios'">
+        <p class="sec-label">Recordatorios</p>
+        <div class="cards-grid">
+          <a routerLink="/eventos" class="nav-card c-amber">
+            <span class="nc-icon"><span class="material-symbols-rounded">calendar_month</span></span>
+            <p class="nc-title">Eventos</p>
+            <p class="nc-sub">Próximas fechas</p>
+          </a>
+          <a routerLink="/cumpleanos" class="nav-card c-pink">
+            <span class="nc-icon"><span class="material-symbols-rounded">cake</span></span>
+            <p class="nc-title">Cumpleaños</p>
+            <p class="nc-sub">No te olvides</p>
+          </a>
+        </div>
+        <a routerLink="/notas" class="wide-card c-yellow" style="margin-top:12px">
+          <span class="nc-icon"><span class="material-symbols-rounded">sticky_note_2</span></span>
+          <div class="flex-1">
+            <p class="nc-title">Notas</p>
+            <p class="nc-sub">Listas, apuntes y pendientes</p>
+          </div>
+          <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+        </a>
+      </div>
+
+      <!-- PERFUMES (solo Katherine) -->
+      <ng-container *ngSwitchCase="'perfumes'">
+        <div class="content-pad" *ngIf="esKatherine">
+          <p class="sec-label">✨ Perfumes</p>
+          <div class="cards-grid">
+            <a routerLink="/perfumes" class="nav-card c-violet">
+              <span class="nc-icon"><span class="material-symbols-rounded">local_florist</span></span>
+              <p class="nc-title">Mi colección</p>
+              <p class="nc-sub">Catálogo</p>
+            </a>
+            <a routerLink="/perfumes/pedidos" class="nav-card c-purple">
+              <span class="nc-icon"><span class="material-symbols-rounded">shopping_cart</span></span>
+              <p class="nc-title">Pedidos</p>
+              <p class="nc-sub">Ingresar pedido</p>
+            </a>
+            <a routerLink="/perfumes/totales" class="nav-card c-fuchsia">
+              <span class="nc-icon"><span class="material-symbols-rounded">payments</span></span>
+              <p class="nc-title">Resumen</p>
+              <p class="nc-sub">Resumen pedidos</p>
+            </a>
+            <a routerLink="/perfumes/buscar" class="nav-card c-rose">
+              <span class="nc-icon"><span class="material-symbols-rounded">search</span></span>
+              <p class="nc-title">Buscar</p>
+              <p class="nc-sub">Buscar perfume</p>
+            </a>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- BIENESTAR -->
+      <div class="content-pad" *ngSwitchCase="'bienestar'">
+        <p class="sec-label">Bienestar</p>
+        <a routerLink="/salud" class="wide-card c-teal" style="margin-bottom:12px">
+          <span class="nc-icon"><span class="material-symbols-rounded">health_and_safety</span></span>
+          <div class="flex-1">
+            <p class="nc-title">Plan de salud</p>
+            <p class="nc-sub">Urgencias, clínicas y coberturas</p>
+          </div>
+          <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+        </a>
+        <a routerLink="/gps" class="wide-card c-green">
+          <span class="nc-icon"><span class="material-symbols-rounded">location_on</span></span>
+          <div class="flex-1">
+            <p class="nc-title">GPS</p>
+            <p class="nc-sub">Ubicación en tiempo real</p>
+          </div>
+          <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+        </a>
+      </div>
+
+      <!-- NUEVO HOGAR -->
+      <div class="content-pad" *ngSwitchCase="'casanueva'">
+        <p class="sec-label">🏠 Nuevo Hogar</p>
+        <a routerLink="/casa-nueva" class="wide-card c-amber">
+          <span class="nc-icon"><span class="material-symbols-rounded">home</span></span>
+          <div class="flex-1">
+            <p class="nc-title">Lista de compras</p>
+            <p class="nc-sub">Cosas que nos faltan para el hogar</p>
+          </div>
+          <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+        </a>
+      </div>
+
+      <!-- SEGUROS -->
+      <div class="content-pad" style="padding-bottom: 24px" *ngSwitchCase="'seguros'">
+        <p class="sec-label">Seguros</p>
+        <div class="cards-grid">
+          <a routerLink="/seguros" [queryParams]="{tab: 'salud'}" class="nav-card c-cyan">
+            <span class="nc-icon"><span class="material-symbols-rounded">medical_information</span></span>
+            <p class="nc-title">Seguro Salud</p>
+            <p class="nc-sub">MetLife Catastrófico</p>
+          </a>
+          <a routerLink="/seguros" [queryParams]="{tab: 'auto'}" class="nav-card c-blue">
+            <span class="nc-icon"><span class="material-symbols-rounded">directions_car</span></span>
+            <p class="nc-title">Seguro Auto</p>
+            <p class="nc-sub">SURA · JAC JS4</p>
+          </a>
+        </div>
+      </div>
+
+    </ng-container>
   </ng-container>
-
-  <!-- ── BIENESTAR ─────────────────────────────────────────── -->
-  <div class="content-pad" *ngIf="isSectionVisible('bienestar')">
-    <p class="sec-label">Bienestar</p>
-
-    <a routerLink="/salud" class="wide-card c-teal" style="margin-bottom:12px">
-      <span class="nc-icon"><span class="material-symbols-rounded">health_and_safety</span></span>
-      <div class="flex-1">
-        <p class="nc-title">Plan de salud</p>
-        <p class="nc-sub">Urgencias, clínicas y coberturas</p>
-      </div>
-      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
-    </a>
-
-    <a routerLink="/gps" class="wide-card c-green">
-      <span class="nc-icon"><span class="material-symbols-rounded">location_on</span></span>
-      <div class="flex-1">
-        <p class="nc-title">GPS</p>
-        <p class="nc-sub">Ubicación en tiempo real</p>
-      </div>
-      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
-    </a>
-
-  </div>
-
-  <!-- ── NUEVO HOGAR ─────────────────────────────────────────── -->
-  <div class="content-pad" *ngIf="isSectionVisible('casanueva')">
-    <p class="sec-label">🏠 Nuevo Hogar</p>
-    <a routerLink="/casa-nueva" class="wide-card c-amber">
-      <span class="nc-icon"><span class="material-symbols-rounded">home</span></span>
-      <div class="flex-1">
-        <p class="nc-title">Lista de compras</p>
-        <p class="nc-sub">Cosas que nos faltan para el hogar</p>
-      </div>
-      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
-    </a>
-  </div>
-
-  <!-- ── SEGUROS ───────────────────────────────────────────── -->
-  <div class="content-pad" style="padding-bottom: 24px" *ngIf="isSectionVisible('seguros')">
-    <p class="sec-label">Seguros</p>
-    <div class="cards-grid">
-
-      <a routerLink="/seguros" [queryParams]="{tab: 'salud'}" class="nav-card c-cyan">
-        <span class="nc-icon"><span class="material-symbols-rounded">medical_information</span></span>
-        <p class="nc-title">Seguro Salud</p>
-        <p class="nc-sub">MetLife Catastrófico</p>
-      </a>
-
-      <a routerLink="/seguros" [queryParams]="{tab: 'auto'}" class="nav-card c-blue">
-        <span class="nc-icon"><span class="material-symbols-rounded">directions_car</span></span>
-        <p class="nc-title">Seguro Auto</p>
-        <p class="nc-sub">SURA · JAC JS4</p>
-      </a>
-
-    </div>
-  </div>
 
 </div>
 

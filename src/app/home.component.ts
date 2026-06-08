@@ -148,6 +148,10 @@ export class HomeComponent implements OnInit, OnDestroy {
     return filtered;
   }
 
+  get homeSectionsVisible(): HomeSection[] {
+    return this.homeSections.filter(s => this.visibleSections.has(s.id));
+  }
+
   dropSection(event: CdkDragDrop<HomeSection[]>): void {
     const arr = [...this.homeSections.map(s => s.id)];
     moveItemInArray(arr, event.previousIndex, event.currentIndex);
