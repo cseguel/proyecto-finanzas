@@ -52,6 +52,11 @@ export class AuthService {
     return this.auth.currentUser?.email ?? null;
   }
 
+  /** Devuelve el email asociado a una clave de perfil ('carlos' | 'kathy'). */
+  getEmailForKey(key: string): string | null {
+    return KEY_TO_EMAIL[key.toLowerCase().trim()] ?? null;
+  }
+
   /** Dado un email, devuelve el nombre de perfil. */
   getPerfilDelUsuario(email: string): string | null {
     return EMAIL_TO_PROFILE[email] ?? null;

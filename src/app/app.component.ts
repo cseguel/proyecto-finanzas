@@ -157,9 +157,16 @@ export class AppComponent implements OnInit, OnDestroy {
           this.customPhotoUrl = localStorage.getItem(`finanzas-photo-${usuario}`) ?? '';
           // Escuchar notificaciones en primer plano
           this.notificationService.escucharForeground();
+          // Bloquear al iniciar sesión si tiene huella registrada,
+          // PERO no si acaba de autenticarse explícitamente en el login
+          if (this.bioService.isRegistered(usuario) && !this.bioService.justSignedIn) {
+            this.locked = true;
+          }
+          this.bioService.justSignedIn = false;
         }
       } else {
         this.customPhotoUrl = '';
+        this.locked = false;
         this.detenerTimerInactividad();
         if (this.notifSub) { this.notifSub.unsubscribe(); this.notifSub = null; }
         this.notificaciones = [];

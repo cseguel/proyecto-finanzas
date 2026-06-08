@@ -20,6 +20,7 @@ export const HOME_SECTIONS: HomeSection[] = [
   { id: 'perfumes',      label: 'Perfumes',      icon: 'local_florist',     sub: 'Colección y pedidos', kathaOnly: true },
   { id: 'bienestar',     label: 'Bienestar',     icon: 'health_and_safety', sub: 'Salud y GPS' },
   { id: 'seguros',       label: 'Seguros',       icon: 'verified_user',     sub: 'Seguro salud y auto' },
+  { id: 'casanueva',     label: 'Nuevo Hogar',   icon: 'home',              sub: 'Lista de compras para el hogar' },
 ];
 
 @Component({
@@ -179,14 +180,17 @@ export class HomeComponent implements OnInit, OnDestroy {
       try {
         const arr = JSON.parse(saved);
         if (Array.isArray(arr)) {
+          // Asegura que secciones nuevas se muestren aunque el usuario ya tenga preferencias guardadas
+          const newSections = ['casanueva'];
+          newSections.forEach(s => { if (!arr.includes(s)) arr.push(s); });
           this.visibleSections = new Set<string>(arr);
         }
       } catch {}
     } else {
       // Defaults
       const defaults = profile === 'Katherine San Cristobal'
-        ? ['widgets', 'finanzas', 'recordatorios', 'perfumes', 'bienestar', 'seguros']
-        : ['widgets', 'finanzas', 'recordatorios', 'bienestar', 'seguros'];
+        ? ['widgets', 'finanzas', 'recordatorios', 'perfumes', 'bienestar', 'seguros', 'casanueva']
+        : ['widgets', 'finanzas', 'recordatorios', 'bienestar', 'seguros', 'casanueva'];
       this.visibleSections = new Set<string>(defaults);
     }
     const savedOrder = localStorage.getItem(`homeSectionsOrder-${profile}`);

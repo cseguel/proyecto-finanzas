@@ -43,32 +43,74 @@
           class="h-20 w-20 rounded-full object-cover ring-4 ring-brand-500 mb-3 shadow-md"
           [ngClass]="selectedProfile?.key === 'kathy' ? 'object-top' : 'object-center'" />
         <h2 class="text-base font-bold text-white">{{ selectedProfile?.nombre }}</h2>
-        <p class="text-xs text-slate-400 mt-0.5">Ingresa tu contraseña</p>
+        <p class="text-xs text-slate-400 mt-0.5">
+          <ng-container *ngIf="mode === 'bio'">Verifica tu identidad</ng-container>
+          <ng-container *ngIf="mode === 'setup' && setupStep === 'password'">Configura tu acceso con huella</ng-container>
+          <ng-container *ngIf="mode === 'setup' && setupStep === 'registering'">Registrando huella...</ng-container>
+        </p>
       </div>
 
-      <!-- Formulario -->
-      <div class="flex flex-col gap-3">
-        <div>
-          <label class="text-xs font-semibold text-slate-400 mb-1 block">Contraseña</label>
+      <!-- MODO: autenticación biométrica normal -->
+      <div *ngIf="mode === 'bio'" class="flex flex-col items-center gap-4">
+        <button
+          type="button"
+          (click)="loginWithBio()"
+          [disabled]="bioChecking || loading"
+          class="w-full flex items-center justify-center gap-3 rounded-xl py-4 text-sm font-bold text-white transition active:scale-95 disabled:opacity-60"
+          style="background: linear-gradient(135deg,#7c3aed,#6366f1); box-shadow: 0 4px 20px rgba(124,58,237,0.4)">
+          <span class="material-symbols-rounded text-3xl"
+            [class.animate-spin]="bioChecking || loading">
+            {{ (bioChecking || loading) ? 'autorenew' : 'fingerprint' }}
+          </span>
+          {{ (bioChecking || loading) ? 'Verificando...' : 'Entrar con huella' }}
+        </button>
+
+        <p *ngIf="bioFailed" class="text-xs text-rose-400 font-semibold text-center flex items-center gap-1">
+          <span class="material-symbols-rounded text-sm">error</span>
+          {{ error || 'Verificación fallida. Intenta de nuevo.' }}
+        </p>
+
+        <!-- Fallback solo si falla -->
+        <button *ngIf="bioFailed" type="button" (click)="resetBio()"
+          class="text-xs text-slate-500 hover:text-slate-300 transition">
+          ¿Problemas? Restablecer acceso
+        </button>
+      </div>
+
+      <!-- MODO: primera configuración (una sola vez) -->
+      <div *ngIf="mode === 'setup'" class="flex flex-col gap-3">
+
+        <ng-container *ngIf="setupStep === 'password'">
+          <p class="text-xs text-slate-400 text-center -mt-2 mb-1">
+            Ingresa tu contraseña una sola vez para registrar tu huella.
+          </p>
           <input
             [(ngModel)]="clave"
             type="password"
             autocomplete="current-password"
+            placeholder="Contraseña"
             [disabled]="loading"
-            (keyup.enter)="login()"
+            (keyup.enter)="setupWithPassword()"
             class="w-full rounded-xl border border-slate-600 bg-slate-700 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:opacity-50" />
-        </div>
 
-        <p *ngIf="error" class="text-xs text-rose-400 font-semibold -mb-1">{{ error }}</p>
+          <p *ngIf="error" class="text-xs text-rose-400 font-semibold -mb-1">{{ error }}</p>
 
-        <button
-          type="button"
-          (click)="login()"
-          [disabled]="loading"
-          class="mt-1 w-full flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700 active:scale-95 disabled:opacity-60">
-          <span *ngIf="loading" class="animate-spin material-symbols-rounded text-base">autorenew</span>
-          {{ loading ? 'Verificando...' : 'Entrar' }}
-        </button>
+          <button
+            type="button"
+            (click)="setupWithPassword()"
+            [disabled]="loading || !clave"
+            class="mt-1 w-full flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-2.5 text-sm font-bold text-white transition hover:bg-brand-700 active:scale-95 disabled:opacity-60">
+            <span *ngIf="loading" class="animate-spin material-symbols-rounded text-base">autorenew</span>
+            {{ loading ? 'Configurando...' : 'Continuar' }}
+          </button>
+        </ng-container>
+
+        <ng-container *ngIf="setupStep === 'registering'">
+          <div class="flex flex-col items-center gap-4 py-4">
+            <span class="material-symbols-rounded text-5xl text-violet-400 animate-pulse">fingerprint</span>
+            <p class="text-sm text-slate-300 text-center">Sigue las instrucciones del dispositivo para registrar tu huella.</p>
+          </div>
+        </ng-container>
       </div>
     </div>
   </div>

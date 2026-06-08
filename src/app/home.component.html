@@ -242,6 +242,19 @@
 
   </div>
 
+  <!-- ── NUEVO HOGAR ─────────────────────────────────────────── -->
+  <div class="content-pad" *ngIf="isSectionVisible('casanueva')">
+    <p class="sec-label">🏠 Nuevo Hogar</p>
+    <a routerLink="/casa-nueva" class="wide-card c-amber">
+      <span class="nc-icon"><span class="material-symbols-rounded">home</span></span>
+      <div class="flex-1">
+        <p class="nc-title">Lista de compras</p>
+        <p class="nc-sub">Cosas que nos faltan para el hogar</p>
+      </div>
+      <span class="material-symbols-rounded" style="color:rgba(255,255,255,0.4);font-size:1.1rem">chevron_right</span>
+    </a>
+  </div>
+
   <!-- ── SEGUROS ───────────────────────────────────────────── -->
   <div class="content-pad" style="padding-bottom: 24px" *ngIf="isSectionVisible('seguros')">
     <p class="sec-label">Seguros</p>

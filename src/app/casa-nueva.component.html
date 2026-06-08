@@ -1,0 +1,167 @@
+<div class="cn-container">
+
+  <!-- ── HEADER ──────────────────────────────────────────── -->
+  <header class="cn-header">
+    <div class="cn-header-content">
+      <div>
+        <h1 class="cn-title">🏠 Nuevo Hogar</h1>
+        <p class="cn-sub">{{ comprados }} / {{ totalItems }} comprados</p>
+      </div>
+      <button type="button" (click)="openNew()" class="cn-add-btn">
+        <span class="material-symbols-rounded">add</span>
+        Agregar
+      </button>
+    </div>
+
+    <!-- Barra de progreso general -->
+    <div class="cn-progress-wrap" *ngIf="totalItems > 0">
+      <div class="cn-progress-bar">
+        <div class="cn-progress-fill" [style.width]="porcentajeComprado + '%'"></div>
+      </div>
+      <span class="cn-progress-pct">{{ porcentajeComprado }}%</span>
+    </div>
+
+    <!-- Resumen de montos -->
+    <div class="cn-stats" *ngIf="totalEstimado > 0">
+      <div class="cn-stat">
+        <span class="cn-stat-label">Total estimado</span>
+        <span class="cn-stat-val">{{ totalEstimado | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+      </div>
+      <div class="cn-stat-sep"></div>
+      <div class="cn-stat">
+        <span class="cn-stat-label">Ya gastado</span>
+        <span class="cn-stat-val cn-stat-comprado">{{ totalGastado | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+      </div>
+      <div class="cn-stat-sep"></div>
+      <div class="cn-stat">
+        <span class="cn-stat-label">Pendiente</span>
+        <span class="cn-stat-val cn-stat-pendiente">{{ (totalEstimado - totalGastado) | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── LOADING ─────────────────────────────────────────── -->
+  <div *ngIf="cargando" class="cn-loading">
+    <div class="spin-ring"></div>
+  </div>
+
+  <ng-container *ngIf="!cargando">
+
+    <!-- ── FILTRO POR CATEGORÍA ────────────────────────────── -->
+    <div class="cn-filters" *ngIf="items.length > 0">
+      <button type="button"
+        class="cn-filter-chip"
+        [class.active]="filtroCategoria === 'todas'"
+        (click)="filtroCategoria = 'todas'">
+        Todas
+      </button>
+      <button type="button"
+        *ngFor="let cat of categorias"
+        class="cn-filter-chip"
+        [class.active]="filtroCategoria === cat.id"
+        (click)="filtroCategoria = cat.id">
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <!-- ── LISTA ───────────────────────────────────────────── -->
+    <section class="cn-list">
+
+      <div *ngIf="items.length === 0" class="cn-empty">
+        <span class="material-symbols-rounded" style="font-size:48px;color:#4a5168">home</span>
+        <p>Lista vacía</p>
+        <p class="cn-empty-sub">Agrega las cosas que necesitan para el nuevo hogar</p>
+      </div>
+
+      <div *ngIf="items.length > 0 && itemsFiltrados.length === 0" class="cn-empty">
+        <p>Sin ítems en esta categoría</p>
+      </div>
+
+      <div *ngFor="let item of itemsFiltrados"
+        class="cn-item"
+        [class.cn-item-done]="item.comprado">
+
+        <!-- Checkbox -->
+        <button type="button"
+          class="cn-check-btn"
+          [class.cn-check-done]="item.comprado"
+          (click)="toggleComprado(item)"
+          [title]="item.comprado ? 'Marcar pendiente' : 'Marcar como comprado'">
+          <span class="material-symbols-rounded">
+            {{ item.comprado ? 'check_circle' : 'radio_button_unchecked' }}
+          </span>
+        </button>
+
+        <!-- Info -->
+        <div class="cn-item-info">
+          <p class="cn-item-nombre" [class.cn-tachado]="item.comprado">{{ item.nombre }}</p>
+          <div class="cn-item-meta">
+            <span class="cn-cat-badge">{{ labelCategoria(item.categoria) }}</span>
+            <span *ngIf="item.precio > 0" class="cn-precio">
+              {{ item.precio | currency:'CLP':'$':'1.0-0':'es-CL' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="cn-item-actions">
+          <button type="button" (click)="openEdit(item)" class="cn-icon-btn">
+            <span class="material-symbols-rounded">edit</span>
+          </button>
+          <button type="button" (click)="confirmDelete(item)" class="cn-icon-btn cn-del-btn">
+            <span class="material-symbols-rounded">delete</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </ng-container>
+</div>
+
+<!-- ── MODAL AGREGAR / EDITAR ──────────────────────────── -->
+<div *ngIf="showModal" class="cn-modal-backdrop" (click)="showModal = false">
+  <div class="cn-modal" (click)="$event.stopPropagation()">
+    <h2 class="cn-modal-title">{{ editingId ? 'Editar ítem' : 'Nuevo ítem' }}</h2>
+
+    <div class="cn-modal-field">
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="form.nombre" placeholder="Ej: Cama, Refrigerador..."
+        class="cn-input" autofocus />
+    </div>
+
+    <div class="cn-modal-field">
+      <label>Categoría</label>
+      <select [(ngModel)]="form.categoria" class="cn-input cn-select">
+        <option *ngFor="let cat of categorias" [value]="cat.id">{{ cat.label }}</option>
+      </select>
+    </div>
+
+    <div class="cn-modal-field">
+      <label>Precio estimado (CLP)</label>
+      <input type="number" [(ngModel)]="form.precio" min="0" placeholder="0"
+        class="cn-input" />
+      <p class="cn-input-hint">Déjalo en 0 si no sabes el precio</p>
+    </div>
+
+    <div class="cn-modal-actions">
+      <button type="button" (click)="showModal = false" class="cn-btn-cancel">Cancelar</button>
+      <button type="button" (click)="save()" class="cn-btn-save"
+        [disabled]="!form.nombre.trim()">
+        {{ editingId ? 'Guardar' : 'Agregar' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── MODAL CONFIRMAR ELIMINAR ─────────────────────────── -->
+<div *ngIf="showDeleteModal" class="cn-modal-backdrop" (click)="showDeleteModal = false">
+  <div class="cn-modal" (click)="$event.stopPropagation()">
+    <h2 class="cn-modal-title">Eliminar ítem</h2>
+    <p class="cn-delete-msg">¿Eliminar <strong>{{ deleteTarget?.nombre }}</strong>?</p>
+    <div class="cn-modal-actions">
+      <button type="button" (click)="showDeleteModal = false" class="cn-btn-cancel">Cancelar</button>
+      <button type="button" (click)="doDelete()" class="cn-btn-delete">Eliminar</button>
+    </div>
+  </div>
+</div>

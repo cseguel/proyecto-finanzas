@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class BiometricService {
+  /** Indica que el usuario acaba de autenticarse explícitamente (contraseña o huella en login).
+   *  AppComponent lo lee para NO mostrar lock screen después del login. */
+  justSignedIn = false;
 
   async isAvailable(): Promise<boolean> {
     if (!window.PublicKeyCredential) return false;
@@ -79,6 +82,18 @@ export class BiometricService {
 
   unregister(userId: string): void {
     localStorage.removeItem(`napp-bio-${userId}`);
+    localStorage.removeItem(`napp-cred-${userId}`);
+  }
+
+  /** Guarda la contraseña localmente, protegida por la autenticación biométrica del dispositivo. */
+  storeCredential(profileKey: string, password: string): void {
+    localStorage.setItem(`napp-cred-${profileKey}`, btoa(password));
+  }
+
+  getCredential(profileKey: string): string | null {
+    const encoded = localStorage.getItem(`napp-cred-${profileKey}`);
+    if (!encoded) return null;
+    try { return atob(encoded); } catch { return null; }
   }
 
   private base64urlToBuffer(base64url: string): ArrayBuffer {

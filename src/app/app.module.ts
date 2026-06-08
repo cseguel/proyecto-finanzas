@@ -27,6 +27,7 @@ import { SegurosComponent } from './seguros.component';
 import { GpsComponent } from './gps.component';
 import { MetasComponent } from './metas.component';
 import { PlantillaComponent } from './plantilla.component';
+import { CasaNuevaComponent } from './casa-nueva.component';
 import { LockscreenComponent } from './lockscreen.component';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
@@ -37,7 +38,7 @@ import { environment } from '../environments/environment';
 registerLocaleData(localeEsCL);
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, NotasComponent, HomeComponent, SaludComponent, SegurosComponent, GpsComponent, MetasComponent, PlantillaComponent, LockscreenComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, NotasComponent, HomeComponent, SaludComponent, SegurosComponent, GpsComponent, MetasComponent, PlantillaComponent, LockscreenComponent, CasaNuevaComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
