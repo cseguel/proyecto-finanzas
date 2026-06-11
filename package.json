@@ -7,7 +7,9 @@
     "start": "ng serve --host 0.0.0.0 --open",
     "build": "ng build",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "postbuild": "node -e \"const fs=require('fs');const d=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);const f='dist/proyecto-finanzas/nuestrapp-sw.js';let c=fs.readFileSync(f,'utf8');c=c.replace('__BUILD_DATE__',d);fs.writeFileSync(f,c);console.log('SW cache version: nuestrapp-'+d);\"",
+    "deploy": "ng build --configuration production && firebase deploy --only hosting"
   },
   "dependencies": {
     "@angular/animations": "^16.2.0",

@@ -1,5 +1,6 @@
 // NuestrApp - Service Worker para caché offline PWA
-const CACHE_NAME = 'nuestrapp-v1';
+// La versión se inyecta automáticamente en cada build (ver postbuild en package.json)
+const CACHE_NAME = 'nuestrapp-__BUILD_DATE__';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
