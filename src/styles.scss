@@ -371,3 +371,96 @@ a {
 :root:not(.dark) .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.10) !important; }
 :root:not(.dark) .shadow-md  { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05) !important; }
 :root:not(.dark) .shadow-sm  { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05) !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ANIMACIONES GLOBALES
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Keyframes ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulseBadge {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.3); }
+}
+
+/* ── Utility classes ── */
+.animate-fade-in-up     { animation: fadeInUp     300ms cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.animate-scale-in       { animation: scaleIn      240ms cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.animate-slide-in-down  { animation: slideInDown  200ms cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.animate-slide-in-up    { animation: slideInUp    260ms cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.animate-slide-in-right { animation: slideInRight 220ms ease-out both; }
+
+/* Stagger delays para listas animadas */
+.animate-delay-75  { animation-delay: 75ms; }
+.animate-delay-150 { animation-delay: 150ms; }
+.animate-delay-225 { animation-delay: 225ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-450 { animation-delay: 450ms; }
+.animate-delay-600 { animation-delay: 600ms; }
+
+/* ── Micro-interacciones globales en botones y links ── */
+button:not([disabled]):active {
+  transform: scale(0.95);
+  transition: transform 80ms ease-in !important;
+}
+
+a[routerLink]:active,
+a[href]:not([href^="mailto"]):not([href^="tel"]):active {
+  transform: scale(0.97);
+  transition: transform 80ms ease-in !important;
+}
+
+/* ── Hover lift para tarjetas interactivas ── */
+.card-interactive {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+  }
+  &:active {
+    transform: translateY(0) scale(0.98);
+    transition-duration: 80ms;
+  }
+}
+
+/* ── Animación para dropdowns/modales ── */
+.dropdown-enter  { animation: slideInDown 180ms cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.modal-enter     { animation: scaleIn     240ms cubic-bezier(0.34, 1.2, 0.64, 1) both; }
+.sheet-enter     { animation: slideInUp   280ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* ── Animación badge/punto de notificación ── */
+.badge-pulse { animation: pulseBadge 1.8s ease-in-out infinite; }
+
+/* ── Input focus: glow suave ── */
+input:not([type="file"]):focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22), 0 0 0 1px rgba(139, 92, 246, 0.4);
+  transition: box-shadow 180ms ease;
+}
+

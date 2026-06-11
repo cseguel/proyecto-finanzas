@@ -50,12 +50,21 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   z-index: 50;
   overflow: hidden;
+  animation: panel-slide-down 200ms cubic-bezier(0.34, 1.2, 0.64, 1) both;
+  transform-origin: top right;
+}
+
+@keyframes panel-slide-down {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 // ─── MAIN ─────────────────────────────────────────────────
 .app-main {
   min-height: calc(100vh - 52px);
   padding-bottom: 76px;
+  overflow-x: hidden; // evita overflow durante transiciones de ruta
+  position: relative;
 }
 
 // ─── BOTTOM NAV ───────────────────────────────────────────
@@ -90,9 +99,16 @@
   border: none;
   transition: background 150ms;
   min-width: 52px;
+  position: relative;
 
-  &:hover, &:active {
-    background: rgba(255, 255, 255, 0.06);
+  .bnav-icon {
+    transition: color 200ms, transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &:hover { background: rgba(255, 255, 255, 0.06); }
+  &:active {
+    background: rgba(255, 255, 255, 0.09);
+    .bnav-icon { transform: scale(0.88); }
   }
 }
 
@@ -111,8 +127,34 @@
 }
 
 .bnav-tab.bnav-active {
-  .bnav-icon { color: #a78bfa; }
-  .bnav-label { color: #a78bfa; }
+  .bnav-icon {
+    color: #a78bfa;
+    transform: scale(1.18) translateY(-1px);
+    transition: color 200ms, transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .bnav-label {
+    color: #a78bfa;
+    transition: color 200ms;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    box-shadow: 0 0 8px rgba(167, 139, 250, 0.7);
+    animation: nav-indicator-in 250ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+@keyframes nav-indicator-in {
+  from { width: 0; opacity: 0; }
+  to   { width: 18px; opacity: 1; }
 }
 
 // ─── FAB ──────────────────────────────────────────────────
@@ -127,12 +169,17 @@
   color: #fff;
   text-decoration: none;
   box-shadow: 0 4px 20px rgba(124, 58, 237, 0.55);
-  transition: transform 150ms, box-shadow 150ms;
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms;
   flex-shrink: 0;
 
+  &:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 28px rgba(124, 58, 237, 0.7);
+  }
   &:active {
-    transform: scale(0.92);
+    transform: scale(0.91);
     box-shadow: 0 2px 10px rgba(124, 58, 237, 0.35);
+    transition-duration: 80ms;
   }
 }
 
@@ -173,7 +220,7 @@
   border-radius: 24px 24px 0 0;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
-  animation: sheet-slide-up 220ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: sheet-slide-up 280ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 @keyframes sheet-slide-up {

@@ -150,7 +150,7 @@
     </div>
   </header>
 
-  <main class="app-main">
+  <main class="app-main" [@routeAnimations]="getRouteState(outlet)">
     <router-outlet #outlet="outlet"></router-outlet>
   </main>
 
