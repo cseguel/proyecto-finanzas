@@ -130,6 +130,14 @@ export class AppComponent implements OnInit, OnDestroy {
     // Capturar evento de instalación PWA
     const dismissed = localStorage.getItem(this.installBannerDismissKey);
     if (!dismissed) {
+      // Recuperar el evento si ya fue capturado en index.html antes de que Angular cargara
+      const w = window as any;
+      if (w.__pwaInstallPrompt) {
+        this.installPromptEvent = w.__pwaInstallPrompt;
+        this.showInstallBanner = true;
+        w.__pwaInstallPrompt = null;
+      }
+      // También escuchar por si llega después
       window.addEventListener('beforeinstallprompt', (e: Event) => {
         e.preventDefault();
         this.installPromptEvent = e;
