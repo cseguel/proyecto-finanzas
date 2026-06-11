@@ -384,6 +384,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   getRouteState(outlet: RouterOutlet): string {
+    if (!outlet?.isActivated) return 'page';
     return outlet?.activatedRouteData?.['animation'] ?? outlet?.activatedRoute?.snapshot?.url?.[0]?.path ?? 'page';
   }
 
