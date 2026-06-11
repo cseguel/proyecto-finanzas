@@ -1,5 +1,19 @@
 ﻿<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
 
+  <!-- ── BANNER INSTALACIÓN PWA ──────────────────────────── -->
+  <div *ngIf="showInstallBanner"
+    class="install-banner">
+    <span class="material-symbols-rounded" style="color:#f472b6;font-size:20px;flex-shrink:0">install_mobile</span>
+    <div class="install-banner-text">
+      <span class="install-banner-title">Instalar NuestrApp</span>
+      <span class="install-banner-sub">Acceso rápido desde tu pantalla de inicio</span>
+    </div>
+    <button type="button" class="install-banner-btn" (click)="installApp()">Instalar</button>
+    <button type="button" class="install-banner-close" (click)="dismissInstallBanner()" aria-label="Cerrar">
+      <span class="material-symbols-rounded" style="font-size:18px">close</span>
+    </button>
+  </div>
+
   <!-- ── LOCK SCREEN ─────────────────────────────────────── -->
   <app-lockscreen
     *ngIf="locked"

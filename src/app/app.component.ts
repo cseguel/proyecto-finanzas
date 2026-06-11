@@ -51,6 +51,11 @@ export class AppComponent implements OnInit, OnDestroy {
   finanzasSubmenuOpen = false;
   recordatoriosSubmenuOpen = false;
   notifPanelOpen = false;
+
+  // Banner de instalación PWA
+  showInstallBanner = false;
+  private installPromptEvent: any = null;
+  private installBannerDismissKey = 'pwa-install-dismissed';
   customPhotoUrl = '';
   darkMode = false;
   locked = false;
@@ -121,6 +126,21 @@ export class AppComponent implements OnInit, OnDestroy {
       }
     };
     this._systemDarkQuery.addEventListener('change', this._systemDarkListener);
+
+    // Capturar evento de instalación PWA
+    const dismissed = localStorage.getItem(this.installBannerDismissKey);
+    if (!dismissed) {
+      window.addEventListener('beforeinstallprompt', (e: Event) => {
+        e.preventDefault();
+        this.installPromptEvent = e;
+        this.showInstallBanner = true;
+      });
+    }
+    // Ocultar banner si ya está instalado
+    window.addEventListener('appinstalled', () => {
+      this.showInstallBanner = false;
+      this.installPromptEvent = null;
+    });
 
     // Bloquear pantalla al volver del fondo después de 2 min
     this.visibilityChangeHandler = () => {
@@ -433,5 +453,18 @@ export class AppComponent implements OnInit, OnDestroy {
   onUnlocked(): void {
     this.locked = false;
     this.iniciarTimerInactividad();
+  }
+
+  async installApp(): Promise<void> {
+    if (!this.installPromptEvent) return;
+    this.installPromptEvent.prompt();
+    await this.installPromptEvent.userChoice;
+    this.showInstallBanner = false;
+    this.installPromptEvent = null;
+  }
+
+  dismissInstallBanner(): void {
+    this.showInstallBanner = false;
+    localStorage.setItem(this.installBannerDismissKey, '1');
   }
 }
