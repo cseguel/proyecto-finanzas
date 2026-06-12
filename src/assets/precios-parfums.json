@@ -357,289 +357,97 @@
     "nombre": "F-09 TRESOR 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-09-f-09-tresor-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-09 TRESOR 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-09-f-09-tresor-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-09 TRESOR 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-09-f-09-tresor-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-10 COCO MADEMOISELLE 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-10-f-10-coco-mademoiselle-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-10 COCO MADEMOISELLE 20 ML.",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-10-f-10-coco-mademoiselle-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-10 COCO MADEMOISELLE 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-10-f-10-coco-mademoiselle-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-11 COCO CHANEL 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-11-f-11-coco-chanel-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-11 COCO CHANEL 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-11-f-11-coco-chanel-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-11 COCO CHANEL 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-11-f-11-coco-chanel-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-12 BLACK OPIUM (YSL) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-12-f-12-black-opium-ysl-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-12 BLACK OPIUM (YSL) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-12-f-12-black-opium-ysl-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-12 BLACK OPIUM (YSL) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-12-f-12-black-opium-ysl-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-13 HEROES WOMAN 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-13-f-13-heroes-woman-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-13-f-13-heroes-woman-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-13 HEROES WOMAN 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-13-f-13-heroes-woman-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-14 CAROLINA CH 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-14-f-14-carolina-ch-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-14 CAROLINA CH 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-14-f-14-carolina-ch-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-14 CH CAROLINA HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-14-f-14-ch-carolina-herrera-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-15 LOLITA LEMPICKA 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-15-f-15-lolita-lempicka-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-15-f-15-lolita-lempicka-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-15 LOLITA LEMPICKA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-15-f-15-lolita-lempicka-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-16 ANAIS ANAIS 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-16-f-16-anais-anais-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-16 ANAIS ANAIS 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-16-f-16-anais-anais-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-16 ANAIS-ANAIS 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-16-f-16-anais-anais-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-17 Ô DE LANCOME 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-17-f-17-o-de-lancome-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-17 O DE LANCOME 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-17-f-17-o-de-lancome-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-17 Ô DE LANCOME 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-17-f-17-o-de-lancome-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-18 CAROLINA HERRERA 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-18-f-18-carolina-herrera-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-18-f-18-carolina-herrera-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-18 CAROLINA HERRERA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-18-f-18-carolina-herrera-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-19 LA BOMBA (C.HERRERA) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-19-f-19-la-bomba-cherrera-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-19-f-19-la-bomba-cherrera-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-19 LA BOMBA (C.HERRERA) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-19-f-19-la-bomba-cherrera-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-20 ETERNITY 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-20-f-20-eternity-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-20 ETERNITY 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-20-f-20-eternity-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-20 ETERNITY 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-20-f-20-eternity-50",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-21 ORGANZA 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-21-f-21-organza-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-21 ORGANZA 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-21-f-21-organza-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-21 ORGANZA 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-21-f-21-organza-20-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-22 WOMAN (R.LAUREN) 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-22-f-22-woman-rlauren-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-22-f-22-woman-rlauren-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-22 WOMAN (R.LAUREN) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-22-f-22-woman-rlauren-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-23 MY WAY (ARMANI) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-23-f-23-my-way-armani-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-23-f-23-my-way-armani-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-23 MY WAY (ARMANI) 50",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-23-f-23-my-way-armani-50",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-24 BLOOM (GUCCI) 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-24-f-24-bloom-gucci-100-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-24-f-24-bloom-gucci-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-24 BLOOM (GUCCI) 50 ML",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/n-24-f-24-bloom-gucci-50-ml",
-    "categoria": "perfumes-parfums"
+    "categoria": "perfumes-dama-100-ml"
   },
   {
     "nombre": "F-25 BURBERRY HER 100 ML.",
@@ -894,6 +702,102 @@
     "categoria": "perfumes-dama-100-ml"
   },
   {
+    "nombre": "F-09 TRESOR 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-09-f-09-tresor-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-10 COCO MADEMOISELLE 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-10-f-10-coco-mademoiselle-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-11 COCO CHANEL 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-11-f-11-coco-chanel-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-12 BLACK OPIUM (YSL) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-12-f-12-black-opium-ysl-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-13 HEROES WOMAN 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-13-f-13-heroes-woman-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-14 CAROLINA CH 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-14-f-14-carolina-ch-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-15 LOLITA LEMPICKA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-15-f-15-lolita-lempicka-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-16 ANAIS ANAIS 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-16-f-16-anais-anais-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-17 Ô DE LANCOME 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-17-f-17-o-de-lancome-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-18 CAROLINA HERRERA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-18-f-18-carolina-herrera-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-19 LA BOMBA (C.HERRERA) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-19-f-19-la-bomba-cherrera-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-20 ETERNITY 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-20-f-20-eternity-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-21 ORGANZA 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-21-f-21-organza-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-22 WOMAN (R.LAUREN) 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-22-f-22-woman-rlauren-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-23 MY WAY (ARMANI) 50",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-23-f-23-my-way-armani-50",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
+    "nombre": "F-24 BLOOM (GUCCI) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-24-f-24-bloom-gucci-50-ml",
+    "categoria": "perfumes-dama-50-ml"
+  },
+  {
     "nombre": "F-25 BURBERRY HER 50 ML",
     "precio": "$5.500",
     "link": "https://parfums.cl/n-25-f-25-burberry-her-50-ml",
@@ -1146,6 +1050,102 @@
     "categoria": "perfumes-dama-50-ml"
   },
   {
+    "nombre": "F-09 TRESOR 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-09-f-09-tresor-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-10 COCO MADEMOISELLE 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-10-f-10-coco-mademoiselle-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-11 COCO CHANEL 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-11-f-11-coco-chanel-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-12 BLACK OPIUM (YSL) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-12-f-12-black-opium-ysl-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-13 HEROES WOMAN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-13-f-13-heroes-woman-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-14 CH CAROLINA HERRERA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-14-f-14-ch-carolina-herrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-15 LOLITA LEMPICKA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-15-f-15-lolita-lempicka-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-16 ANAIS-ANAIS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-16-f-16-anais-anais-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-17 O DE LANCOME 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-17-f-17-o-de-lancome-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-18 CAROLINA HERRERA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-18-f-18-carolina-herrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-19 LA BOMBA (C.HERRERA) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-19-f-19-la-bomba-cherrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-20 ETERNITY 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-20-f-20-eternity-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-21 ORGANZA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-21-f-21-organza-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-22 WOMAN (R.LAUREN) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-22-f-22-woman-rlauren-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-23 MY WAY (ARMANI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-23-f-23-my-way-armani-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-24 BLOOM (GUCCI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-24-f-24-bloom-gucci-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
     "nombre": "F-25 BURBERRY HER 20 ML",
     "precio": "$3.250",
     "link": "https://parfums.cl/e-25-f-25-burberry-her-20-ml",
@@ -1287,6 +1287,114 @@
     "nombre": "F-48 DUENDE (J.DEL POZO) 20 ML.",
     "precio": "$3.250",
     "link": "https://parfums.cl/e-48-f-48-duende-jdel-pozo-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-49 NINA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-49-f-49-nina-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-50 LIGHT BLUE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-50-f-50-light-blue-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-51 SI (ARMANI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-51-f-51-si-armani-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-52 ULTRAVIOLET 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-52-f-52-ultraviolet-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-53 EUPHORIA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-53-f-53-euphoria-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-54 LADY MILLON 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-54-f-54-lady-millon-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-55 212 VIP (C.HERRERA) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-55-f-55-212-vip-cherrera-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-56 MISS DIOR ROSE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-56-f-56-miss-dior-rose-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-57 LA VIDA ES BELLA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-57-f-57-la-vida-es-bella-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-58 LIBRE (Y.S.L.) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-58-f-58-libre-ysl-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-59 IDOLE (LANCOME) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-59-f-59-idole-lancome-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-60 ACQUA DI GIOIA (ARMANI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-60-f-60-acqua-di-gioia-armani-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-61 LA VIDA ES BELLA ELIXIR 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-61-f-61-la-vida-es-bella-elixir-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-62 DOLCE (DOLCE & GABBANA) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-62-f-62-dolce-dolce-gabbana-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-63 LIVE IRRESISTIBLE (GIV) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-63-f-63-live-irresistible-giv-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-64 LA NUIT TRESOR 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-64-f-64-la-nuit-tresor-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-65 FAME (P.RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-65-f-65-fame-prabanne-20-ml",
+    "categoria": "perfumes-dama-20-ml"
+  },
+  {
+    "nombre": "F-66 VERY GOOD GIRL 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-66-f-66-very-good-girl-20-ml",
     "categoria": "perfumes-dama-20-ml"
   },
   {
@@ -1828,6 +1936,276 @@
     "precio": "$5.500",
     "link": "https://parfums.cl/g-45-h-45-212-vip-black-elixir-50-ml",
     "categoria": "perfumes-varon-50-ml"
+  },
+  {
+    "nombre": "H-01 DRAKKAR NOIR 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-01-h-01-drakkar-noir-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-02 AZZARO 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-02-h-02-azzaro-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-03 QUORUM 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-03-h-03-quorum-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-04 PACO RABANNE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-04-h-04-paco-rabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-05 INVICTUS PLATINUM 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-05-h-05-invictus-platinum-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-06 POLO BLUE MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-06-h-06-polo-blue-men-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-07 212 HEROES MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-07-h-07-212-heroes-men-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-08 ARMANI CODE SPORT 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-08-h-08-armani-code-sport-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-09 TOMMY T.H. 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-09-h-09-tommy-th-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-10 CAROLINA HERRERA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-10-h-10-carolina-herrera-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-11 AGUA BRAVA 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-11-h-11-agua-brava-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-12 TED LAPIDUS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-12-h-12-ted-lapidus-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-13 POLO SPORT 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-13-h-13-polo-sport-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-14 212 FOR MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-14-h-14-212-for-men-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-15 SAUVAGE ELIXIR (DIOR) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-15-h-15-sauvage-elixir-dior-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-16 STRONGER WITH YOU 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-16-h-16-stronger-with-you-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-17 BURBERRY HERO 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-17-h-17-burberry-hero-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-18 SAUVAGE (DIOR) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-18-h-18-sauvage-dior-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-19 FAHRANHEIT 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-19-h-19-fahranheit-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-20 ACQUA D GIO PROFONDO 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-20-h-20-acqua-d-gio-profondo-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-21 ELEMENT BOSS 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-21-h-21-element-boss-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-22 ACQUA D`GIO 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-22-h-22-acqua-dgio-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-23 HALLOWEEN MAN 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-23-h-23-halloween-man-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-24 BOSS (H.BOSS) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-24-h-24-boss-hboss-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-25 212 VIP MEN (C.H) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-25-h-25-212-vip-men-ch-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-26 C.K. ONE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-26-h-26-ck-one-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-27 XS BLACK MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-27-h-27-xs-black-men-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-28 EROS (VERSACE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-28-h-28-eros-versace-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-29 ONE MILLION INTENSE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-29-h-29-one-million-intense-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-30 LIGHT BLUE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-30-h-30-light-blue-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-31 POLO BLACK 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-31-h-31-polo-black-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-32 Y EDT (Y.S.L.) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-32-h-32-y-edt-ysl-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-33 LE BEAU (J.P.GAULTIER) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-33-h-33-le-beau-jpgaultier-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-34 ONE MILLON (P.RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-34-h-34-one-millon-prabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-35 MYSLF (Y.S.L.) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-35-h-35-myslf-ysl-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-36 INVICTUS (PACO RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-36-h-36-invictus-paco-rabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-37 ACQUA DI GIO ABSOLU 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-37-h-37-acqua-di-gio-absolu-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-38 POLO RED (RALPH LAUREN) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-38-h-38-polo-red-ralph-lauren-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-39 GUCCI GUILTY MEN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-39-h-39-gucci-guilty-men-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-40 212 VIP BLACK 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-40-h-40-212-vip-black-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-41 BLEU (CHANEL) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-41-h-41-bleu-chanel-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-42 STRONGER W.YOU INTEN. 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-42-h-42-stronger-wyou-inten-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-43 BAD BOY (C.HERRERA) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-43-h-43-bad-boy-cherrera-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-44 PHANTOM (P.RABANNE) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-44-h-44-phantom-prabanne-20-ml",
+    "categoria": "perfumes-varon-20-ml"
+  },
+  {
+    "nombre": "H-45 212 VIP BLACK ELIXIR 20 ML.",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/u-45-h-45-212-vip-black-elixir-20-ml",
+    "categoria": "perfumes-varon-20-ml"
   },
   {
     "nombre": "Y-01 DIFUSOR HOGAR DULCE HOGAR",
@@ -2685,127 +3063,337 @@
     "nombre": "W-436 JABON INVICTUS 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-436-w-436-jabon-invictus-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-v"
   },
   {
     "nombre": "W-707 JABON BARRA RALPH 100GR DAM",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-707-w-707-jabon-barra-ralph-100gr-dam",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-dama-100-gr"
   },
   {
     "nombre": "W-746 JABON BARRA 212 SEXY 100GR DAM",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-746-w-746-jabon-barra-212-sexy-100gr-dam",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-dama-100-gr"
   },
   {
     "nombre": "W-757 JABON BARRA LA VIDA ES B 100GR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-757-w-757-jabon-barra-la-vida-es-b-100gr",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-dama-100-gr"
   },
   {
     "nombre": "W-901 JABON BARRA DRAKKAR 100GR VAR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-901-w-901-jabon-barra-drakkar-100gr-var",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "W-922 JABON BARRA AQUA D G 100GR VAR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-922-w-922-jabon-barra-aqua-d-g-100gr-var",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "W-934 JABON BARRA ONE MILLION 100GR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-934-w-934-jabon-barra-one-million-100gr",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "W-936 JABON BARRA INVICTUS 100GR VAR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-936-w-936-jabon-barra-invictus-100gr-var",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
+  },
+  {
+    "nombre": "B-902 MUESTRA SPLASH ROJO",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/b-902-b-902-muestra-splash-rojo",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "B-903 MUESTRA SPLASH VERDE",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/b-903-b-903-muestra-splash-verde",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "B-904 MUESTRA SPLASH VIOLETA",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/b-904-b-904-muestra-splash-violeta",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "B-905 MUESTRA SPLASH AMARILLO",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/b-905-b-905-muestra-splash-amarillo",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "B-906 MUESTRA SPLASH ROSADO",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/b-906-b-906-muestra-splash-rosado",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "B-907 MUESTRA SPLASH GRIS BLANCA",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/b-907-b-907-muestra-splash-gris-blanca",
+    "categoria": "muestras"
   },
   {
     "nombre": "M-01 MUESTRA F01",
     "precio": "$250",
     "link": "https://parfums.cl/m-01-m-01-muestra-f01",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-02 MUESTRA F02",
     "precio": "$250",
     "link": "https://parfums.cl/m-02-m-02-muestra-f02",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-03 MUESTRA F03",
     "precio": "$250",
     "link": "https://parfums.cl/m-03-m-03-muestra-f03",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-04 MUESTRA F04",
     "precio": "$250",
     "link": "https://parfums.cl/m-04-m-04-muestra-f04",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-05 MUESTRA F05",
     "precio": "$250",
     "link": "https://parfums.cl/m-05-m-05-muestra-f05",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-06 MUESTRA F06",
     "precio": "$250",
     "link": "https://parfums.cl/m-06-m-06-muestra-f06",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-07 MUESTRA F07",
     "precio": "$250",
     "link": "https://parfums.cl/m-07-m-07-muestra-f07",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-08 MUESTRA F08",
     "precio": "$250",
     "link": "https://parfums.cl/m-08-m-08-muestra-f08",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-09 MUESTRA F09",
     "precio": "$250",
     "link": "https://parfums.cl/m-09-m-09-muestra-f09",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-10 MUESTRA F10",
     "precio": "$250",
     "link": "https://parfums.cl/m-10-m-10-muestra-f10",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-101 MUESTRA H01",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-101-m-101-muestra-h01",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-102 MUESTRA H02",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-102-m-102-muestra-h02",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-103 MUESTRA H03",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-103-m-103-muestra-h03",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-104 MUESTRA H04",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-104-m-104-muestra-h04",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-105 MUESTRA H05",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-105-m-105-muestra-h05",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-106 MUESTRA H06",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-106-m-106-muestra-h06",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-107 MUESTRA H07",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-107-m-107-muestra-h07",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-108 MUESTRA H08",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-108-m-108-muestra-h08",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-109 MUESTRA H09",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-109-m-109-muestra-h09",
+    "categoria": "muestras"
   },
   {
     "nombre": "M-11 MUESTRA F11",
     "precio": "$250",
     "link": "https://parfums.cl/m-11-m-11-muestra-f11",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-110 MUESTRA H10",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-110-m-110-muestra-h10",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-111 MUESTRA H11",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-111-m-111-muestra-h11",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-112 MUESTRA H12",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-112-m-112-muestra-h12",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-113 MUESTRA H13",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-113-m-113-muestra-h13",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-114 MUESTRA H14",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-114-m-114-muestra-h14",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-115 MUESTRA H15",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-115-m-115-muestra-h15",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-116 MUESTRA H16",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-116-m-116-muestra-h16",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-117 MUESTRA H17",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-117-m-117-muestra-h17",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-118 MUESTRA H18",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-118-m-118-muestra-h18",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-119 MUESTRA H19",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-119-m-119-muestra-h19",
+    "categoria": "muestras"
   },
   {
     "nombre": "M-12 MUESTRA F12",
     "precio": "$250",
     "link": "https://parfums.cl/m-12-m-12-muestra-f12",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-120 MUESTRA H20",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-120-m-120-muestra-h20",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-121 MUESTRA H21",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-121-m-121-muestra-h21",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-122 MUESTRA H22",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-122-m-122-muestra-h22",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-123 MUESTRA H23",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-123-m-123-muestra-h23",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-124 MUESTRA H24",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-124-m-124-muestra-h24",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-125 MUESTRA H25",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-125-m-125-muestra-h25",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-126 MUESTRA H26",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-126-m-126-muestra-h26",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-127 MUESTRA H27",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-127-m-127-muestra-h27",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-128 MUESTRA H28",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-128-m-128-muestra-h28",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-129 MUESTRA H29",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-129-m-129-muestra-h29",
+    "categoria": "muestras"
   },
   {
     "nombre": "M-13 MUESTRA F13",
     "precio": "$250",
     "link": "https://parfums.cl/m-13-m-13-muestra-f13",
-    "categoria": "muestra-dama"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-14 MUESTRA F14",
@@ -3124,180 +3712,6 @@
     "precio": "$250",
     "link": "https://parfums.cl/m-66-m-66-muestra-f66",
     "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-101 MUESTRA H01",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-101-m-101-muestra-h01",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-102 MUESTRA H02",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-102-m-102-muestra-h02",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-103 MUESTRA H03",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-103-m-103-muestra-h03",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-104 MUESTRA H04",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-104-m-104-muestra-h04",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-105 MUESTRA H05",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-105-m-105-muestra-h05",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-106 MUESTRA H06",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-106-m-106-muestra-h06",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-107 MUESTRA H07",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-107-m-107-muestra-h07",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-108 MUESTRA H08",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-108-m-108-muestra-h08",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-109 MUESTRA H09",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-109-m-109-muestra-h09",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-110 MUESTRA H10",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-110-m-110-muestra-h10",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-111 MUESTRA H11",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-111-m-111-muestra-h11",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-112 MUESTRA H12",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-112-m-112-muestra-h12",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-113 MUESTRA H13",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-113-m-113-muestra-h13",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-114 MUESTRA H14",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-114-m-114-muestra-h14",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-115 MUESTRA H15",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-115-m-115-muestra-h15",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-116 MUESTRA H16",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-116-m-116-muestra-h16",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-117 MUESTRA H17",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-117-m-117-muestra-h17",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-118 MUESTRA H18",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-118-m-118-muestra-h18",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-119 MUESTRA H19",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-119-m-119-muestra-h19",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-120 MUESTRA H20",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-120-m-120-muestra-h20",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-121 MUESTRA H21",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-121-m-121-muestra-h21",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-122 MUESTRA H22",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-122-m-122-muestra-h22",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-123 MUESTRA H23",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-123-m-123-muestra-h23",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-124 MUESTRA H24",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-124-m-124-muestra-h24",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-125 MUESTRA H25",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-125-m-125-muestra-h25",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-126 MUESTRA H26",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-126-m-126-muestra-h26",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-127 MUESTRA H27",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-127-m-127-muestra-h27",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-128 MUESTRA H28",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-128-m-128-muestra-h28",
-    "categoria": "muestra-varon"
-  },
-  {
-    "nombre": "M-129 MUESTRA H29",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-129-m-129-muestra-h29",
-    "categoria": "muestra-varon"
   },
   {
     "nombre": "M-130 MUESTRA H30",
@@ -3681,114 +4095,6 @@
     "nombre": "MUESTRA F48 3 ML",
     "precio": "$300",
     "link": "https://parfums.cl/m-548-muestra-f48-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F49 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-549-muestra-f49-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F50 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-550-muestra-f50-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F51 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-551-muestra-f51-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F52 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-552-muestra-f52-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F53 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-553-muestra-f53-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F54 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-554-muestra-f54-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F55 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-555-muestra-f55-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F56 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-556-muestra-f56-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F57 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-557-muestra-f57-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F58 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-558-muestra-f58-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F59 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-559-muestra-f59-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F60 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-560-muestra-f60-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F61 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-561-muestra-f61-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F62 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-562-muestra-f62-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F63 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-563-muestra-f63-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F64 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-564-muestra-f64-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F65 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-565-muestra-f65-3-ml",
-    "categoria": "muestra-dama-3-ml"
-  },
-  {
-    "nombre": "MUESTRA F66 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-566-muestra-f66-3-ml",
     "categoria": "muestra-dama-3-ml"
   },
   {
@@ -4306,42 +4612,6 @@
     "precio": "$300",
     "link": "https://parfums.cl/m-929-muestra-j09-3-ml-teen",
     "categoria": "muestras-teen-3-ml"
-  },
-  {
-    "nombre": "B-902 MUESTRA SPLASH ROJO",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/b-902-b-902-muestra-splash-rojo",
-    "categoria": "muestra-lavit"
-  },
-  {
-    "nombre": "B-903 MUESTRA SPLASH VERDE",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/b-903-b-903-muestra-splash-verde",
-    "categoria": "muestra-lavit"
-  },
-  {
-    "nombre": "B-904 MUESTRA SPLASH VIOLETA",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/b-904-b-904-muestra-splash-violeta",
-    "categoria": "muestra-lavit"
-  },
-  {
-    "nombre": "B-905 MUESTRA SPLASH AMARILLO",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/b-905-b-905-muestra-splash-amarillo",
-    "categoria": "muestra-lavit"
-  },
-  {
-    "nombre": "B-906 MUESTRA SPLASH ROSADO",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/b-906-b-906-muestra-splash-rosado",
-    "categoria": "muestra-lavit"
-  },
-  {
-    "nombre": "B-907 MUESTRA SPLASH GRIS BLANCA",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/b-907-b-907-muestra-splash-gris-blanca",
-    "categoria": "muestra-lavit"
   },
   {
     "nombre": "O-01 BOLSO BENETTON AZUL",
