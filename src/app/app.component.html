@@ -1,5 +1,29 @@
 ﻿<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
 
+  <!-- ── BANNER INSTALACIÓN PWA ──────────────────────────── -->
+  <div *ngIf="showInstallBanner"
+    class="install-banner">
+    <span class="material-symbols-rounded" style="color:#f472b6;font-size:20px;flex-shrink:0">install_mobile</span>
+    <div class="install-banner-text">
+      <span class="install-banner-title">Instalar NuestrApp</span>
+      <span class="install-banner-sub">Acceso rápido desde tu pantalla de inicio</span>
+    </div>
+    <button type="button" class="install-banner-btn" (click)="installApp()">Instalar</button>
+    <button type="button" class="install-banner-close" (click)="dismissInstallBanner()" aria-label="Cerrar">
+      <span class="material-symbols-rounded" style="font-size:18px">close</span>
+    </button>
+  </div>
+
+  <!-- ── LOCK SCREEN ─────────────────────────────────────── -->
+  <app-lockscreen
+    *ngIf="locked"
+    [userId]="authService.getLoggedUser() || ''"
+    [userName]="activeProfile"
+    [userPhoto]="profilePhoto"
+    (unlocked)="onUnlocked()"
+    (logoutRequest)="logout()">
+  </app-lockscreen>
+
   <!-- ── HEADER PREMIUM ──────────────────────────────────── -->
   <header class="app-header">
 
@@ -115,6 +139,20 @@
             <input type="file" accept="image/*" capture="user" class="hidden" (change)="onPhotoSelected($event)" />
           </label>
           <hr class="my-1 border-slate-700" />
+          <!-- Biométrico toggle -->
+          <button type="button" (click)="toggleBiometric()"
+            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition"
+            [disabled]="biometricSetupPending">
+            <span class="material-symbols-rounded text-base"
+              [ngClass]="biometricEnabled ? 'text-violet-400' : 'text-slate-400'">
+              fingerprint
+            </span>
+            <span>{{ biometricEnabled ? 'Huella activa' : 'Activar huella' }}</span>
+            <span *ngIf="biometricSetupPending" class="ml-auto text-xs text-slate-400">...</span>
+            <span *ngIf="biometricEnabled && !biometricSetupPending"
+              class="ml-auto text-xs text-violet-400 material-symbols-rounded" style="font-size:14px">check_circle</span>
+          </button>
+          <hr class="my-1 border-slate-700" />
           <button type="button" (click)="logout(); closeProfileMenu()"
             class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-rose-400 hover:bg-red-900/30 transition">
             <span class="material-symbols-rounded text-base">logout</span>
@@ -126,30 +164,15 @@
     </div>
   </header>
 
-  <main class="app-main">
-    <router-outlet></router-outlet>
+  <main class="app-main" [@routeAnimations]="getRouteState(outlet)">
+    <router-outlet #outlet="outlet"></router-outlet>
   </main>
 
   <!-- ── BARRA DE NAVEGACION INFERIOR ────────────────────── -->
   <nav class="bottom-nav">
 
-    <!-- Tabs configurables izquierda (slots 0 y 1) -->
-    <a *ngFor="let tabId of navTabs.slice(0, 2)"
-      [routerLink]="getNavItem(tabId)?.route ?? '/home'"
-      class="bnav-tab"
-      [class.bnav-active]="isTabActive(getNavItem(tabId))">
-      <span class="material-symbols-rounded bnav-icon"
-        [class.ms-filled]="isTabActive(getNavItem(tabId))">{{ getNavItem(tabId)?.icon }}</span>
-      <span class="bnav-label">{{ getNavItem(tabId)?.label }}</span>
-    </a>
-
-    <!-- FAB central -->
-    <a routerLink="/ingresar" class="bnav-fab">
-      <span class="material-symbols-rounded" style="font-size:26px">add</span>
-    </a>
-
-    <!-- Tab configurable derecha (slot 2) -->
-    <a *ngFor="let tabId of navTabs.slice(2, 3)"
+    <!-- Tabs configurables (4 slots, sin FAB) -->
+    <a *ngFor="let tabId of navTabs"
       [routerLink]="getNavItem(tabId)?.route ?? '/home'"
       class="bnav-tab"
       [class.bnav-active]="isTabActive(getNavItem(tabId))">
@@ -287,6 +310,14 @@
 
         <hr class="my-1 border-slate-700" />
 
+        <a routerLink="/casa-nueva" (click)="closeMenu()"
+          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
+          <span class="material-symbols-rounded text-base text-amber-400">home</span>
+          <span class="flex-1 text-left">Nuevo Hogar</span>
+        </a>
+
+        <hr class="my-1 border-slate-700" />
+
         <button type="button" (click)="openCustomizeNav()"
           class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-violet-300 hover:bg-slate-700 transition">
           <span class="material-symbols-rounded text-base text-violet-400">tune</span>
@@ -309,14 +340,14 @@
       <div class="flex items-center justify-between px-5 pt-4 pb-2">
         <div>
           <p class="text-base font-bold text-white">Personalizar navegaci&#243;n</p>
-          <p class="text-xs text-slate-400 mt-0.5">Pestaña editando: <span class="text-violet-400 font-semibold">{{ editingSlot + 1 }} de 3</span></p>
+          <p class="text-xs text-slate-400 mt-0.5">Pestaña editando: <span class="text-violet-400 font-semibold">{{ editingSlot + 1 }} de 4</span></p>
         </div>
         <button type="button" (click)="customizeNavOpen = false" class="icon-btn">
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
 
-      <!-- Preview de los 3 slots + FAB + Más -->
+      <!-- Preview de los 4 slots + Más -->
       <div class="flex items-center justify-center gap-2 px-5 py-3">
         <button *ngFor="let tabId of navTabs; let i = index"
           type="button"
@@ -327,16 +358,13 @@
           <span style="font-size:0.58rem;font-weight:600">{{ getNavItem(tabId)?.label }}</span>
           <span *ngIf="editingSlot === i" class="slot-editing-dot"></span>
         </button>
-        <div class="slot-preview slot-fab-preview">
-          <span class="material-symbols-rounded" style="font-size:20px">add</span>
-        </div>
         <div class="slot-preview slot-mas-preview">
           <span class="material-symbols-rounded" style="font-size:20px">apps</span>
           <span style="font-size:0.58rem;font-weight:600">M&#225;s</span>
         </div>
       </div>
 
-      <p class="px-5 pb-2 text-[11px] text-slate-500">Toca una secci&#243;n para asignarla a la pestaña {{ editingSlot + 1 }}</p>
+      <p class="px-5 pb-2 text-[11px] text-slate-500">Toca una secci&#243;n para asignarla a la pesta&#241;a {{ editingSlot + 1 }}</p>
 
       <!-- Grid de opciones -->
       <div class="nav-items-grid">

@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FinanzasService, EntradaFinanciera } from './finanzas.service';
 import { Subscription } from 'rxjs';
+import jsPDF from 'jspdf';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const KATHY_RATIO = 0.3421;
@@ -59,6 +60,14 @@ export interface SliceTorta {
   dash: number;
 }
 
+export interface PresupuestoItem {
+  categoria: string;
+  limite: number;
+  gasto: number;
+  porcentaje: number;
+  color: string;
+}
+
 export interface MesHistorial {
   label: string;
   gastos: number;
@@ -73,6 +82,13 @@ export interface MesHistorial {
   styleUrls: ['./totales.component.scss'],
 })
 export class TotalesComponent implements OnInit, OnDestroy {
+  private destroyed = false;
+
+  // Presupuesto por categoría
+  presupuestoOpen = false;
+  presupuestoLimites: Record<string, number> = {};
+  presupuestoEditing: string | null = null;
+  presupuestoEditValue = 0;
   allEntradas: EntradaFinanciera[] = [];
   cargando = true;
   mesLabel = '';
@@ -83,6 +99,7 @@ export class TotalesComponent implements OnInit, OnDestroy {
   constructor(public finanzasService: FinanzasService) {}
 
   ngOnInit(): void {
+    this.loadPresupuesto();
     this.sub.add(
       this.finanzasService.entradas$.subscribe(data => {
         this.allEntradas = data;
@@ -99,6 +116,7 @@ export class TotalesComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.sub.unsubscribe();
   }
 
@@ -239,41 +257,166 @@ export class TotalesComponent implements OnInit, OnDestroy {
       meses.push({ mes: d.getMonth() + 1, anio: d.getFullYear(), label: MESES[d.getMonth()].slice(0, 3) });
     }
 
-    const resultados: MesHistorial[] = [];
-    for (const m of meses) {
-      const data = await this.finanzasService.getEntradasMes(m.mes, m.anio);
-      const perfil = this.activeProfile;
+    try {
+      const resultados: MesHistorial[] = [];
+      for (const m of meses) {
+        if (this.destroyed) return;
+        const data = await this.finanzasService.getEntradasMes(m.mes, m.anio);
+        const perfil = this.activeProfile;
 
-      const gastos = data
-        .filter(e => e.tipo === 'Gasto' && e.persona === perfil)
-        .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        const gastos = data
+          .filter(e => e.tipo === 'Gasto' && e.persona === perfil)
+          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
 
-      // Compartidos Kathy
-      let compartidos = 0;
-      if (perfil === 'Katherine San Cristobal') {
-        const base = data.filter(e => e.tipo === 'Compartido' && e.persona === perfil);
-        compartidos = base.reduce((s, e) => {
-          const gastoCarlos = data.find(g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion);
-          if (gastoCarlos) return s + Math.round((gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0) * KATHY_RATIO);
-          return s + (e.montoMensual ?? e.monto ?? 0);
-        }, 0);
+        let compartidos = 0;
+        if (perfil === 'Katherine San Cristobal') {
+          const base = data.filter(e => e.tipo === 'Compartido' && e.persona === perfil);
+          compartidos = base.reduce((s, e) => {
+            const gastoCarlos = data.find(g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion);
+            if (gastoCarlos) return s + Math.round((gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0) * KATHY_RATIO);
+            return s + (e.montoMensual ?? e.monto ?? 0);
+          }, 0);
+        }
+
+        const ingresos = data
+          .filter(e => e.tipo === 'Ingreso' && e.persona === perfil && e.estado === 'Pagado')
+          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+
+        resultados.push({ label: m.label, gastos: gastos + compartidos, ingresos, barHeight: 0, barHeightIng: 0 });
       }
 
-      const ingresos = data
-        .filter(e => e.tipo === 'Ingreso' && e.persona === perfil && e.estado === 'Pagado')
-        .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+      if (this.destroyed) return;
 
-      resultados.push({ label: m.label, gastos: gastos + compartidos, ingresos, barHeight: 0, barHeightIng: 0 });
+      const maxVal = Math.max(...resultados.map(r => Math.max(r.gastos, r.ingresos)), 1);
+      for (const r of resultados) {
+        r.barHeight = Math.round((r.gastos / maxVal) * 100);
+        r.barHeightIng = Math.round((r.ingresos / maxVal) * 100);
+      }
+
+      this.historial = resultados;
+      this.cargandoHistorial = false;
+    } catch (err) {
+      console.error('Error al cargar historial:', err);
+      this.cargandoHistorial = false;
     }
+  }
 
-    // Normalizar alturas de barras (0-100)
-    const maxVal = Math.max(...resultados.map(r => Math.max(r.gastos, r.ingresos)), 1);
-    for (const r of resultados) {
-      r.barHeight = Math.round((r.gastos / maxVal) * 100);
-      r.barHeightIng = Math.round((r.ingresos / maxVal) * 100);
+  // ─── Presupuesto por categoría ──────────────────────────
+  private get presupuestoKey(): string {
+    return `presupuesto-${this.activeProfile}`;
+  }
+
+  loadPresupuesto(): void {
+    const raw = localStorage.getItem(this.presupuestoKey);
+    this.presupuestoLimites = raw ? JSON.parse(raw) : {};
+  }
+
+  savePresupuesto(): void {
+    localStorage.setItem(this.presupuestoKey, JSON.stringify(this.presupuestoLimites));
+  }
+
+  startEditPresupuesto(cat: string): void {
+    this.presupuestoEditing = cat;
+    this.presupuestoEditValue = this.presupuestoLimites[cat] ?? 0;
+  }
+
+  confirmEditPresupuesto(): void {
+    if (this.presupuestoEditing) {
+      this.presupuestoLimites[this.presupuestoEditing] = this.presupuestoEditValue;
+      this.savePresupuesto();
+      this.presupuestoEditing = null;
     }
+  }
 
-    this.historial = resultados;
-    this.cargandoHistorial = false;
+  get presupuestoItems(): PresupuestoItem[] {
+    const categorias = [...new Set(this.slicesTorta.map(s => s.categoria))];
+    const allCats = ['Arriendo','Deudas','Servicios','Transporte','Hogar','Seguros','Familia','Varios','Educación','Salud','Ahorro','Otros'];
+    const cats = [...new Set([...categorias, ...allCats.filter(c => this.presupuestoLimites[c])])];
+    return cats.map((cat, i) => {
+      const gasto = this.slicesTorta.find(s => s.categoria === cat)?.monto ?? 0;
+      const limite = this.presupuestoLimites[cat] ?? 0;
+      const porcentaje = limite > 0 ? Math.min(100, Math.round((gasto / limite) * 100)) : 0;
+      return { categoria: cat, limite, gasto, porcentaje, color: COLORES[i % COLORES.length] };
+    });
+  }
+
+  // ─── Exportar PDF ─────────────────────────────────────
+  exportarPDF(): void {
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const perfil = this.activeProfile;
+    const mesLabel = this.mesLabel;
+
+    // Fondo oscuro
+    doc.setFillColor(7, 9, 26);
+    doc.rect(0, 0, 210, 297, 'F');
+
+    // Header
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.setTextColor(241, 245, 249);
+    doc.text('NuestrApp', 20, 24);
+
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(100, 116, 139);
+    doc.text(`Resumen financiero — ${mesLabel}`, 20, 32);
+    doc.text(`Perfil: ${perfil}`, 20, 38);
+
+    // Línea separadora
+    doc.setDrawColor(30, 32, 53);
+    doc.line(20, 42, 190, 42);
+
+    // Resumen balance
+    const y0 = 52;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(148, 163, 184);
+    doc.text('RESUMEN DEL MES', 20, y0);
+
+    const rows = [
+      { label: 'Ingresos', value: this.totalIngresos, color: [16, 185, 129] },
+      { label: 'Gastos', value: this.totalGastos, color: [244, 63, 94] },
+      { label: 'Balance', value: this.balance, color: this.balance >= 0 ? [99, 102, 241] : [244, 63, 94] },
+      { label: 'Pagado', value: this.gastosPagados, color: [16, 185, 129] },
+      { label: 'Pendiente', value: this.gastosPendientes, color: [245, 158, 11] },
+    ];
+
+    rows.forEach((r, i) => {
+      const y = y0 + 12 + i * 10;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(11);
+      doc.setTextColor(203, 213, 225);
+      doc.text(r.label, 20, y);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(r.color[0], r.color[1], r.color[2]);
+      const formatted = '$' + Math.abs(r.value).toLocaleString('es-CL');
+      doc.text((r.value < 0 ? '-' : '') + formatted, 190, y, { align: 'right' });
+    });
+
+    // Tabla de gastos por categoría
+    const y1 = y0 + 12 + rows.length * 10 + 12;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(148, 163, 184);
+    doc.text('GASTOS POR CATEGORÍA', 20, y1);
+
+    this.slicesTorta.slice(0, 12).forEach((s, i) => {
+      const y = y1 + 10 + i * 9;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(203, 213, 225);
+      doc.text(`${s.porcentaje}%  ${s.categoria}`, 20, y);
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(241, 245, 249);
+      doc.text('$' + s.monto.toLocaleString('es-CL'), 190, y, { align: 'right' });
+    });
+
+    // Footer
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(71, 85, 105);
+    doc.text(`Generado el ${new Date().toLocaleDateString('es-CL')} — NuestrApp`, 20, 287);
+
+    doc.save(`NuestrApp-${mesLabel.replace(' ', '-')}-${perfil.split(' ')[0]}.pdf`);
   }
 }

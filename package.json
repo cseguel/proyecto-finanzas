@@ -7,10 +7,13 @@
     "start": "ng serve --host 0.0.0.0 --open",
     "build": "ng build",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "postbuild": "node -e \"const fs=require('fs');const d=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);const f='dist/proyecto-finanzas/nuestrapp-sw.js';let c=fs.readFileSync(f,'utf8');c=c.replace('__BUILD_DATE__',d);fs.writeFileSync(f,c);console.log('SW cache version: nuestrapp-'+d);\"",
+    "deploy": "npm run build -- --configuration production && firebase deploy --only hosting"
   },
   "dependencies": {
     "@angular/animations": "^16.2.0",
+    "@angular/cdk": "^16.2.14",
     "@angular/common": "^16.2.0",
     "@angular/compiler": "^16.2.0",
     "@angular/core": "^16.2.0",
@@ -20,7 +23,9 @@
     "@angular/platform-browser-dynamic": "^16.2.0",
     "@angular/router": "^16.2.0",
     "@types/leaflet": "^1.9.21",
+    "chart.js": "^4.5.1",
     "firebase": "^9.23.0",
+    "jspdf": "^4.2.1",
     "leaflet": "^1.9.4",
     "pdfjs-dist": "^3.11.174",
     "rxjs": "^7.8.0",
@@ -40,6 +45,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "postcss": "^8.4.35",
+    "sharp": "^0.34.5",
     "tailwindcss": "^3.4.4",
     "typescript": "~5.1.6"
   }
