@@ -10,6 +10,7 @@ export interface ItemCasa {
   nombre: string;
   categoria: string;
   precio: number;   // estimado en CLP (0 = no especificado)
+  descripcion?: string;
   comprado: boolean;
   creadoEn?: any;
 }
@@ -36,7 +37,7 @@ export class CasaNuevaComponent implements OnInit, OnDestroy {
 
   showModal = false;
   editingId: string | null = null;
-  form: { nombre: string; categoria: string; precio: number } = this.emptyForm();
+  form: { nombre: string; categoria: string; precio: number; descripcion: string } = this.emptyForm();
 
   showDeleteModal = false;
   deleteTarget: { id: string; nombre: string } | null = null;
@@ -68,7 +69,7 @@ export class CasaNuevaComponent implements OnInit, OnDestroy {
   }
 
   private emptyForm() {
-    return { nombre: '', categoria: 'general', precio: 0 };
+    return { nombre: '', categoria: 'general', precio: 0, descripcion: '' };
   }
 
   get totalItems(): number { return this.items.length; }
@@ -103,7 +104,7 @@ export class CasaNuevaComponent implements OnInit, OnDestroy {
 
   openEdit(item: ItemCasa): void {
     this.editingId = item.id!;
-    this.form = { nombre: item.nombre, categoria: item.categoria, precio: item.precio };
+    this.form = { nombre: item.nombre, categoria: item.categoria, precio: item.precio, descripcion: item.descripcion ?? '' };
     this.showModal = true;
   }
 
@@ -113,6 +114,7 @@ export class CasaNuevaComponent implements OnInit, OnDestroy {
       nombre: this.form.nombre.trim(),
       categoria: this.form.categoria,
       precio: this.form.precio || 0,
+      descripcion: this.form.descripcion.trim(),
       comprado: false,
       creadoEn: serverTimestamp(),
     };

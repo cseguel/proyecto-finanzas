@@ -101,6 +101,7 @@
               {{ item.precio | currency:'CLP':'$':'1.0-0':'es-CL' }}
             </span>
           </div>
+          <p *ngIf="item.descripcion" class="cn-item-desc">{{ item.descripcion }}</p>
         </div>
 
         <!-- Acciones -->
@@ -142,6 +143,12 @@
       <input type="number" [(ngModel)]="form.precio" min="0" placeholder="0"
         class="cn-input" />
       <p class="cn-input-hint">Déjalo en 0 si no sabes el precio</p>
+    </div>
+
+    <div class="cn-modal-field">
+      <label>Descripción <span class="cn-optional">(opcional)</span></label>
+      <textarea [(ngModel)]="form.descripcion" placeholder="Notas, medidas, modelo..."
+        class="cn-input cn-textarea" rows="3"></textarea>
     </div>
 
     <div class="cn-modal-actions">
