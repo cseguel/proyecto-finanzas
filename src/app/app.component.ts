@@ -108,6 +108,17 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    // Auto-actualizar la app cuando el Service Worker nuevo toma control
+    if ('serviceWorker' in navigator) {
+      let swRefreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!swRefreshing) {
+          swRefreshing = true;
+          window.location.reload();
+        }
+      });
+    }
+
     // Respetar preferencia guardada; si no hay, usar preferencia del sistema
     const saved = localStorage.getItem('finanzas-dark-mode');
     if (saved !== null) {
