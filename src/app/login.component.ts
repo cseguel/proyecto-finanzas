@@ -79,16 +79,17 @@ export class LoginComponent {
       return;
     }
 
+    this.bio.justSignedIn = true;
     this.loading = true;
     const perfil = await this.authService.login(this.selectedKey, storedPassword);
     this.bioChecking = false;
     this.loading = false;
 
     if (perfil) {
-      this.bio.justSignedIn = true;
       this.finanzasService.setActiveProfile(perfil);
       this.showModal = false;
     } else {
+      this.bio.justSignedIn = false;
       this.bioFailed = true;
       this.error = 'Error al acceder. Restablece tu huella.';
     }
@@ -109,6 +110,7 @@ export class LoginComponent {
     }
 
     // Contraseña correcta → registrar huella
+    this.bio.justSignedIn = true;
     this.setupStep = 'registering';
     const email = this.authService.getEmailForKey(this.selectedKey)!;
     const registered = await this.bio.register(email);
@@ -116,12 +118,10 @@ export class LoginComponent {
 
     if (registered) {
       this.bio.storeCredential(this.selectedKey, this.clave);
-      this.bio.justSignedIn = true;
       this.finanzasService.setActiveProfile(perfil);
       this.showModal = false;
     } else {
       // El usuario canceló el registro de huella; entrar igualmente
-      this.bio.justSignedIn = true;
       this.finanzasService.setActiveProfile(perfil);
       this.showModal = false;
     }
