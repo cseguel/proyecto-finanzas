@@ -35,6 +35,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   totalGastos = 0;
   totalCompartidos = 0;
   cobrosRecibidosPendientes = 0;
+  registrosMes: EntradaFinanciera[] = [];
 
   // Estado de carga
   loading = true;
@@ -86,6 +87,10 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.cobrosRecibidosPendientes = entradas
           .filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === perfil && e.estado === 'Pendiente')
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        this.registrosMes = entradas
+          .filter(e => e.persona === perfil)
+          .sort((a, b) => b.id.localeCompare(a.id))
+          .slice(0, 5);
         this.loading = false;
       })
     );
@@ -191,10 +196,10 @@ export class HomeComponent implements OnInit, OnDestroy {
         }
       } catch {}
     } else {
-      // Defaults
+      // Defaults: solo widgets + finanzas (el usuario agrega más via Editar)
       const defaults = profile === 'Katherine San Cristobal'
-        ? ['widgets', 'finanzas', 'recordatorios', 'perfumes', 'bienestar', 'seguros', 'casanueva']
-        : ['widgets', 'finanzas', 'recordatorios', 'bienestar', 'seguros', 'casanueva'];
+        ? ['widgets', 'finanzas', 'perfumes']
+        : ['widgets', 'finanzas'];
       this.visibleSections = new Set<string>(defaults);
     }
     const savedOrder = localStorage.getItem(`homeSectionsOrder-${profile}`);

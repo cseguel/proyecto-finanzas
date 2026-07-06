@@ -166,6 +166,88 @@
   &:active { background: rgba(167, 139, 250, 0.3); transform: scale(0.96); }
 }
 
+// ─── REGISTROS DEL MES ────────────────────────────────────
+.recents-card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 16px;
+  overflow: hidden;
+}
+
+.recents-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.recents-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.recents-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #a78bfa;
+  text-decoration: none;
+  transition: color 150ms;
+  &:hover { color: #c4b5fd; }
+}
+
+.recents-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 150ms;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+
+  &:last-child { border-bottom: none; }
+  &:active    { background: rgba(255, 255, 255, 0.06); }
+}
+
+.recent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &.dot-income  { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.5); }
+  &.dot-expense { background: #f87171; box-shadow: 0 0 6px rgba(248, 113, 113, 0.5); }
+  &.dot-shared  { background: #fbbf24; box-shadow: 0 0 6px rgba(251, 191, 36, 0.5); }
+}
+
+.recent-desc {
+  flex: 1;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recent-amount {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &.ra-income  { color: #34d399; }
+  &.ra-expense { color: #f87171; }
+}
+
 // ─── BALANCE CARD ─────────────────────────────────────────
 .balance-card {
   position: relative;

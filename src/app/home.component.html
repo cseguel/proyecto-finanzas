@@ -13,7 +13,7 @@
         {{ saludo }}, <span class="gradient-name">{{ nombreCorto }}</span> 👋
       </h1>
       <div class="greeting-sub-row">
-        <p class="greeting-sub">¿A qué sección vamos hoy?</p>
+        <p class="greeting-sub">Tu resumen del mes</p>
         <button type="button" (click)="homeCustomizeOpen = true" class="home-edit-btn">
           <span class="material-symbols-rounded" style="font-size:14px">tune</span>
           Editar
@@ -75,6 +75,29 @@
         </div>
       </div>
     </div>
+
+    <!-- Registros del mes -->
+    <div class="recents-card" *ngIf="registrosMes.length > 0">
+      <div class="recents-header">
+        <p class="recents-title">Registros del mes</p>
+        <a routerLink="/finanzas" class="recents-link">Ver todo →</a>
+      </div>
+      <div class="recents-list">
+        <a *ngFor="let e of registrosMes" routerLink="/finanzas" class="recent-row">
+          <span class="recent-dot"
+            [class.dot-income]="e.tipo === 'Ingreso'"
+            [class.dot-expense]="e.tipo === 'Gasto'"
+            [class.dot-shared]="e.tipo === 'Compartido'"></span>
+          <span class="recent-desc">{{ e.descripcion }}</span>
+          <span class="recent-amount"
+            [class.ra-income]="e.tipo === 'Ingreso'"
+            [class.ra-expense]="e.tipo !== 'Ingreso'">
+            {{ e.tipo === 'Ingreso' ? '+' : '-' }}{{ (e.montoMensual ?? e.monto) | currency:'CLP':'$':'1.0-0':'es-CL' }}
+          </span>
+        </a>
+      </div>
+    </div>
+
     </ng-container><!-- /!loading balance -->
   </div>
 
