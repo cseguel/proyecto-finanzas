@@ -87,6 +87,11 @@ export class AppComponent implements OnInit, OnDestroy {
     public bioService: BiometricService,
   ) {}
 
+  get showFab(): boolean {
+    const url = this.router.url.split('?')[0];
+    return !url.startsWith('/ingresar');
+  }
+
   get pageTitle(): string {
     const url = this.router.url.split('?')[0];
     if (url.startsWith('/totales')) return 'Totales';

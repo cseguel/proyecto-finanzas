@@ -134,18 +134,26 @@
   padding: 0 8px;
 }
 
+.lock-bio-btn--retry {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+
+  .lock-bio-icon { color: #94a3b8; }
+}
+
 .lock-logout-btn {
-  margin-top: 8px;
+  margin-top: 16px;
   display: flex;
   align-items: center;
   gap: 6px;
   background: none;
   border: none;
-  color: #94a3b8;
-  font-size: 13px;
+  color: rgba(100, 116, 139, 0.55);
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 10px;
   transition: color 150ms, background 150ms;
 
