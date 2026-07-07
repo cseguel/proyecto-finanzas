@@ -144,7 +144,70 @@
         </div>
       </div>
 
-      <!-- FINANZAS -->
+      <!-- ACCESOS RÁPIDOS -->
+      <div class="content-pad" *ngSwitchCase="'accesos'">
+        <p class="sec-label">Accesos rápidos</p>
+        <div class="quick-grid">
+          <a routerLink="/finanzas" class="qlink">
+            <span class="ql-icon" style="background:rgba(99,102,241,0.18)"><span class="material-symbols-rounded" style="color:#818cf8">credit_card</span></span>
+            <span class="ql-label">Finanzas</span>
+          </a>
+          <a routerLink="/totales" class="qlink">
+            <span class="ql-icon" style="background:rgba(56,189,248,0.18)"><span class="material-symbols-rounded" style="color:#38bdf8">bar_chart</span></span>
+            <span class="ql-label">Resumen</span>
+          </a>
+          <a routerLink="/cobranzas" class="qlink">
+            <span class="ql-icon" style="background:rgba(52,211,153,0.18)"><span class="material-symbols-rounded" style="color:#34d399">paid</span></span>
+            <span class="ql-label">Cobros</span>
+          </a>
+          <a routerLink="/estado-cuenta" class="qlink">
+            <span class="ql-icon" style="background:rgba(148,163,184,0.14)"><span class="material-symbols-rounded" style="color:#94a3b8">receipt_long</span></span>
+            <span class="ql-label">Estados</span>
+          </a>
+          <a routerLink="/eventos" class="qlink">
+            <span class="ql-icon" style="background:rgba(251,191,36,0.18)"><span class="material-symbols-rounded" style="color:#fbbf24">calendar_month</span></span>
+            <span class="ql-label">Eventos</span>
+          </a>
+          <a routerLink="/cumpleanos" class="qlink">
+            <span class="ql-icon" style="background:rgba(244,114,182,0.18)"><span class="material-symbols-rounded" style="color:#f472b6">cake</span></span>
+            <span class="ql-label">Cumplea&#241;os</span>
+          </a>
+          <a routerLink="/notas" class="qlink">
+            <span class="ql-icon" style="background:rgba(253,224,71,0.14)"><span class="material-symbols-rounded" style="color:#fde047">sticky_note_2</span></span>
+            <span class="ql-label">Notas</span>
+          </a>
+          <a routerLink="/metas" class="qlink">
+            <span class="ql-icon" style="background:rgba(251,146,60,0.18)"><span class="material-symbols-rounded" style="color:#fb923c">flag</span></span>
+            <span class="ql-label">Metas</span>
+          </a>
+          <a routerLink="/salud" class="qlink">
+            <span class="ql-icon" style="background:rgba(45,212,191,0.18)"><span class="material-symbols-rounded" style="color:#2dd4bf">health_and_safety</span></span>
+            <span class="ql-label">Salud</span>
+          </a>
+          <a routerLink="/seguros" class="qlink">
+            <span class="ql-icon" style="background:rgba(34,211,238,0.18)"><span class="material-symbols-rounded" style="color:#22d3ee">verified_user</span></span>
+            <span class="ql-label">Seguros</span>
+          </a>
+          <a routerLink="/gps" class="qlink">
+            <span class="ql-icon" style="background:rgba(74,222,128,0.18)"><span class="material-symbols-rounded" style="color:#4ade80">location_on</span></span>
+            <span class="ql-label">GPS</span>
+          </a>
+          <a routerLink="/casa-nueva" class="qlink">
+            <span class="ql-icon" style="background:rgba(251,191,36,0.18)"><span class="material-symbols-rounded" style="color:#fbbf24">home</span></span>
+            <span class="ql-label">Nuevo Hogar</span>
+          </a>
+          <a *ngIf="esKatherine" routerLink="/perfumes" class="qlink">
+            <span class="ql-icon" style="background:rgba(167,139,250,0.18)"><span class="material-symbols-rounded" style="color:#a78bfa">local_florist</span></span>
+            <span class="ql-label">Perfumes</span>
+          </a>
+          <a *ngIf="esKatherine" routerLink="/perfumes/pedidos" class="qlink">
+            <span class="ql-icon" style="background:rgba(192,132,252,0.18)"><span class="material-symbols-rounded" style="color:#c084fc">shopping_cart</span></span>
+            <span class="ql-label">Pedidos</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- FINANZAS (legacy) -->
       <div class="content-pad" *ngSwitchCase="'finanzas'">
         <p class="sec-label">Finanzas</p>
         <div class="cards-grid">

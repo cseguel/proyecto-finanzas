@@ -14,13 +14,15 @@ export interface HomeSection {
 }
 
 export const HOME_SECTIONS: HomeSection[] = [
-  { id: 'widgets',       label: 'Widgets',       icon: 'widgets',           sub: 'Próximo evento y GPS' },
-  { id: 'finanzas',      label: 'Finanzas',      icon: 'credit_card',       sub: 'Mis finanzas, resumen, cobros...' },
-  { id: 'recordatorios', label: 'Recordatorios', icon: 'notifications',     sub: 'Eventos, Cumpleaños, Notas' },
-  { id: 'perfumes',      label: 'Perfumes',      icon: 'local_florist',     sub: 'Colección y pedidos', kathaOnly: true },
-  { id: 'bienestar',     label: 'Bienestar',     icon: 'health_and_safety', sub: 'Salud y GPS' },
-  { id: 'seguros',       label: 'Seguros',       icon: 'verified_user',     sub: 'Seguro salud y auto' },
-  { id: 'casanueva',     label: 'Nuevo Hogar',   icon: 'home',              sub: 'Lista de compras para el hogar' },
+  { id: 'widgets',       label: 'Widgets',         icon: 'widgets',           sub: 'Próximo evento y GPS' },
+  { id: 'accesos',       label: 'Accesos rápidos', icon: 'grid_view',         sub: 'Todos los accesos directos' },
+  // Secciones legacy (disponibles via Editar, pero no en defaults)
+  { id: 'finanzas',      label: 'Finanzas',        icon: 'credit_card',       sub: 'Mis finanzas, resumen, cobros...' },
+  { id: 'recordatorios', label: 'Recordatorios',   icon: 'notifications',     sub: 'Eventos, Cumpleaños, Notas' },
+  { id: 'perfumes',      label: 'Perfumes',        icon: 'local_florist',     sub: 'Colección y pedidos', kathaOnly: true },
+  { id: 'bienestar',     label: 'Bienestar',       icon: 'health_and_safety', sub: 'Salud y GPS' },
+  { id: 'seguros',       label: 'Seguros',         icon: 'verified_user',     sub: 'Seguro salud y auto' },
+  { id: 'casanueva',     label: 'Nuevo Hogar',     icon: 'home',              sub: 'Lista de compras para el hogar' },
 ];
 
 @Component({
@@ -187,19 +189,24 @@ export class HomeComponent implements OnInit, OnDestroy {
     const saved = localStorage.getItem(`homeSections-${profile}`);
     if (saved) {
       try {
-        const arr = JSON.parse(saved);
+        let arr: string[] = JSON.parse(saved);
         if (Array.isArray(arr)) {
-          // Asegura que secciones nuevas se muestren aunque el usuario ya tenga preferencias guardadas
-          const newSections = ['casanueva'];
-          newSections.forEach(s => { if (!arr.includes(s)) arr.push(s); });
+          // Migración: consolidar secciones de nav antiguas en 'accesos'
+          const oldNav = ['finanzas', 'recordatorios', 'bienestar', 'casanueva', 'seguros'];
+          const hadOldNav = oldNav.some(s => arr.includes(s));
+          arr = arr.filter(s => !oldNav.includes(s));
+          if (hadOldNav && !arr.includes('accesos')) {
+            const wi = arr.indexOf('widgets');
+            arr.splice(wi >= 0 ? wi + 1 : arr.length, 0, 'accesos');
+          }
           this.visibleSections = new Set<string>(arr);
         }
       } catch {}
     } else {
-      // Defaults: solo widgets + finanzas (el usuario agrega más via Editar)
+      // Defaults: widgets + accesos (el usuario agrega más via Editar)
       const defaults = profile === 'Katherine San Cristobal'
-        ? ['widgets', 'finanzas', 'perfumes']
-        : ['widgets', 'finanzas'];
+        ? ['widgets', 'accesos', 'perfumes']
+        : ['widgets', 'accesos'];
       this.visibleSections = new Set<string>(defaults);
     }
     const savedOrder = localStorage.getItem(`homeSectionsOrder-${profile}`);
