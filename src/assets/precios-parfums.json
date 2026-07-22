@@ -4764,12 +4764,6 @@
     "categoria": "otros-productos"
   },
   {
-    "nombre": "O-33 BOLSO GRANDE ROJO",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/o-33-o-33-bolso-grande-rojo",
-    "categoria": "otros-productos"
-  },
-  {
     "nombre": "O-37 BOLSO GRANDE NEGRO",
     "precio": "$4.000",
     "link": "https://parfums.cl/o-37-o-37-bolso-grande-negro",
@@ -4797,6 +4791,12 @@
     "nombre": "O-61 BOLSO VIAJERO AZUL",
     "precio": "$2.800",
     "link": "https://parfums.cl/o-61-o-61-bolso-viajero-azul",
+    "categoria": "otros-productos"
+  },
+  {
+    "nombre": "O-64 BOLSO VIAJERO NEGRO",
+    "precio": "$2.800",
+    "link": "https://parfums.cl/o-64-o-64-bolso-viajero-negro",
     "categoria": "otros-productos"
   },
   {
