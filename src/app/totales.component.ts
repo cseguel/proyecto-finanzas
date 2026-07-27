@@ -1,10 +1,9 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FinanzasService, EntradaFinanciera } from './finanzas.service';
+import { FinanzasService, EntradaFinanciera, calcularGastosPuros, calcularCompartidos, calcularTotalIngresos, calcularTotalGastos, calcularBalance } from './finanzas.service';
 import { Subscription } from 'rxjs';
 import jsPDF from 'jspdf';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const KATHY_RATIO = 0.3421;
 
 // Colores para el gráfico de torta
 const COLORES = ['#6366f1','#f43f5e','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16'];
@@ -136,52 +135,37 @@ export class TotalesComponent implements OnInit, OnDestroy {
     this.finanzasService.navegarMes(delta);
   }
 
-  private misEntradas(tipo: 'Gasto' | 'Ingreso'): EntradaFinanciera[] {
-    return this.allEntradas.filter(e => e.tipo === tipo && e.persona === this.activeProfile);
+  /** Gastos puros del perfil (excluye Cobros y descripciones ya cubiertas por un Compartido). */
+  private misGastosPuros(): EntradaFinanciera[] {
+    return calcularGastosPuros(this.allEntradas, this.activeProfile);
   }
 
-  private compartidosKathy(): EntradaFinanciera[] {
-    if (this.activeProfile !== 'Katherine San Cristobal') return [];
-    const base = this.allEntradas.filter(e => e.tipo === 'Compartido' && e.persona === this.activeProfile);
-    return base.map(e => {
-      const gastoCarlos = this.allEntradas.find(
-        g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion
-      );
-      if (gastoCarlos) {
-        const montoBase = gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0;
-        const calculado = Math.round(montoBase * KATHY_RATIO);
-        return { ...e, montoMensual: calculado, monto: calculado };
-      }
-      return e;
-    });
+  private misCompartidos(): EntradaFinanciera[] {
+    return calcularCompartidos(this.allEntradas, this.activeProfile);
   }
 
   get totalGastos(): number {
-    const gastos = this.misEntradas('Gasto').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-    const compartidos = this.compartidosKathy().reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-    return gastos + compartidos;
+    return calcularTotalGastos(this.allEntradas, this.activeProfile);
   }
 
   get totalIngresos(): number {
-    return this.misEntradas('Ingreso')
-      .filter(e => e.estado === 'Pagado')
-      .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+    return calcularTotalIngresos(this.allEntradas, this.activeProfile);
   }
 
   get gastosPagados(): number {
-    const gastos = this.misEntradas('Gasto').filter(e => e.estado === 'Pagado').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-    const compartidos = this.compartidosKathy().filter(e => e.estado === 'Pagado').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+    const gastos = this.misGastosPuros().filter(e => e.estado === 'Pagado').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+    const compartidos = this.misCompartidos().filter(e => e.estado === 'Pagado').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
     return gastos + compartidos;
   }
 
   get gastosPendientes(): number {
-    const gastos = this.misEntradas('Gasto').filter(e => e.estado === 'Pendiente').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-    const compartidos = this.compartidosKathy().filter(e => e.estado === 'Pendiente').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+    const gastos = this.misGastosPuros().filter(e => e.estado === 'Pendiente').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+    const compartidos = this.misCompartidos().filter(e => e.estado === 'Pendiente').reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
     return gastos + compartidos;
   }
 
   get balance(): number {
-    return this.totalIngresos - this.totalGastos;
+    return calcularBalance(this.allEntradas, this.activeProfile);
   }
 
   get porcentajePagado(): number {
@@ -191,13 +175,13 @@ export class TotalesComponent implements OnInit, OnDestroy {
 
   // --- Indicador de progreso (cantidad de registros) ---
   get cantidadGastosPagados(): number {
-    const gastos = this.misEntradas('Gasto').filter(e => e.estado === 'Pagado').length;
-    const compartidos = this.compartidosKathy().filter(e => e.estado === 'Pagado').length;
+    const gastos = this.misGastosPuros().filter(e => e.estado === 'Pagado').length;
+    const compartidos = this.misCompartidos().filter(e => e.estado === 'Pagado').length;
     return gastos + compartidos;
   }
 
   get totalRegistrosGasto(): number {
-    return this.misEntradas('Gasto').length + this.compartidosKathy().length;
+    return this.misGastosPuros().length + this.misCompartidos().length;
   }
 
   // --- Gráfico de torta por categoría ---
@@ -207,8 +191,8 @@ export class TotalesComponent implements OnInit, OnDestroy {
 
   get slicesTorta(): SliceTorta[] {
     const todosGastos = [
-      ...this.misEntradas('Gasto'),
-      ...this.compartidosKathy(),
+      ...this.misGastosPuros(),
+      ...this.misCompartidos(),
     ];
     if (todosGastos.length === 0) return [];
 
@@ -264,25 +248,10 @@ export class TotalesComponent implements OnInit, OnDestroy {
         const data = await this.finanzasService.getEntradasMes(m.mes, m.anio);
         const perfil = this.activeProfile;
 
-        const gastos = data
-          .filter(e => e.tipo === 'Gasto' && e.persona === perfil)
-          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        const gastos = calcularTotalGastos(data, perfil);
+        const ingresos = calcularTotalIngresos(data, perfil);
 
-        let compartidos = 0;
-        if (perfil === 'Katherine San Cristobal') {
-          const base = data.filter(e => e.tipo === 'Compartido' && e.persona === perfil);
-          compartidos = base.reduce((s, e) => {
-            const gastoCarlos = data.find(g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion);
-            if (gastoCarlos) return s + Math.round((gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0) * KATHY_RATIO);
-            return s + (e.montoMensual ?? e.monto ?? 0);
-          }, 0);
-        }
-
-        const ingresos = data
-          .filter(e => e.tipo === 'Ingreso' && e.persona === perfil && e.estado === 'Pagado')
-          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-
-        resultados.push({ label: m.label, gastos: gastos + compartidos, ingresos, barHeight: 0, barHeightIng: 0 });
+        resultados.push({ label: m.label, gastos, ingresos, barHeight: 0, barHeightIng: 0 });
       }
 
       if (this.destroyed) return;

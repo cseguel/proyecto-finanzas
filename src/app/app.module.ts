@@ -20,12 +20,9 @@ import { BuscarPerfumeComponent } from './buscar-perfume.component';
 import { EstadoCuentaComponent } from './estado-cuenta.component';
 import { PerfumesTotalesComponent } from './perfumes-totales.component';
 import { CumpleanosComponent } from './cumpleanos.component';
-import { NotasComponent } from './notas.component';
 import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
 import { SegurosComponent } from './seguros.component';
-import { GpsComponent } from './gps.component';
-import { MetasComponent } from './metas.component';
 import { PlantillaComponent } from './plantilla.component';
 import { CasaNuevaComponent } from './casa-nueva.component';
 import { LockscreenComponent } from './lockscreen.component';
@@ -38,7 +35,7 @@ import { environment } from '../environments/environment';
 registerLocaleData(localeEsCL);
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, NotasComponent, HomeComponent, SaludComponent, SegurosComponent, GpsComponent, MetasComponent, PlantillaComponent, LockscreenComponent, CasaNuevaComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, LockscreenComponent, CasaNuevaComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

@@ -29,6 +29,60 @@ export interface EntradaFinanciera {
   anio: number;
 }
 
+// Katherine paga el 34.21% del arriendo de Carlos como su aporte a "Juntos"
+export const KATHY_RATIO = 0.3421;
+
+/**
+ * Entradas "Compartido" del perfil, con el monto de Katherine recalculado en vivo
+ * (34.21% del gasto de arriendo de Carlos) por si él edita el monto.
+ * Usada por home.component.ts y totales.component.ts para que el balance coincida.
+ */
+export function calcularCompartidos(entradas: EntradaFinanciera[], perfil: string): EntradaFinanciera[] {
+  const base = entradas.filter(e => e.tipo === 'Compartido' && e.persona === perfil);
+  if (perfil !== 'Katherine San Cristobal') return base;
+  return base.map(e => {
+    const gastoCarlos = entradas.find(
+      g => g.tipo === 'Gasto' && g.persona === 'Carlos Seguel' && g.descripcion === e.descripcion
+    );
+    if (gastoCarlos) {
+      const montoBase = gastoCarlos.montoMensual ?? gastoCarlos.monto ?? 0;
+      const calculado = Math.round(montoBase * KATHY_RATIO);
+      return { ...e, montoMensual: calculado, monto: calculado };
+    }
+    return e;
+  });
+}
+
+/** Gastos "puros" del perfil: excluye categoría Cobros y descripciones ya cubiertas por un Compartido (evita doble conteo). */
+export function calcularGastosPuros(entradas: EntradaFinanciera[], perfil: string): EntradaFinanciera[] {
+  const compartidoDescs = new Set(
+    entradas.filter(e => e.tipo === 'Compartido' && e.persona === perfil).map(e => e.descripcion)
+  );
+  return entradas.filter(
+    e => e.tipo === 'Gasto' && e.persona === perfil && e.categoria !== 'Cobros' && !compartidoDescs.has(e.descripcion)
+  );
+}
+
+/** Todos los gastos que cuentan para el balance del perfil: gastos puros + compartidos. */
+export function calcularGastosCompletos(entradas: EntradaFinanciera[], perfil: string): EntradaFinanciera[] {
+  return [...calcularGastosPuros(entradas, perfil), ...calcularCompartidos(entradas, perfil)];
+}
+
+export function calcularTotalGastos(entradas: EntradaFinanciera[], perfil: string): number {
+  return calcularGastosCompletos(entradas, perfil).reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+}
+
+/** Ingresos recibidos (solo estado Pagado) del perfil. */
+export function calcularTotalIngresos(entradas: EntradaFinanciera[], perfil: string): number {
+  return entradas
+    .filter(e => e.tipo === 'Ingreso' && e.persona === perfil && e.estado === 'Pagado')
+    .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+}
+
+export function calcularBalance(entradas: EntradaFinanciera[], perfil: string): number {
+  return calcularTotalIngresos(entradas, perfil) - calcularTotalGastos(entradas, perfil);
+}
+
 const PROFILE_KEY = 'finanzas-active-profile';
 const PROFILES = ['Carlos Seguel', 'Katherine San Cristobal'];
 

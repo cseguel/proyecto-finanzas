@@ -20,15 +20,12 @@ export interface NavItem {
 export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'home',       label: 'Inicio',         icon: 'home',              route: '/home',       activeRoutes: ['/home'] },
   { id: 'finanzas',   label: 'Finanzas',       icon: 'credit_card',       route: '/finanzas',   activeRoutes: ['/finanzas', '/totales', '/cobranzas', '/estado-cuenta'] },
-  { id: 'eventos',    label: 'Agenda',         icon: 'calendar_month',    route: '/eventos',    activeRoutes: ['/eventos', '/cumpleanos', '/notas'] },
+  { id: 'eventos',    label: 'Agenda',         icon: 'calendar_month',    route: '/eventos',    activeRoutes: ['/eventos', '/cumpleanos'] },
   { id: 'salud',      label: 'Salud',          icon: 'health_and_safety', route: '/salud',      activeRoutes: ['/salud'] },
   { id: 'seguros',    label: 'Seguros',        icon: 'verified_user',     route: '/seguros',    activeRoutes: ['/seguros'] },
-  { id: 'gps',        label: 'GPS',            icon: 'location_on',       route: '/gps',        activeRoutes: ['/gps'] },
-  { id: 'notas',      label: 'Notas',          icon: 'sticky_note_2',     route: '/notas',      activeRoutes: ['/notas'] },
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
-  { id: 'metas',      label: 'Metas',          icon: 'flag',              route: '/metas',      activeRoutes: ['/metas'] },
   { id: 'casanueva',  label: 'Nuevo Hogar',    icon: 'home',              route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
@@ -64,6 +61,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private _systemDarkListener: ((e: MediaQueryListEvent) => void) | null = null;
   private hiddenAt: number | null = null;
   private visibilityChangeHandler: () => void = () => {};
+  private swUpdateInterval: any = null;
 
   // Nav personalizable
   navTabs: string[] = ['home', 'finanzas', 'eventos', 'salud'];
@@ -98,10 +96,8 @@ export class AppComponent implements OnInit, OnDestroy {
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
     if (url.startsWith('/estado-cuenta')) return 'Estado de cuenta';
     if (url.startsWith('/cumpleanos')) return 'Cumpleaños';
-    if (url.startsWith('/notas')) return 'Notas';
     if (url.startsWith('/salud')) return 'Plan de salud';
     if (url.startsWith('/seguros')) return 'Seguros';
-    if (url.startsWith('/gps')) return 'GPS';
     if (url.startsWith('/finanzas')) return 'Mis finanzas';
     if (url.startsWith('/home')) return 'Inicio';
     return 'Mis finanzas';
@@ -117,6 +113,13 @@ export class AppComponent implements OnInit, OnDestroy {
           window.location.reload();
         }
       });
+
+      // Forzar chequeo de actualización al cargar y periódicamente.
+      // Necesario porque en móvil la PWA instalada casi nunca hace una
+      // navegación "fresca" (solo se resume desde background), por lo
+      // que el navegador nunca revisa si hay una versión nueva del SW.
+      this.checkForAppUpdate();
+      this.swUpdateInterval = setInterval(() => this.checkForAppUpdate(), 15 * 60 * 1000);
     }
 
     // Respetar preferencia guardada; si no hay, usar preferencia del sistema
@@ -166,6 +169,9 @@ export class AppComponent implements OnInit, OnDestroy {
       if (document.hidden) {
         this.hiddenAt = Date.now();
       } else {
+        // Al volver a primer plano, revisar si hay una versión nueva publicada
+        this.checkForAppUpdate();
+
         const user = this.authService.getLoggedUser();
         if (this.hiddenAt && user &&
             Date.now() - this.hiddenAt > LOCK_AFTER_BG_MS &&
@@ -221,6 +227,14 @@ export class AppComponent implements OnInit, OnDestroy {
       this._systemDarkQuery.removeEventListener('change', this._systemDarkListener);
     }
     document.removeEventListener('visibilitychange', this.visibilityChangeHandler);
+    if (this.swUpdateInterval) clearInterval(this.swUpdateInterval);
+  }
+
+  // Pide al Service Worker que revise si hay una versión nueva en el servidor.
+  // Si la encuentra, la instala en segundo plano y dispara 'controllerchange'
+  // (ver listener arriba) que recarga la página automáticamente.
+  private checkForAppUpdate(): void {
+    navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => {});
   }
 
   // ─── Inactividad ──────────────────────────────────────────────────────
@@ -413,7 +427,7 @@ export class AppComponent implements OnInit, OnDestroy {
     }
     // Defaults por perfil
     this.navTabs = profile === 'Katherine San Cristobal'
-      ? ['home', 'perfumes', 'eventos', 'metas']
+      ? ['home', 'perfumes', 'eventos', 'salud']
       : ['home', 'finanzas', 'eventos', 'salud'];
   }
 
