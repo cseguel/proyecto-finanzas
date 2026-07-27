@@ -2211,91 +2211,91 @@
     "nombre": "T-01 CREMA BABA DE CARACOL",
     "precio": "$5.500",
     "link": "https://parfums.cl/t-01-t-01-crema-baba-de-caracol",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-02 CREMA GUSANO DE SEDA",
     "precio": "$4.500",
     "link": "https://parfums.cl/t-02-t-02-crema-gusano-de-seda",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-03 CREMA PERFECTION",
     "precio": "$8.000",
     "link": "https://parfums.cl/t-03-t-03-crema-perfection",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-04 CREMA DE PROPOLEO",
     "precio": "$4.500",
     "link": "https://parfums.cl/t-04-t-04-crema-de-propoleo",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-05 CREMA TOTAL 5",
     "precio": "$4.750",
     "link": "https://parfums.cl/t-05-t-05-crema-total-5",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-06 CREMA CELULAS MADRE",
     "precio": "$6.500",
     "link": "https://parfums.cl/t-06-t-06-crema-celulas-madre",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-11 CREMA LIFT EXTREME",
     "precio": "$4.250",
     "link": "https://parfums.cl/t-11-t-11-crema-lift-extreme",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-12 GEL PHYTOCOMPLEX",
     "precio": "$3.800",
     "link": "https://parfums.cl/t-12-t-12-gel-phytocomplex",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-15 CREMA SKIN SCRUB",
     "precio": "$3.500",
     "link": "https://parfums.cl/t-15-t-15-crema-skin-scrub",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-16 CREMA DERMACARE",
     "precio": "$4.000",
     "link": "https://parfums.cl/t-16-t-16-crema-dermacare",
-    "categoria": "linea-essien"
+    "categoria": "cremas-essien"
   },
   {
     "nombre": "T-41 MASCARA DE TRATAMIENTO",
     "precio": "$2.500",
     "link": "https://parfums.cl/t-41-t-41-mascara-de-tratamiento",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-42 SHAMPOO",
     "precio": "$3.200",
     "link": "https://parfums.cl/t-42-t-42-shampoo",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-43 ACEITE NUTRITIVO",
     "precio": "$3.500",
     "link": "https://parfums.cl/t-43-t-43-aceite-nutritivo",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-44 ACONDICIONADOR",
     "precio": "$3.200",
     "link": "https://parfums.cl/t-44-t-44-acondicionador",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-50 SHAMPOO - ACONDICIONADOR",
     "precio": "$6.000",
     "link": "https://parfums.cl/t-50-t-50-shampoo-acondicionador",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "J-00 TEEN CLOUD (ARIANA GRANDE)",
@@ -2577,145 +2577,145 @@
     "nombre": "S-07 S-400 ANAIS ANAIS",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-07-s-07-s-400-anais-anais",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-08 S-400 O DE LANCOME",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-08-s-08-s-400-o-de-lancome",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-09 S-400 212 (C.HERRERA)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-09-s-09-s-400-212-cherrera",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-10 S-400 EDEN",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-10-s-10-s-400-eden",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-11 S-400 CAN CAN",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-11-s-11-s-400-can-can",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-12 S-400 OLYMPEA",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-12-s-12-s-400-olympea",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-13 S-400 C-K ONE",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-13-s-13-s-400-c-k-one",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-14 S-400 J ADORE",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-14-s-14-s-400-j-adore",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-15 S-400 NINA",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-15-s-15-s-400-nina",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-16 S-400 RALPH (R.L.)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-16-s-16-s-400-ralph-rl",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-17 S-400 BE DELICIUS (DKNY)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-17-s-17-s-400-be-delicius-dkny",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-18 S-400 LOLITA LEMPICKA",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-18-s-18-s-400-lolita-lempicka",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-19 S-400 LA NUIT",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-19-s-19-s-400-la-nuit",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-20 S-400 TOMMY GIRL",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-20-s-20-s-400-tommy-girl",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-21 S-400 212 VIP (C.H)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-21-s-21-s-400-212-vip-ch",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-22 S-400 AMOR AMOR",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-22-s-22-s-400-amor-amor",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-23 S-400 HALLOWEEN",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-23-s-23-s-400-halloween",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-24 S-400 212 SEXY",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-24-s-24-s-400-212-sexy",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-25 S-400 LIGHT BLUE WOMAN",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-25-s-25-s-400-light-blue-woman",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-26 S-400 ACQUA DI GIOIA",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-26-s-26-s-400-acqua-di-gioia",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-27 S-400 LA VIDA ES BELLA",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-27-s-27-s-400-la-vida-es-bella",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-28 S-400 GOOD GIRL (C.HERRERA)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-28-s-28-s-400-good-girl-cherrera",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-29 S-400 MY WAY (G.ARMANI)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-29-s-29-s-400-my-way-garmani",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "S-30 S-400 212 VIP ROSE (C.HERRERA)",
     "precio": "$3.000",
     "link": "https://parfums.cl/s-30-s-30-s-400-212-vip-rose-cherrera",
-    "categoria": "colonias"
+    "categoria": "colonia-s-400-dama"
   },
   {
     "nombre": "P-005 PACK P.50ml + CREMA CHANEL 5",
@@ -2991,121 +2991,121 @@
     "nombre": "W-309 JABON TRESOR 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-309-w-309-jabon-tresor-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-318 JABON C.HERRERA 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-318-w-318-jabon-cherrera-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-328 JABON CK ONE 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-328-w-328-jabon-ck-one-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-336 JABON TOMMY GIRL 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-336-w-336-jabon-tommy-girl-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-340 JABON AMOR AMOR 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-340-w-340-jabon-amor-amor-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-343 JABON GOOD GIRL 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-343-w-343-jabon-good-girl-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-345 JABON HALLOWEEN 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-345-w-345-jabon-halloween-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-346 JABON 212 SEXY 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-346-w-346-jabon-212-sexy-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-357 JABON LA VIDA ES BELLA 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-357-w-357-jabon-la-vida-es-bella-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-d"
   },
   {
     "nombre": "W-422 JABON ACQUA D GIO 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-422-w-422-jabon-acqua-d-gio-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-v"
   },
   {
     "nombre": "W-425 JABON 212 VIP MEN 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-425-w-425-jabon-212-vip-men-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-v"
   },
   {
     "nombre": "W-434 JABON ONE MILLION 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-434-w-434-jabon-one-million-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-v"
   },
   {
     "nombre": "W-436 JABON INVICTUS 250 ML",
     "precio": "$2.000",
     "link": "https://parfums.cl/w-436-w-436-jabon-invictus-250-ml",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-glicerina-250-ml-v"
   },
   {
     "nombre": "W-707 JABON BARRA RALPH 100GR DAM",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-707-w-707-jabon-barra-ralph-100gr-dam",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-dama-100-gr"
   },
   {
     "nombre": "W-746 JABON BARRA 212 SEXY 100GR DAM",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-746-w-746-jabon-barra-212-sexy-100gr-dam",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-dama-100-gr"
   },
   {
     "nombre": "W-757 JABON BARRA LA VIDA ES B 100GR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-757-w-757-jabon-barra-la-vida-es-b-100gr",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-dama-100-gr"
   },
   {
     "nombre": "W-901 JABON BARRA DRAKKAR 100GR VAR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-901-w-901-jabon-barra-drakkar-100gr-var",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "W-922 JABON BARRA AQUA D G 100GR VAR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-922-w-922-jabon-barra-aqua-d-g-100gr-var",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "W-934 JABON BARRA ONE MILLION 100GR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-934-w-934-jabon-barra-one-million-100gr",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "W-936 JABON BARRA INVICTUS 100GR VAR",
     "precio": "$1.100",
     "link": "https://parfums.cl/w-936-w-936-jabon-barra-invictus-100gr-var",
-    "categoria": "cremas-y-jabones"
+    "categoria": "jabon-barra-varon-100-gr"
   },
   {
     "nombre": "B-902 MUESTRA SPLASH ROJO",
