@@ -119,8 +119,15 @@ export class AppComponent implements OnInit, OnDestroy {
       // navegación "fresca" (solo se resume desde background), por lo
       // que el navegador nunca revisa si hay una versión nueva del SW.
       this.checkForAppUpdate();
-      this.swUpdateInterval = setInterval(() => this.checkForAppUpdate(), 15 * 60 * 1000);
+      this.swUpdateInterval = setInterval(() => this.checkAppVersion(), 15 * 60 * 1000);
     }
+
+    // Verificación de versión independiente del Service Worker: en iOS (y en
+    // algunos navegadores móviles) el ciclo de vida del SW ("controllerchange",
+    // "update()") no siempre es confiable dentro de PWAs instaladas, por lo que
+    // esta capa adicional compara la versión embebida en el HTML que se cargó
+    // contra /version.json del servidor y fuerza una recarga completa si difieren.
+    this.checkAppVersion();
 
     // Respetar preferencia guardada; si no hay, usar preferencia del sistema
     const saved = localStorage.getItem('finanzas-dark-mode');
@@ -170,6 +177,7 @@ export class AppComponent implements OnInit, OnDestroy {
         this.hiddenAt = Date.now();
       } else {
         // Al volver a primer plano, revisar si hay una versión nueva publicada
+        this.checkAppVersion();
         this.checkForAppUpdate();
 
         const user = this.authService.getLoggedUser();
@@ -235,6 +243,45 @@ export class AppComponent implements OnInit, OnDestroy {
   // (ver listener arriba) que recarga la página automáticamente.
   private checkForAppUpdate(): void {
     navigator.serviceWorker.getRegistration().then(reg => reg?.update()).catch(() => {});
+  }
+
+  // Compara la versión embebida en el index.html que cargó esta sesión
+  // (window.__APP_VERSION__, inyectada en cada build) contra /version.json,
+  // que siempre se sirve fresco (headers no-cache). Si difieren, hay una
+  // versión nueva publicada en el servidor y forzamos una recarga completa.
+  // Esto cubre casos donde el Service Worker no se actualiza a tiempo
+  // (frecuente en iOS/PWA instalada).
+  private checkAppVersion(): void {
+    const runningVersion = (window as any).__APP_VERSION__;
+    if (!runningVersion || runningVersion === '__BUILD_DATE__') return; // build local/dev
+
+    fetch('/version.json?_=' + Date.now(), { cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (data?.version && data.version !== runningVersion) {
+          this.forceHardReload();
+        }
+      })
+      .catch(() => {});
+  }
+
+  // Limpia caches del Service Worker y desregistra los workers antes de
+  // recargar, para garantizar que la próxima carga sea 100% desde el servidor.
+  private forceHardReload(): void {
+    const cleanup: Promise<any>[] = [];
+    if ('caches' in window) {
+      cleanup.push(caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))));
+    }
+    if ('serviceWorker' in navigator) {
+      cleanup.push(
+        navigator.serviceWorker.getRegistrations().then(regs =>
+          Promise.all(regs.map(r => r.unregister()))
+        )
+      );
+    }
+    Promise.all(cleanup)
+      .catch(() => {})
+      .finally(() => window.location.reload());
   }
 
   // ─── Inactividad ──────────────────────────────────────────────────────

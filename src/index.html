@@ -21,6 +21,9 @@
       e.preventDefault();
       window.__pwaInstallPrompt = e;
     });
+    // Se reemplaza en el build (ver scripts/postbuild.js) por la fecha/hora del build.
+    // Se usa para detectar en runtime si el servidor tiene una versión más nueva.
+    window.__APP_VERSION__ = '__BUILD_DATE__';
   </script>
   </head>
   <body>
