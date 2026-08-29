@@ -3396,934 +3396,1330 @@
     "categoria": "muestras"
   },
   {
-    "nombre": "M-14 MUESTRA F14",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-14-m-14-muestra-f14",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-15 MUESTRA F15",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-15-m-15-muestra-f15",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-16 MUESTRA F16",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-16-m-16-muestra-f16",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-17 MUESTRA F17",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-17-m-17-muestra-f17",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-18 MUESTRA F18",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-18-m-18-muestra-f18",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-19 MUESTRA F19",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-19-m-19-muestra-f19",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-20 MUESTRA F20",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-20-m-20-muestra-f20",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-21 MUESTRA F21",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-21-m-21-muestra-f21",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-22 MUESTRA F22",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-22-m-22-muestra-f22",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-23 MUESTRA F23",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-23-m-23-muestra-f23",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-24 MUESTRA F24",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-24-m-24-muestra-f24",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-25 MUESTRA F25",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-25-m-25-muestra-f25",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-26 MUESTRA F26",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-26-m-26-muestra-f26",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-27 MUESTRA F27",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-27-m-27-muestra-f27",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-28 MUESTRA F28",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-28-m-28-muestra-f28",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-29 MUESTRA F29",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-29-m-29-muestra-f29",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-30 MUESTRA F30",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-30-m-30-muestra-f30",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-31 MUESTRA F31",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-31-m-31-muestra-f31",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-32 MUESTRA F32",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-32-m-32-muestra-f32",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-33 MUESTRA F33",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-33-m-33-muestra-f33",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-34 MUESTRA F34",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-34-m-34-muestra-f34",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-35 MUESTRA F35",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-35-m-35-muestra-f35",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-36 MUESTRA F36",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-36-m-36-muestra-f36",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-37 MUESTRA F37",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-37-m-37-muestra-f37",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-38 MUESTRA F38",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-38-m-38-muestra-f38",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-39 MUESTRA F39",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-39-m-39-muestra-f39",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-40 MUESTRA F40",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-40-m-40-muestra-f40",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-41 MUESTRA F41",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-41-m-41-muestra-f41",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-42 MUESTRA F42",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-42-m-42-muestra-f42",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-43 MUESTRA F43",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-43-m-43-muestra-f43",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-44 MUESTRA F44",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-44-m-44-muestra-f44",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-45 MUESTRA F45",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-45-m-45-muestra-f45",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-46 MUESTRA F46",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-46-m-46-muestra-f46",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-47 MUESTRA F47",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-47-m-47-muestra-f47",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-48 MUESTRA F48",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-48-m-48-muestra-f48",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-49 MUESTRA F49",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-49-m-49-muestra-f49",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-50 MUESTRA F50",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-50-m-50-muestra-f50",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-51 MUESTRA F51",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-51-m-51-muestra-f51",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-52 MUESTRA F52",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-52-m-52-muestra-f52",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-53 MUESTRA F53",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-53-m-53-muestra-f53",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-54 MUESTRA F 54",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-54-m-54-muestra-f-54",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-55 MUESTRA F 55",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-55-m-55-muestra-f-55",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-56 MUESTRA F56",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-56-m-56-muestra-f56",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-57 MUESTRA F57",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-57-m-57-muestra-f57",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-58 MUESTRA F58",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-58-m-58-muestra-f58",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-59 MUESTRA F59",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-59-m-59-muestra-f59",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-60 MUESTRA F60",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-60-m-60-muestra-f60",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-61 MUESTRA F61",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-61-m-61-muestra-f61",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-62 MUESTRA F62",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-62-m-62-muestra-f62",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-63 MUESTRA F63",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-63-m-63-muestra-f63",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-64 MUESTRA F64",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-64-m-64-muestra-f64",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-65 MUESTRA F65",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-65-m-65-muestra-f65",
-    "categoria": "muestra-dama"
-  },
-  {
-    "nombre": "M-66 MUESTRA F66",
-    "precio": "$250",
-    "link": "https://parfums.cl/m-66-m-66-muestra-f66",
-    "categoria": "muestra-dama"
-  },
-  {
     "nombre": "M-130 MUESTRA H30",
     "precio": "$250",
     "link": "https://parfums.cl/m-130-m-130-muestra-h30",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-131 MUESTRA H31",
     "precio": "$250",
     "link": "https://parfums.cl/m-131-m-131-muestra-h31",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-132 MUESTRA H32",
     "precio": "$250",
     "link": "https://parfums.cl/m-132-m-132-muestra-h32",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-133 MUESTRA H33",
     "precio": "$250",
     "link": "https://parfums.cl/m-133-m-133-muestra-h33",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-134 MUESTRA H34",
     "precio": "$250",
     "link": "https://parfums.cl/m-134-m-134-muestra-h34",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-135 MUESTRA H35",
     "precio": "$250",
     "link": "https://parfums.cl/m-135-m-135-muestra-h35",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-136 MUESTRA H36",
     "precio": "$250",
     "link": "https://parfums.cl/m-136-m-136-muestra-h36",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-137 MUESTRA H37",
     "precio": "$250",
     "link": "https://parfums.cl/m-137-m-137-muestra-h37",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-138 MUESTRA H38",
     "precio": "$250",
     "link": "https://parfums.cl/m-138-m-138-muestra-h38",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-139 MUESTRA H39",
     "precio": "$250",
     "link": "https://parfums.cl/m-139-m-139-muestra-h39",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-14 MUESTRA F14",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-14-m-14-muestra-f14",
+    "categoria": "muestras"
   },
   {
     "nombre": "M-140 MUESTRA H40",
     "precio": "$250",
     "link": "https://parfums.cl/m-140-m-140-muestra-h40",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-141 MUESTRA H41",
     "precio": "$250",
     "link": "https://parfums.cl/m-141-m-141-muestra-h41",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-142 MUESTRA H42",
     "precio": "$250",
     "link": "https://parfums.cl/m-142-m-142-muestra-h42",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-143 MUESTRA H43",
     "precio": "$250",
     "link": "https://parfums.cl/m-143-m-143-muestra-h43",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-144 MUESTRA H44",
     "precio": "$250",
     "link": "https://parfums.cl/m-144-m-144-muestra-h44",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-145 MUESTRA H45",
     "precio": "$250",
     "link": "https://parfums.cl/m-145-m-145-muestra-h45",
-    "categoria": "muestra-varon"
+    "categoria": "muestras"
   },
   {
-    "nombre": "Y-91 MUESTRA HOGAR DULCE HOGAR",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/y-91-y-91-muestra-hogar-dulce-hogar",
-    "categoria": "muestra-home-care"
+    "nombre": "M-15 MUESTRA F15",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-15-m-15-muestra-f15",
+    "categoria": "muestras"
   },
   {
-    "nombre": "Y-92 MUESTRA SINFONIA AROMATICA",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/y-92-y-92-muestra-sinfonia-aromatica",
-    "categoria": "muestra-home-care"
+    "nombre": "M-16 MUESTRA F16",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-16-m-16-muestra-f16",
+    "categoria": "muestras"
   },
   {
-    "nombre": "Y-93 MUESTRA SUSURROS DE BOSQUE",
-    "precio": "$1.000",
-    "link": "https://parfums.cl/y-93-y-93-muestra-susurros-de-bosque",
-    "categoria": "muestra-home-care"
+    "nombre": "M-17 MUESTRA F17",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-17-m-17-muestra-f17",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H01 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-601-muestra-h01-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-18 MUESTRA F18",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-18-m-18-muestra-f18",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H02 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-602-muestra-h02-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-19 MUESTRA F19",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-19-m-19-muestra-f19",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H03 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-603-muestra-h03-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-20 MUESTRA F20",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-20-m-20-muestra-f20",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H04 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-604-muestra-h04-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-21 MUESTRA F21",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-21-m-21-muestra-f21",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H05 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-605-muestra-h05-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-22 MUESTRA F22",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-22-m-22-muestra-f22",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H06 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-606-muestra-h06-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-23 MUESTRA F23",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-23-m-23-muestra-f23",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H07 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-607-muestra-h07-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-24 MUESTRA F24",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-24-m-24-muestra-f24",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H08 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-608-muestra-h08-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-25 MUESTRA F25",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-25-m-25-muestra-f25",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H09 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-609-muestra-h09-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-26 MUESTRA F26",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-26-m-26-muestra-f26",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H10 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-610-muestra-h10-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-27 MUESTRA F27",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-27-m-27-muestra-f27",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H11 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-611-muestra-h11-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-28 MUESTRA F28",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-28-m-28-muestra-f28",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H12 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-612-muestra-h12-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-29 MUESTRA F29",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-29-m-29-muestra-f29",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H13 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-613-muestra-h13-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-30 MUESTRA F30",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-30-m-30-muestra-f30",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H14 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-614-muestra-h14-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-31 MUESTRA F31",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-31-m-31-muestra-f31",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H15 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-615-muestra-h15-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-32 MUESTRA F32",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-32-m-32-muestra-f32",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H16 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-616-muestra-h16-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-33 MUESTRA F33",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-33-m-33-muestra-f33",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H17 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-617-muestra-h17-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-34 MUESTRA F34",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-34-m-34-muestra-f34",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H18 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-618-muestra-h18-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-35 MUESTRA F35",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-35-m-35-muestra-f35",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H19 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-619-muestra-h19-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-36 MUESTRA F36",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-36-m-36-muestra-f36",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H20 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-620-muestra-h20-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-37 MUESTRA F37",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-37-m-37-muestra-f37",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H21 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-621-muestra-h21-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-38 MUESTRA F38",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-38-m-38-muestra-f38",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H22 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-622-muestra-h22-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-39 MUESTRA F39",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-39-m-39-muestra-f39",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H23 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-623-muestra-h23-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-40 MUESTRA F40",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-40-m-40-muestra-f40",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H24 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-624-muestra-h24-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-41 MUESTRA F41",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-41-m-41-muestra-f41",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H25 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-625-muestra-h25-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-42 MUESTRA F42",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-42-m-42-muestra-f42",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H26 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-626-muestra-h26-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-43 MUESTRA F43",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-43-m-43-muestra-f43",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H27 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-627-muestra-h27-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-44 MUESTRA F44",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-44-m-44-muestra-f44",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H28 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-628-muestra-h28-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-45 MUESTRA F45",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-45-m-45-muestra-f45",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H29 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-629-muestra-h29-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-46 MUESTRA F46",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-46-m-46-muestra-f46",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H30 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-630-muestra-h30-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-47 MUESTRA F47",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-47-m-47-muestra-f47",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H31 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-631-muestra-h31-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-48 MUESTRA F48",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-48-m-48-muestra-f48",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H32 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-632-muestra-h32-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-49 MUESTRA F49",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-49-m-49-muestra-f49",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H33 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-633-muestra-h33-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-50 MUESTRA F50",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-50-m-50-muestra-f50",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H34 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-634-muestra-h34-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-51 MUESTRA F51",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-51-m-51-muestra-f51",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H35 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-635-muestra-h35-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-52 MUESTRA F52",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-52-m-52-muestra-f52",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H36 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-636-muestra-h36-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-53 MUESTRA F53",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-53-m-53-muestra-f53",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H37 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-637-muestra-h37-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-54 MUESTRA F 54",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-54-m-54-muestra-f-54",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H38 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-638-muestra-h38-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-55 MUESTRA F 55",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-55-m-55-muestra-f-55",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H39 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-639-muestra-h39-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-56 MUESTRA F56",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-56-m-56-muestra-f56",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H40 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-640-muestra-h40-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-57 MUESTRA F57",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-57-m-57-muestra-f57",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H41 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-641-muestra-h41-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-58 MUESTRA F58",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-58-m-58-muestra-f58",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H42 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-642-muestra-h42-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-59 MUESTRA F59",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-59-m-59-muestra-f59",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H43 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-643-muestra-h43-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-60 MUESTRA F60",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-60-m-60-muestra-f60",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H44 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-644-muestra-h44-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-61 MUESTRA F61",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-61-m-61-muestra-f61",
+    "categoria": "muestras"
   },
   {
-    "nombre": "MUESTRA H45 3 ML",
-    "precio": "$300",
-    "link": "https://parfums.cl/m-645-muestra-h45-3-ml",
-    "categoria": "muestra-varon-3-ml"
+    "nombre": "M-62 MUESTRA F62",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-62-m-62-muestra-f62",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-63 MUESTRA F63",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-63-m-63-muestra-f63",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-64 MUESTRA F64",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-64-m-64-muestra-f64",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-65 MUESTRA F65",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-65-m-65-muestra-f65",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "M-66 MUESTRA F66",
+    "precio": "$250",
+    "link": "https://parfums.cl/m-66-m-66-muestra-f66",
+    "categoria": "muestras"
   },
   {
     "nombre": "M-801 MUESTRA Q01 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-801-m-801-muestra-q01-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-802 MUESTRA Q02 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-802-m-802-muestra-q02-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-803 MUESTRA Q03 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-803-m-803-muestra-q03-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-804 MUESTRA Q04 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-804-m-804-muestra-q04-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-805 MUESTRA Q05 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-805-m-805-muestra-q05-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-806 MUESTRA Q06 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-806-m-806-muestra-q06-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-807 MUESTRA Q07 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-807-m-807-muestra-q07-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-808 MUESTRA Q08 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-808-m-808-muestra-q08-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-809 MUESTRA Q09 RED NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-809-m-809-muestra-q09-red-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-851 MUESTRA Q51 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-851-m-851-muestra-q51-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-852 MUESTRA Q52 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-852-m-852-muestra-q52-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-853 MUESTRA Q53 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-853-m-853-muestra-q53-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-854 MUESTRA Q54 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-854-m-854-muestra-q54-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-855 MUESTRA Q55 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-855-m-855-muestra-q55-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-856 MUESTRA Q56 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-856-m-856-muestra-q56-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-857 MUESTRA Q57 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-857-m-857-muestra-q57-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-858 MUESTRA Q58 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-858-m-858-muestra-q58-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-859 MUESTRA Q59 BLACK NICHO",
     "precio": "$400",
     "link": "https://parfums.cl/m-859-m-859-muestra-q59-black-nicho",
-    "categoria": "muestra-nicho"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-900 MUESTRA J00 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-900-m-900-muestra-j00-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-901 MUESTRA J01 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-901-m-901-muestra-j01-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-902 MUESTRA J02 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-902-m-902-muestra-j02-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-903 MUESTRA J03 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-903-m-903-muestra-j03-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-904 MUESTRA J04 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-904-m-904-muestra-j04-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-905 MUESTRA J05 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-905-m-905-muestra-j05-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-906 MUESTRA J06 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-906-m-906-muestra-j06-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-907 MUESTRA J07 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-907-m-907-muestra-j07-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-908 MUESTRA J08 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-908-m-908-muestra-j08-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
   },
   {
     "nombre": "M-909 MUESTRA J09 TEEN",
     "precio": "$250",
     "link": "https://parfums.cl/m-909-m-909-muestra-j09-teen",
-    "categoria": "muestras-teen"
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F01 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-501-muestra-f01-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F02 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-502-muestra-f02-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F03 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-503-muestra-f03-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F04 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-504-muestra-f04-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F05 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-505-muestra-f05-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F06 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-506-muestra-f06-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F07 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-507-muestra-f07-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F08 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-508-muestra-f08-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F09 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-509-muestra-f09-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F10 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-510-muestra-f10-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F11 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-511-muestra-f11-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F12 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-512-muestra-f12-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F13 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-513-muestra-f13-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F14 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-514-muestra-f14-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F15 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-515-muestra-f15-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F16 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-516-muestra-f16-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F17 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-517-muestra-f17-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F18 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-518-muestra-f18-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F19 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-519-muestra-f19-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F20 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-520-muestra-f20-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F21 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-521-muestra-f21-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F22 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-522-muestra-f22-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F23 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-523-muestra-f23-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F24 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-524-muestra-f24-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F25 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-525-muestra-f25-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F26 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-526-muestra-f26-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F27 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-527-muestra-f27-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F28 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-528-muestra-f28-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F29 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-529-muestra-f29-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F30 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-530-muestra-f30-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F31 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-531-muestra-f31-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F32 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-532-muestra-f32-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F33 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-533-muestra-f33-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F34 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-534-muestra-f34-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F35 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-535-muestra-f35-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F36 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-536-muestra-f36-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F37 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-537-muestra-f37-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F38 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-538-muestra-f38-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F39 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-539-muestra-f39-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F40 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-540-muestra-f40-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F41 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-541-muestra-f41-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F42 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-542-muestra-f42-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F43 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-543-muestra-f43-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F44 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-544-muestra-f44-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F45 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-545-muestra-f45-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F46 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-546-muestra-f46-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F47 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-547-muestra-f47-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F48 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-548-muestra-f48-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F49 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-549-muestra-f49-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F50 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-550-muestra-f50-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F51 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-551-muestra-f51-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F52 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-552-muestra-f52-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F53 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-553-muestra-f53-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F54 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-554-muestra-f54-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F55 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-555-muestra-f55-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F56 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-556-muestra-f56-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F57 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-557-muestra-f57-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F58 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-558-muestra-f58-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F59 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-559-muestra-f59-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F60 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-560-muestra-f60-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F61 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-561-muestra-f61-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F62 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-562-muestra-f62-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F63 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-563-muestra-f63-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F64 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-564-muestra-f64-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F65 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-565-muestra-f65-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA F66 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-566-muestra-f66-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H01 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-601-muestra-h01-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H02 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-602-muestra-h02-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H03 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-603-muestra-h03-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H04 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-604-muestra-h04-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H05 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-605-muestra-h05-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H06 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-606-muestra-h06-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H07 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-607-muestra-h07-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H08 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-608-muestra-h08-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H09 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-609-muestra-h09-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H10 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-610-muestra-h10-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H11 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-611-muestra-h11-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H12 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-612-muestra-h12-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H13 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-613-muestra-h13-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H14 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-614-muestra-h14-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H15 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-615-muestra-h15-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H16 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-616-muestra-h16-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H17 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-617-muestra-h17-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H18 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-618-muestra-h18-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H19 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-619-muestra-h19-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H20 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-620-muestra-h20-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H21 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-621-muestra-h21-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H22 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-622-muestra-h22-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H23 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-623-muestra-h23-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H24 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-624-muestra-h24-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H25 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-625-muestra-h25-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H26 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-626-muestra-h26-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H27 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-627-muestra-h27-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H28 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-628-muestra-h28-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H29 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-629-muestra-h29-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H30 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-630-muestra-h30-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H31 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-631-muestra-h31-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H32 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-632-muestra-h32-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H33 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-633-muestra-h33-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H34 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-634-muestra-h34-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H35 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-635-muestra-h35-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H36 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-636-muestra-h36-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H37 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-637-muestra-h37-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H38 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-638-muestra-h38-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H39 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-639-muestra-h39-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H40 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-640-muestra-h40-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H41 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-641-muestra-h41-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H42 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-642-muestra-h42-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H43 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-643-muestra-h43-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H44 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-644-muestra-h44-3-ml",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "MUESTRA H45 3 ML",
+    "precio": "$300",
+    "link": "https://parfums.cl/m-645-muestra-h45-3-ml",
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J00 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-920-muestra-j00-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J01 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-921-muestra-j01-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J02 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-922-muestra-j02-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J03 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-923-muestra-j03-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J04 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-924-muestra-j04-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J05 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-925-muestra-j05-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J06 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-926-muestra-j06-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J07 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-927-muestra-j07-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J08 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-928-muestra-j08-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
   },
   {
     "nombre": "MUESTRA J09 3 ML TEEN",
     "precio": "$300",
     "link": "https://parfums.cl/m-929-muestra-j09-3-ml-teen",
-    "categoria": "muestras-teen-3-ml"
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "Y-91 MUESTRA HOGAR DULCE HOGAR",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/y-91-y-91-muestra-hogar-dulce-hogar",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "Y-92 MUESTRA SINFONIA AROMATICA",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/y-92-y-92-muestra-sinfonia-aromatica",
+    "categoria": "muestras"
+  },
+  {
+    "nombre": "Y-93 MUESTRA SUSURROS DE BOSQUE",
+    "precio": "$1.000",
+    "link": "https://parfums.cl/y-93-y-93-muestra-susurros-de-bosque",
+    "categoria": "muestras"
   },
   {
     "nombre": "O-01 BOLSO BENETTON AZUL",
@@ -4401,138 +4797,138 @@
     "nombre": "O-64 BOLSO VIAJERO NEGRO",
     "precio": "$2.800",
     "link": "https://parfums.cl/o-64-o-64-bolso-viajero-negro",
-    "categoria": "bolsos-varios-colores"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "O-65 BOLSO VIAJERO LILA",
     "precio": "$2.800",
     "link": "https://parfums.cl/o-65-o-65-bolso-viajero-lila",
-    "categoria": "bolsos-varios-colores"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "O-73 MOCHILA ELEG.AZUL",
     "precio": "$8.000",
     "link": "https://parfums.cl/o-73-o-73-mochila-elegazul",
-    "categoria": "bolsos-varios-colores"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "O-76 MOCHILA ELEG.NEGRA",
     "precio": "$8.000",
     "link": "https://parfums.cl/o-76-o-76-mochila-elegnegra",
-    "categoria": "bolsos-varios-colores"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "O-77 MOCHILA ELEG.LILA",
     "precio": "$8.000",
     "link": "https://parfums.cl/o-77-o-77-mochila-eleglila",
-    "categoria": "bolsos-varios-colores"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-201 ESTUCHE PREMIUM SIN MUESTRAS",
     "precio": "$3.500",
     "link": "https://parfums.cl/x-201-x-201-estuche-premium-sin-muestras",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-202 MUESTRARIO PREMIUM SIN ATOMIZ",
     "precio": "$19.000",
     "link": "https://parfums.cl/x-202-x-202-muestrario-premium-sin-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-203 MUESTRARIO DAMA SIN ATOMIZ",
     "precio": "$10.000",
     "link": "https://parfums.cl/x-203-x-203-muestrario-dama-sin-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-204 MUESTRARIO VARON SIN ATOMIZ",
     "precio": "$10.000",
     "link": "https://parfums.cl/x-204-x-204-muestrario-varon-sin-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-205 MUESTRARIO CLASICO",
     "precio": "$20.000",
     "link": "https://parfums.cl/x-205-x-205-muestrario-clasico",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-206 MUESTRARIO NICHO",
     "precio": "$8.000",
     "link": "https://parfums.cl/x-206-x-206-muestrario-nicho",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-401 MUESTRARIO DAMA CON ATOMIZ",
     "precio": "$12.500",
     "link": "https://parfums.cl/x-401-x-401-muestrario-dama-con-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-402 MUESTRARIO VARON CON ATOMIZ",
     "precio": "$12.500",
     "link": "https://parfums.cl/x-402-x-402-muestrario-varon-con-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-403 ESTUCHE PREMIUM CON ATOMIZ",
     "precio": "$3.500",
     "link": "https://parfums.cl/x-403-x-403-estuche-premium-con-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-404 MUESTRARIO CLASICO CON ATOMIZ",
     "precio": "$25.000",
     "link": "https://parfums.cl/x-404-x-404-muestrario-clasico-con-atomiz",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "X-406 MUESTRARIO PREMIUM CON ATOM",
     "precio": "$28.000",
     "link": "https://parfums.cl/x-406-x-406-muestrario-premium-con-atom",
-    "categoria": "muestrarios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-24 BOLSA CON ASA MINI",
     "precio": "$350",
     "link": "https://parfums.cl/z-24-z-24-bolsa-con-asa-mini",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-25 PACK BOLSAs x 10 MINI CON ASA",
     "precio": "$3.000",
     "link": "https://parfums.cl/z-25-z-25-pack-bolsas-x-10-mini-con-asa",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-27 BOLSA PAPEL CON ASA",
     "precio": "$450",
     "link": "https://parfums.cl/z-27-z-27-bolsa-papel-con-asa",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-28 PACK BOLSAs x 10 GRAN CON ASA",
     "precio": "$4.000",
     "link": "https://parfums.cl/z-28-z-28-pack-bolsas-x-10-gran-con-asa",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-30 CATALOGO PARFUMS 2026",
     "precio": "$900",
     "link": "https://parfums.cl/z-30-z-30-catalogo-parfums-2026",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-400 MOLLET PARFUMS",
     "precio": "$600",
     "link": "https://parfums.cl/z-400-z-400-mollet-parfums",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   },
   {
     "nombre": "Z-906 PACK 11 MUESTRAS CATALOGO 2026",
     "precio": "$3.500",
     "link": "https://parfums.cl/z-906-z-906-pack-11-muestras-catalogo-2026",
-    "categoria": "varios"
+    "categoria": "otros-productos"
   }
 ]
