@@ -30,96 +30,6 @@
     "categoria": "ofertas"
   },
   {
-    "nombre": "B-102 BODY SPLASH ROJO",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-102-b-102-body-splash-rojo",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "B-103 BODY SPLASH VERDE",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-103-b-103-body-splash-verde",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "B-105 BODY SPLASH AMARILLO",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-105-b-105-body-splash-amarillo",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "B-106 BODY SPLASH ROSADO",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-106-b-106-body-splash-rosado",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "B-107 BODY SPLASH GRIS BLANCA",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/b-107-b-107-body-splash-gris-blanca",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-00 TEEN CLOUD (ARIANA GRANDE)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-00-j-00-teen-cloud-ariana-grande",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-01 TEEN FANTASY (BRITNEY SPEARS)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-01-j-01-teen-fantasy-britney-spears",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-02 TEEN SELENA (SELENA GOMEZ)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-02-j-02-teen-selena-selena-gomez",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-03 TEEN BOMBSHELL (V.SECRET)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-03-j-03-teen-bombshell-vsecret",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-04 TEEN THANK U NEXT (A. GRANDE)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-04-j-04-teen-thank-u-next-a-grande",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-05 TEEN MEOW (KATY PERRY)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-05-j-05-teen-meow-katy-perry",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-06 TEEN SWEET LIKE CANDY (ARIANA)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-06-j-06-teen-sweet-like-candy-ariana",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-07 TEEN LEGACY (C.RONALDO)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-07-j-07-teen-legacy-cronaldo",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-08 TEEN SPIRIT OF THE BRAVE",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-08-j-08-teen-spirit-of-the-brave",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "J-09 TEEN INVICTUS ACQUA (RABANNE)",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/j-09-j-09-teen-invictus-acqua-rabanne",
-    "categoria": "ofertas"
-  },
-  {
     "nombre": "Q-01 ENGLISH PEAR AND FREESIA 100ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-01-q-01-english-pear-and-freesia-100ml",
@@ -141,6 +51,54 @@
     "nombre": "T-36 PACK ESSIEN 3 CREMAS",
     "precio": "$14.000",
     "link": "https://parfums.cl/t-36-t-36-pack-essien-3-cremas",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-106 A.SHAVE POLO BLUE 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-106-w-106-ashave-polo-blue-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-114 A.SHAVE 212 FOR MEN 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-114-w-114-ashave-212-for-men-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-118 A.SHAVE 212 SAUVAGE 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-118-w-118-ashave-212-sauvage-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-122 A.SHAVE ACQUA D.GIO 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-122-w-122-ashave-acqua-dgio-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-124 A.SHAVE BOSS 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-124-w-124-ashave-boss-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-127 A.SHAVE XS BLACK MEN 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-127-w-127-ashave-xs-black-men-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-134 A.SHAVE ONE MILLION 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-134-w-134-ashave-one-million-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "W-136 A.SHAVE INVICTUS 100 ML",
+    "precio": "$2.200",
+    "link": "https://parfums.cl/w-136-w-136-ashave-invictus-100-ml",
     "categoria": "ofertas"
   },
   {
@@ -2400,15 +2358,105 @@
     "categoria": "linea-essien"
   },
   {
+    "nombre": "J-00 TEEN CLOUD (ARIANA GRANDE)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-00-j-00-teen-cloud-ariana-grande",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-01 TEEN FANTASY (BRITNEY SPEARS)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-01-j-01-teen-fantasy-britney-spears",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-02 TEEN SELENA (SELENA GOMEZ)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-02-j-02-teen-selena-selena-gomez",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-03 TEEN BOMBSHELL (V.SECRET)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-03-j-03-teen-bombshell-vsecret",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-04 TEEN THANK U NEXT (A. GRANDE)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-04-j-04-teen-thank-u-next-a-grande",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-05 TEEN MEOW (KATY PERRY)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-05-j-05-teen-meow-katy-perry",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-06 TEEN SWEET LIKE CANDY (ARIANA)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-06-j-06-teen-sweet-like-candy-ariana",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-07 TEEN LEGACY (C.RONALDO)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-07-j-07-teen-legacy-cronaldo",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-08 TEEN SPIRIT OF THE BRAVE",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-08-j-08-teen-spirit-of-the-brave",
+    "categoria": "linea-juvenil"
+  },
+  {
+    "nombre": "J-09 TEEN INVICTUS ACQUA (RABANNE)",
+    "precio": "$4.000",
+    "link": "https://parfums.cl/j-09-j-09-teen-invictus-acqua-rabanne",
+    "categoria": "linea-juvenil"
+  },
+  {
     "nombre": "B-101 COLONIA SPLASH CELESTE",
     "precio": "$3.300",
     "link": "https://parfums.cl/b-101-b-101-colonia-splash-celeste",
     "categoria": "colonias"
   },
   {
+    "nombre": "B-102 BODY SPLASH ROJO",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-102-b-102-body-splash-rojo",
+    "categoria": "colonias"
+  },
+  {
+    "nombre": "B-103 BODY SPLASH VERDE",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-103-b-103-body-splash-verde",
+    "categoria": "colonias"
+  },
+  {
     "nombre": "B-104 BODY SPLASH VIOLETA",
     "precio": "$3.000",
     "link": "https://parfums.cl/b-104-b-104-body-splash-violeta",
+    "categoria": "colonias"
+  },
+  {
+    "nombre": "B-105 BODY SPLASH AMARILLO",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-105-b-105-body-splash-amarillo",
+    "categoria": "colonias"
+  },
+  {
+    "nombre": "B-106 BODY SPLASH ROSADO",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-106-b-106-body-splash-rosado",
+    "categoria": "colonias"
+  },
+  {
+    "nombre": "B-107 BODY SPLASH GRIS BLANCA",
+    "precio": "$3.000",
+    "link": "https://parfums.cl/b-107-b-107-body-splash-gris-blanca",
     "categoria": "colonias"
   },
   {
@@ -2925,54 +2973,6 @@
     "nombre": "W-057 CREMA LA VIDA ES BELLA 250 ML",
     "precio": "$2.800",
     "link": "https://parfums.cl/w-057-w-057-crema-la-vida-es-bella-250-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-106 A.SHAVE POLO BLUE 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-106-w-106-ashave-polo-blue-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-114 A.SHAVE 212 FOR MEN 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-114-w-114-ashave-212-for-men-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-118 A.SHAVE 212 SAUVAGE 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-118-w-118-ashave-212-sauvage-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-122 A.SHAVE ACQUA D.GIO 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-122-w-122-ashave-acqua-dgio-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-124 A.SHAVE BOSS 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-124-w-124-ashave-boss-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-127 A.SHAVE XS BLACK MEN 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-127-w-127-ashave-xs-black-men-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-134 A.SHAVE ONE MILLION 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-134-w-134-ashave-one-million-100-ml",
-    "categoria": "cremas-y-jabones"
-  },
-  {
-    "nombre": "W-136 A.SHAVE INVICTUS 100 ML",
-    "precio": "$2.200",
-    "link": "https://parfums.cl/w-136-w-136-ashave-invictus-100-ml",
     "categoria": "cremas-y-jabones"
   },
   {
