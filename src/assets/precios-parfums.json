@@ -2286,148 +2286,34 @@
     "categoria": "perfumes-parfums"
   },
   {
-    "nombre": "Y-01 DIFUSOR HOGAR DULCE HOGAR",
-    "precio": "$7.500",
-    "link": "https://parfums.cl/y-01-y-01-difusor-hogar-dulce-hogar",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-02 DIFUSOR SINFONIA AROMATICA",
-    "precio": "$7.500",
-    "link": "https://parfums.cl/y-02-y-02-difusor-sinfonia-aromatica",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-03 DIFUSOR SUSURROS DEL BOSQUE",
-    "precio": "$7.500",
-    "link": "https://parfums.cl/y-03-y-03-difusor-susurros-del-bosque",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-11 AMBIENTADOR HOGAR DULCE HOGAR",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/y-11-y-11-ambientador-hogar-dulce-hogar",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-12 AMBIENTADOR SINFONIA AROMATICA",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/y-12-y-12-ambientador-sinfonia-aromatica",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-13 AMBIENTADOR SUSURROS DE BOSQUE",
-    "precio": "$5.000",
-    "link": "https://parfums.cl/y-13-y-13-ambientador-susurros-de-bosque",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-21 RECARGA HOGAR DULCE HOGAR",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/y-21-y-21-recarga-hogar-dulce-hogar",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-22 RECARGA SINFONIA AROMATICA",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/y-22-y-22-recarga-sinfonia-aromatica",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "Y-23 RECARGA SUSURROS DE BOSQUE",
-    "precio": "$3.000",
-    "link": "https://parfums.cl/y-23-y-23-recarga-susurros-de-bosque",
-    "categoria": "linea-home-care"
-  },
-  {
-    "nombre": "T-01 CREMA BABA DE CARACOL",
-    "precio": "$5.500",
-    "link": "https://parfums.cl/t-01-t-01-crema-baba-de-caracol",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-02 CREMA GUSANO DE SEDA",
-    "precio": "$4.500",
-    "link": "https://parfums.cl/t-02-t-02-crema-gusano-de-seda",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-03 CREMA PERFECTION",
-    "precio": "$8.000",
-    "link": "https://parfums.cl/t-03-t-03-crema-perfection",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-04 CREMA DE PROPOLEO",
-    "precio": "$4.500",
-    "link": "https://parfums.cl/t-04-t-04-crema-de-propoleo",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-05 CREMA TOTAL 5",
-    "precio": "$4.750",
-    "link": "https://parfums.cl/t-05-t-05-crema-total-5",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-06 CREMA CELULAS MADRE",
-    "precio": "$6.500",
-    "link": "https://parfums.cl/t-06-t-06-crema-celulas-madre",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-11 CREMA LIFT EXTREME",
-    "precio": "$4.250",
-    "link": "https://parfums.cl/t-11-t-11-crema-lift-extreme",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-12 GEL PHYTOCOMPLEX",
-    "precio": "$3.800",
-    "link": "https://parfums.cl/t-12-t-12-gel-phytocomplex",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-15 CREMA SKIN SCRUB",
-    "precio": "$3.500",
-    "link": "https://parfums.cl/t-15-t-15-crema-skin-scrub",
-    "categoria": "linea-essien"
-  },
-  {
-    "nombre": "T-16 CREMA DERMACARE",
-    "precio": "$4.000",
-    "link": "https://parfums.cl/t-16-t-16-crema-dermacare",
-    "categoria": "linea-essien"
-  },
-  {
     "nombre": "T-41 MASCARA DE TRATAMIENTO",
     "precio": "$2.500",
     "link": "https://parfums.cl/t-41-t-41-mascara-de-tratamiento",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-42 SHAMPOO",
     "precio": "$3.200",
     "link": "https://parfums.cl/t-42-t-42-shampoo",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-43 ACEITE NUTRITIVO",
     "precio": "$3.500",
     "link": "https://parfums.cl/t-43-t-43-aceite-nutritivo",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-44 ACONDICIONADOR",
     "precio": "$3.200",
     "link": "https://parfums.cl/t-44-t-44-acondicionador",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "T-50 SHAMPOO - ACONDICIONADOR",
     "precio": "$6.000",
     "link": "https://parfums.cl/t-50-t-50-shampoo-acondicionador",
-    "categoria": "linea-essien"
+    "categoria": "linea-capilar"
   },
   {
     "nombre": "J-00 TEEN CLOUD (ARIANA GRANDE)",
