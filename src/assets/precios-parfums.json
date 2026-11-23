@@ -201,91 +201,91 @@
     "nombre": "Q-03 LOVE DON`T BE SHY KILIAN 100ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-03-q-03-love-dont-be-shy-kilian-100ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-04 SOLEIL BLANC 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-04-q-04-soleil-blanc-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-05 BACCARAT ROUGE 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-05-q-05-baccarat-rouge-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-06 BIANCO LATTE 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-06-q-06-bianco-latte-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-07 ORIANA 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-07-q-07-oriana-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-08 ATTRAPE-REVES 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-08-q-08-attrape-reves-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-09 BLEECKER STREET 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-09-q-09-bleecker-street-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-dama-100-ml"
   },
   {
     "nombre": "Q-51 SANTAL 33 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-51-q-51-santal-33-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-52 OMBRÈ LEATHER 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-52-q-52-ombre-leather-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-53 SILVER MOUNTAIN WATER EDP 100",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-53-q-53-silver-mountain-water-edp-100",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-54 AVENTUS EDP 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-54-q-54-aventus-edp-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-56 BORN IN ROMA UOMO 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-56-q-56-born-in-roma-uomo-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-57 ERBA PURA XERJOFF 100 ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-57-q-57-erba-pura-xerjoff-100-ml",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-58 L`IMMENSITE LOUIS VUITTON 100",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-58-q-58-limmensite-louis-vuitton-100",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "Q-59 MARLY ALTHAIR 100",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-59-q-59-marly-althair-100",
-    "categoria": "perfumes-nicho"
+    "categoria": "nicho-varon-100-ml"
   },
   {
     "nombre": "F-01 PALOMA PICASSO 100 ML.",
@@ -2799,12 +2799,6 @@
     "nombre": "P-018 PACK P.50ml + CREMA C.HERRERA",
     "precio": "$7.000",
     "link": "https://parfums.cl/p-018-p-018-pack-p50ml-crema-cherrera",
-    "categoria": "pack"
-  },
-  {
-    "nombre": "P-027 PACK P.50ml + CREMA BE DELIC.",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-027-p-027-pack-p50ml-crema-be-delic",
     "categoria": "pack"
   },
   {
