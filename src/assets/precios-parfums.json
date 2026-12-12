@@ -1266,9 +1266,33 @@
     "categoria": "ofertas"
   },
   {
+    "nombre": "F-934 LADY MILLION EMPIRE 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-934-f-934-lady-million-empire-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-934 LADY MILLION EMPIRE 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-934-f-934-lady-million-empire-50-ml",
+    "categoria": "ofertas"
+  },
+  {
     "nombre": "F-939 BOSS WOMAN 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-939-f-939-boss-woman-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-939 BOSS WOMAN 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-939-f-939-boss-woman-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-939 BOSS WOMAN 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-939-f-939-boss-woman-50-ml",
     "categoria": "ofertas"
   },
   {
@@ -1278,15 +1302,51 @@
     "categoria": "ofertas"
   },
   {
+    "nombre": "F-951 SI (ARMANI) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-951-f-951-si-armani-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-951 SI (ARMANI) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-951-f-951-si-armani-50-ml",
+    "categoria": "ofertas"
+  },
+  {
     "nombre": "F-952 ULTRAVIOLET 100 ML.",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-952-f-952-ultraviolet-100-ml",
     "categoria": "ofertas"
   },
   {
+    "nombre": "F-952 ULTRAVIOLET 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-952-f-952-ultraviolet-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-952 ULTRAVIOLET 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-952-f-952-ultraviolet-50-ml",
+    "categoria": "ofertas"
+  },
+  {
     "nombre": "F-963 LIVE IRRESISTIBLE (GIV) 100 ML",
     "precio": "$8.500",
     "link": "https://parfums.cl/d-963-f-963-live-irresistible-giv-100-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-963 LIVE IRRESISTIBLE (GIV) 20 ML",
+    "precio": "$3.250",
+    "link": "https://parfums.cl/e-963-f-963-live-irresistible-giv-20-ml",
+    "categoria": "ofertas"
+  },
+  {
+    "nombre": "F-963 LIVE IRRESISTIBLE (GIV) 50 ML",
+    "precio": "$5.500",
+    "link": "https://parfums.cl/n-963-f-963-live-irresistible-giv-50-ml",
     "categoria": "ofertas"
   },
   {
@@ -2172,66 +2232,6 @@
     "categoria": "ofertas"
   },
   {
-    "nombre": "P-005 PACK P.50ml + CREMA CHANEL 5",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-005-p-005-pack-p50ml-crema-chanel-5",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-007 PACK P.50ml + CREMA RALPH",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-007-p-007-pack-p50ml-crema-ralph",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-009 PACK P.50ml + CREMA TRESOR",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-009-p-009-pack-p50ml-crema-tresor",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-018 PACK P.50ml + CREMA C.HERRERA",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-018-p-018-pack-p50ml-crema-cherrera",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-027 PACK P.50ml + CREMA BE DELIC.",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-027-p-027-pack-p50ml-crema-be-delic",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-028 PACK P.50ml + CREMA CK ONE",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-028-p-028-pack-p50ml-crema-ck-one",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-036 PACK P.50ml + CREMA TOMMY GIRL",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-036-p-036-pack-p50ml-crema-tommy-girl",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-040 PACK P.50ml + CREMA AMOR AMOR",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-040-p-040-pack-p50ml-crema-amor-amor",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-043 PACK P.50ml + CREMA GOOD GIRL",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-043-p-043-pack-p50ml-crema-good-girl",
-    "categoria": "ofertas"
-  },
-  {
-    "nombre": "P-045 PACK P.50ml + CREMA HALLOWEEN",
-    "precio": "$7.000",
-    "link": "https://parfums.cl/p-045-p-045-pack-p50ml-crema-halloween",
-    "categoria": "ofertas"
-  },
-  {
     "nombre": "Q-01 ENGLISH PEAR AND FREESIA 100ML",
     "precio": "$13.000",
     "link": "https://parfums.cl/q-01-q-01-english-pear-and-freesia-100ml",
@@ -2338,36 +2338,6 @@
     "precio": "$13.000",
     "link": "https://parfums.cl/q-59-q-59-marly-althair-100",
     "categoria": "perfumes-nicho"
-  },
-  {
-    "nombre": "F-934 LADY MILLION EMPIRE 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-934-f-934-lady-million-empire-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-939 BOSS WOMAN 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-939-f-939-boss-woman-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-951 SI (ARMANI) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-951-f-951-si-armani-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-952 ULTRAVIOLET 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-952-f-952-ultraviolet-20-ml",
-    "categoria": "perfumes-parfums"
-  },
-  {
-    "nombre": "F-963 LIVE IRRESISTIBLE (GIV) 20 ML",
-    "precio": "$3.250",
-    "link": "https://parfums.cl/e-963-f-963-live-irresistible-giv-20-ml",
-    "categoria": "perfumes-parfums"
   },
   {
     "nombre": "Y-01 DIFUSOR HOGAR DULCE HOGAR",
@@ -2830,6 +2800,66 @@
     "precio": "$3.000",
     "link": "https://parfums.cl/s-921-s-921-s-400-212-vip-ch",
     "categoria": "colonias"
+  },
+  {
+    "nombre": "P-005 PACK P.50ml + CREMA CHANEL 5",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-005-p-005-pack-p50ml-crema-chanel-5",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-007 PACK P.50ml + CREMA RALPH",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-007-p-007-pack-p50ml-crema-ralph",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-009 PACK P.50ml + CREMA TRESOR",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-009-p-009-pack-p50ml-crema-tresor",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-018 PACK P.50ml + CREMA C.HERRERA",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-018-p-018-pack-p50ml-crema-cherrera",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-027 PACK P.50ml + CREMA BE DELIC.",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-027-p-027-pack-p50ml-crema-be-delic",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-028 PACK P.50ml + CREMA CK ONE",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-028-p-028-pack-p50ml-crema-ck-one",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-036 PACK P.50ml + CREMA TOMMY GIRL",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-036-p-036-pack-p50ml-crema-tommy-girl",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-040 PACK P.50ml + CREMA AMOR AMOR",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-040-p-040-pack-p50ml-crema-amor-amor",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-043 PACK P.50ml + CREMA GOOD GIRL",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-043-p-043-pack-p50ml-crema-good-girl",
+    "categoria": "pack"
+  },
+  {
+    "nombre": "P-045 PACK P.50ml + CREMA HALLOWEEN",
+    "precio": "$7.000",
+    "link": "https://parfums.cl/p-045-p-045-pack-p50ml-crema-halloween",
+    "categoria": "pack"
   },
   {
     "nombre": "P-046 PACK P.50ml + CREMA 212 SEXY",
