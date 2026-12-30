@@ -1,0 +1,48 @@
+name: Publicar la app
+
+# Publica la rama master en la app de verdad (canal live).
+# Se ejecuta a mano, o desde actualizar-precios.yml cuando cambian los precios.
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT:
+        required: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # De a una: así una publicación antigua nunca queda encima de una nueva
+    concurrency:
+      group: publicar-live
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      checks: write
+
+    steps:
+      - name: Checkout de lo último en master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build de producción
+        run: npm run build -- --configuration production
+
+      - name: Publicar en Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: finanzas-c18fd
