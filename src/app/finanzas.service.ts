@@ -7,6 +7,9 @@ import {
   updateDoc,
   deleteDoc,
   doc,
+  setDoc,
+  getDoc,
+  getDocsFromServer,
   query,
   where,
 } from '@angular/fire/firestore';
@@ -83,6 +86,11 @@ export function calcularBalance(entradas: EntradaFinanciera[], perfil: string): 
   return calcularTotalIngresos(entradas, perfil) - calcularTotalGastos(entradas, perfil);
 }
 
+/** El sueldo del perfil. Se agrega solo cada mes y siempre cuenta como recibido. */
+export function esSueldo(e: { tipo: string; descripcion?: string }): boolean {
+  return e.tipo === 'Ingreso' && /^\s*sueldo\b/i.test(e.descripcion ?? '');
+}
+
 const PROFILE_KEY = 'finanzas-active-profile';
 const PROFILES = ['Carlos Seguel', 'Katherine San Cristobal'];
 
@@ -106,7 +114,7 @@ const DEFAULT_ENTRIES_CARLOS: Omit<EntradaFinanciera, 'id' | 'mes' | 'anio'>[] =
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'POLLA Talca', montoMensual: 15000, monto: 15000, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'VTR Talca', montoMensual: 16000, monto: 16000, estado: 'Pendiente' },
   { tipo: 'Gasto', persona: 'Carlos Seguel', categoria: 'Gasto', descripcion: 'Aseo Santiago', montoMensual: 60000, monto: 60000, estado: 'Pendiente' },
-  { tipo: 'Ingreso', persona: 'Carlos Seguel', categoria: 'Ingreso', fuente: 'Banchile Pagos', descripcion: 'Sueldo', montoMensual: 3045000, monto: 3045000, estado: 'Pendiente' },
+  { tipo: 'Ingreso', persona: 'Carlos Seguel', categoria: 'Ingreso', fuente: 'Banchile Pagos', descripcion: 'Sueldo', montoMensual: 3045000, monto: 3045000, estado: 'Pagado' },
   { tipo: 'Ingreso', persona: 'Carlos Seguel', categoria: 'Ingreso', fuente: 'Mama', descripcion: 'Abono Arriendo Depto', montoMensual: 100000, monto: 100000, estado: 'Pendiente' },
   { tipo: 'Ingreso', persona: 'Carlos Seguel', categoria: 'Ingreso', fuente: 'Papa', descripcion: 'Movistar, GPS JAC, Estacionamiento Talca', montoMensual: 238000, monto: 238000, estado: 'Pendiente' },
   { tipo: 'Ingreso', persona: 'Carlos Seguel', categoria: 'Ingreso', fuente: 'Alan', descripcion: 'Plataformas Streaming', montoMensual: 5000, monto: 5000, estado: 'Pendiente' },
@@ -230,6 +238,53 @@ export class FinanzasService {
     });
   }
 
+  /**
+   * Deja el sueldo del mes en curso agregado y como recibido. Usa el monto del mes
+   * anterior; si no hubo, el de la plantilla. El id es fijo por mes para que dos
+   * dispositivos no lo dupliquen, y se lee del servidor para no crearlo sin conexión.
+   */
+  async asegurarSueldo(perfil: string): Promise<void> {
+    const base = this.getDefaultEntriesForProfile(perfil).find(esSueldo);
+    if (!base) return;
+
+    const hoy = new Date();
+    const mes = hoy.getMonth() + 1;
+    const anio = hoy.getFullYear();
+    const actuales = await this.sueldosDelMes(perfil, mes, anio);
+    if (actuales.some(e => e.estado === 'Pagado')) return;
+    if (actuales.length > 0) {
+      await this.updateEntry(actuales[0].id, { estado: 'Pagado' });
+      return;
+    }
+
+    const previo = new Date(anio, mes - 2, 1);
+    const [anterior] = await this.sueldosDelMes(perfil, previo.getMonth() + 1, previo.getFullYear());
+    let monto = anterior?.montoMensual ?? anterior?.monto;
+    if (!monto) {
+      const plantilla = await getDoc(doc(this.firestore, `plantillas_${perfil.replace(/\s/g, '_')}`, base.descripcion));
+      monto = (plantilla.exists() ? plantilla.data()?.['montoMensual'] : undefined) ?? base.monto;
+    }
+    const id = `sueldo-${perfil.split(' ')[0].toLowerCase()}-${anio}-${String(mes).padStart(2, '0')}`;
+    await setDoc(
+      doc(this.firestore, 'entradas', id),
+      this.cleanEntry({ ...base, fuente: anterior?.fuente ?? base.fuente, monto, montoMensual: monto, estado: 'Pagado', mes, anio })
+    );
+  }
+
+  private async sueldosDelMes(perfil: string, mes: number, anio: number): Promise<EntradaFinanciera[]> {
+    const q = query(collection(this.firestore, 'entradas'), where('mes', '==', mes), where('anio', '==', anio));
+    const snap = await getDocsFromServer(q);
+    return snap.docs
+      .map(d => ({ ...(d.data() as EntradaFinanciera), id: d.id }))
+      .filter(e => e.persona === perfil && esSueldo(e));
+  }
+
+  /** Perfiles que ya tienen sueldo en el mes: al copiar o cargar la plantilla no se les repite. */
+  private async perfilesConSueldo(mes: number, anio: number): Promise<Set<string>> {
+    const entradas = await this.getEntradasMes(mes, anio);
+    return new Set(entradas.filter(esSueldo).map(e => e.persona));
+  }
+
   async duplicarDesdeAnterior(): Promise<void> {
     const { mes, anio } = this.mesSubject.getValue();
     const fechaAnterior = new Date(anio, mes - 2, 1);
@@ -241,9 +296,11 @@ export class FinanzasService {
       const sub = (collectionData(q, { idField: 'id' }) as Observable<EntradaFinanciera[]>)
         .subscribe((data) => { resolve(data); sub.unsubscribe(); });
     });
+    const conSueldo = await this.perfilesConSueldo(mes, anio);
     for (const entrada of snap) {
+      if (esSueldo(entrada) && conSueldo.has(entrada.persona)) continue;
       const { id, ...rest } = entrada;
-      await addDoc(ref, this.cleanEntry({ ...rest, mes, anio, estado: 'Pendiente' }));
+      await addDoc(ref, this.cleanEntry({ ...rest, mes, anio, estado: esSueldo(entrada) ? 'Pagado' : 'Pendiente' }));
     }
   }
 
@@ -254,7 +311,9 @@ export class FinanzasService {
       ...DEFAULT_ENTRIES_CARLOS.map((e) => ({ ...e, mes, anio })),
       ...DEFAULT_ENTRIES_KATHY.map((e) => ({ ...e, mes, anio })),
     ];
+    const conSueldo = await this.perfilesConSueldo(mes, anio);
     for (const entrada of todas) {
+      if (esSueldo(entrada) && conSueldo.has(entrada.persona)) continue;
       await addDoc(ref, this.cleanEntry(entrada));
     }
   }

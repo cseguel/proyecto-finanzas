@@ -31,6 +31,13 @@
 
     <ng-container *ngIf="tieneEntradas">
 
+      <!-- Mes que solo tiene el sueldo automático -->
+      <div *ngIf="soloSueldo" class="card mb-4 p-4">
+        <p class="font-bold">Este mes solo tiene tu sueldo</p>
+        <p class="mt-0.5 text-sm text-slate-400">Carga la plantilla para agregar tus gastos e ingresos habituales.</p>
+        <button type="button" (click)="showSeedModal = true" class="btn btn-secondary mt-3 w-full">Cargar plantilla base</button>
+      </div>
+
       <!-- Tipo -->
       <div class="seg" role="group" aria-label="Tipo de registro">
         <button *ngFor="let t of tiposFiltro" type="button" (click)="setFilter(t.id)" class="seg-btn"

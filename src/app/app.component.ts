@@ -204,6 +204,8 @@ export class AppComponent implements OnInit, OnDestroy {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
           if (perfil) {
             this.finanzasService.setActiveProfile(perfil);
+            this.finanzasService.asegurarSueldo(perfil)
+              .catch(e => console.warn('No se pudo agregar el sueldo del mes', e));
             this.loadNavTabs();
             this.subscribeToNotificaciones(perfil);
             // Redirigir al home según perfil
