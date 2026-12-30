@@ -18,6 +18,6 @@ messaging.onBackgroundMessage((payload) => {
   const body  = payload.notification?.body  ?? '';
   self.registration.showNotification(title, {
     body,
-    icon: '/assets/icons/logo-192.png',
+    icon: '/assets/icons/logo-playa-192.png',
   });
 });

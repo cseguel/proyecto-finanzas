@@ -11,31 +11,31 @@
   "lang": "es",
   "icons": [
     {
-      "src": "assets/icons/logo-96.png",
+      "src": "assets/icons/logo-playa-96.png",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/logo-192.png",
+      "src": "assets/icons/logo-playa-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/logo-512.png",
+      "src": "assets/icons/logo-playa-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icons/logo-maskable-192.png",
+      "src": "assets/icons/logo-playa-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "assets/icons/logo-maskable-512.png",
+      "src": "assets/icons/logo-playa-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -43,7 +43,7 @@
   ],
   "screenshots": [
     {
-      "src": "assets/icons/logo-512.png",
+      "src": "assets/icons/logo-playa-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "form_factor": "narrow",
@@ -62,7 +62,7 @@
       "url": "/ingresar",
       "icons": [
         {
-          "src": "assets/icons/logo-96.png",
+          "src": "assets/icons/logo-playa-96.png",
           "sizes": "96x96"
         }
       ]
@@ -73,7 +73,7 @@
       "url": "/finanzas",
       "icons": [
         {
-          "src": "assets/icons/logo-96.png",
+          "src": "assets/icons/logo-playa-96.png",
           "sizes": "96x96"
         }
       ]
