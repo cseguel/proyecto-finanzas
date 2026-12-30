@@ -27,8 +27,43 @@
     // Se usa para detectar en runtime si el servidor tiene una versión más nueva.
     window.__APP_VERSION__ = '__BUILD_DATE__';
   </script>
+  <style>
+    #arranque { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; background: #3b1650; color: #fff; font-family: 'Hanken Grotesk', system-ui, sans-serif; text-align: center; }
+    #arranque[hidden] { display: none; }
+    #arranque img { width: 112px; height: 112px; border-radius: 50%; }
+    #arranque strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    #arranque p { margin: 0; color: #d8c4e4; font-size: 1rem; font-variant-numeric: tabular-nums; }
+    .arranque-barra { width: min(240px, 70vw); height: 6px; margin-top: 10px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.2); }
+    .arranque-barra span { display: block; width: 35%; height: 100%; border-radius: 3px; background: #fff; animation: arranque 1.2s ease-in-out infinite alternate; }
+    .con-avance .arranque-barra span { animation: none; transition: width 0.2s; }
+    #arranque button { margin-top: 12px; min-height: 44px; padding: 0 20px; border: 0; border-radius: 12px; background: #fff; color: #3b1650; font: inherit; font-weight: 700; }
+    @keyframes arranque { from { transform: translateX(-60%); } to { transform: translateX(245%); } }
+    @media (prefers-reduced-motion: reduce) { .arranque-barra span { animation: none; } }
+  </style>
   </head>
   <body>
+    <!-- Se ve mientras carga la app y al descargar una actualización (actualizacion.service.ts) -->
+    <div id="arranque" role="status">
+      <img src="assets/icons/logo-playa-192.png" alt="" />
+      <strong>NuestrApp</strong>
+      <p class="arranque-texto">Abriendo…</p>
+      <div class="arranque-barra"><span></span></div>
+      <button type="button" hidden onclick="location.reload()">Reintentar</button>
+    </div>
+    <script>
+      (function () {
+        var el = document.getElementById('arranque'), texto = el.querySelector('.arranque-texto');
+        try {
+          var anterior = localStorage.getItem('napp-version');
+          if (anterior && anterior !== window.__APP_VERSION__) texto.textContent = 'Descargando la última versión…';
+        } catch (e) {}
+        setTimeout(function () {
+          if (el.hidden || el.classList.contains('con-avance')) return;
+          texto.textContent = 'Está tardando más de lo normal. Revisa tu conexión.';
+          el.querySelector('button').hidden = false;
+        }, 20000);
+      })();
+    </script>
     <app-root></app-root>
   </body>
 </html>

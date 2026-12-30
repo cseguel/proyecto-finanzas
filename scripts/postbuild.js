@@ -1,31 +1,38 @@
-// Script post-build: inyecta un identificador único de versión en el Service Worker
-// y en index.html, y genera version.json para que la app pueda detectar en runtime
-// si hay una versión más nueva publicada en el servidor (ver checkVersionMismatch
-// en app.component.ts). Esto es necesario porque en PWAs instaladas (sobre todo iOS)
-// el Service Worker y los headers Cache-Control no siempre garantizan que se cargue
-// la última versión.
+// Script post-build: calcula la versión de la app, la inyecta en el Service Worker
+// y en index.html, y genera version.json para que la app detecte si hay una versión
+// más nueva publicada y la descargue (ver src/app/actualizacion.service.ts).
+//
+// La versión depende del contenido: publicar de nuevo sin cambios no obliga a
+// nadie a descargar otra vez.
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
-const buildDate = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-const distDir = path.join(__dirname, '..', 'dist', 'proyecto-finanzas');
+const distDir = process.argv[2] || path.join(__dirname, '..', 'dist', 'proyecto-finanzas');
 
-// 1. Inyectar BUILD_DATE en el Service Worker (nombre de caché único por build)
-const swFile = path.join(distDir, 'nuestrapp-sw.js');
-let swContent = fs.readFileSync(swFile, 'utf8');
-swContent = swContent.replace('__BUILD_DATE__', buildDate);
-fs.writeFileSync(swFile, swContent);
+function listar(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? listar(path.join(dir, e.name)) : [path.join(dir, e.name)]
+  );
+}
 
-// 2. Inyectar BUILD_DATE en index.html como window.__APP_VERSION__
-const indexFile = path.join(distDir, 'index.html');
-let indexContent = fs.readFileSync(indexFile, 'utf8');
-indexContent = indexContent.replace('__BUILD_DATE__', buildDate);
-fs.writeFileSync(indexFile, indexContent);
+const hash = crypto.createHash('sha256');
+for (const archivo of listar(distDir).sort()) {
+  if (path.basename(archivo) === 'version.json') continue;
+  hash.update(path.relative(distDir, archivo)).update(fs.readFileSync(archivo));
+}
+const version = hash.digest('hex').slice(0, 16);
 
-// 3. Generar version.json (se consulta periódicamente desde la app en runtime)
-fs.writeFileSync(
-  path.join(distDir, 'version.json'),
-  JSON.stringify({ version: buildDate })
-);
+// 1. Service Worker (nombre de caché único por versión) e index.html (window.__APP_VERSION__)
+for (const nombre of ['nuestrapp-sw.js', 'index.html']) {
+  const archivo = path.join(distDir, nombre);
+  fs.writeFileSync(archivo, fs.readFileSync(archivo, 'utf8').replace('__BUILD_DATE__', version));
+}
 
-console.log('SW cache version: nuestrapp-' + buildDate);
+// 2. version.json: versión y archivos con hash en el nombre, con su tamaño para mostrar el avance
+const archivos = fs.readdirSync(distDir)
+  .filter((f) => /\.[0-9a-f]{16}\.(js|css)$/.test(f))
+  .map((f) => ({ url: '/' + f, bytes: fs.statSync(path.join(distDir, f)).size }));
+fs.writeFileSync(path.join(distDir, 'version.json'), JSON.stringify({ version, archivos }));
+
+console.log(`Versión ${version}, ${archivos.length} archivos`);

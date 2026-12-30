@@ -111,6 +111,12 @@
         </div>
       </header>
 
+      <div *ngIf="actualizacion.pendiente" class="aviso aviso-fijo" role="status">
+        <span aria-hidden="true" class="material-symbols-rounded text-brand-400">download</span>
+        <p class="min-w-0 flex-1 text-sm font-semibold">Hay una versión nueva</p>
+        <button type="button" (click)="actualizacion.aplicar()" class="btn btn-primary">Actualizar</button>
+      </div>
+
       <main class="app-main" [@routeAnimations]="getRouteState(outlet)">
         <router-outlet #outlet="outlet"></router-outlet>
       </main>
@@ -189,6 +195,12 @@
       </div>
       <button type="button" (click)="customizeNavOpen = false" class="btn btn-primary mt-5 w-full">Listo</button>
     </div>
+  </div>
+
+  <!-- ── VERSIÓN NUEVA ────────────────────────────────────── -->
+  <div *ngIf="actualizacion.recienActualizada" class="aviso" role="status">
+    <span aria-hidden="true" class="material-symbols-rounded text-green-400">check_circle</span>
+    <p class="min-w-0 flex-1 text-sm font-semibold">App actualizada a la última versión</p>
   </div>
 
 </ng-container>

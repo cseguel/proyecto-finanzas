@@ -1,5 +1,5 @@
 ﻿import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FinanzasService, EntradaFinanciera } from './finanzas.service';
+import { FinanzasService, EntradaFinanciera, esSueldo } from './finanzas.service';
 import { Subscription } from 'rxjs';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -147,6 +147,12 @@ export class VisualizationComponent implements OnInit, OnDestroy {
 
   get tieneEntradas(): boolean {
     return this.allEntradas.some((e) => e.persona === this.activeProfile);
+  }
+
+  /** El sueldo se agrega solo: un mes que solo tiene eso todavía necesita la plantilla. */
+  get soloSueldo(): boolean {
+    const propias = this.allEntradas.filter(e => e.persona === this.activeProfile);
+    return propias.length > 0 && propias.every(esSueldo);
   }
 
   get esMesActual(): boolean {
