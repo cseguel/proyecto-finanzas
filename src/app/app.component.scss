@@ -56,22 +56,7 @@
   letter-spacing: -0.02em;
   color: rgb(var(--ink));
 }
-.brand-mark {
-  position: relative;
-  flex-shrink: 0;
-  width: 32px;
-  height: 20px;
-  &::before, &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-  }
-  &::before { left: 0; background: rgb(var(--person-a)); }
-  &::after { right: 0; background: rgb(var(--person-b) / 0.82); }
-}
+.brand-mark { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; }
 
 // ─── ENCABEZADO ───────────────────────────────────────────
 .app-header {
