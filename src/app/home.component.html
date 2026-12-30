@@ -32,16 +32,11 @@
     </a>
   </section>
 
+  <!-- Lo que Katherine le paga a Carlos -->
+  <app-pago-carlos *ngIf="!loading && esKatherine" [entradas]="entradas" [mesLabel]="mesLabel" [ocultar]="ocultarMontos"></app-pago-carlos>
+
   <!-- Lo que requiere atención -->
   <section *ngIf="!loading" class="card divide-y divide-slate-700 overflow-hidden">
-    <a *ngIf="esKatherine" routerLink="/cobranzas" class="row">
-      <span class="row-icon bg-pink-900/30 text-pink-300"><span aria-hidden="true" class="material-symbols-rounded">sync_alt</span></span>
-      <span class="min-w-0 flex-1">
-        <span class="block font-bold">Debes transferir</span>
-        <span class="block text-sm text-slate-400">Juntos {{ monto(totalCompartidos) }} + cobros {{ monto(cobrosRecibidosPendientes) }}</span>
-      </span>
-      <span class="money font-extrabold">{{ monto(totalTransferir) }}</span>
-    </a>
     <a routerLink="/finanzas" class="row">
       <span class="row-icon" [ngClass]="pendientes > 0 ? 'bg-amber-900/30 text-amber-300' : 'bg-green-900/30 text-green-300'">
         <span aria-hidden="true" class="material-symbols-rounded">{{ pendientes > 0 ? 'schedule' : 'check' }}</span>

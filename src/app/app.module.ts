@@ -30,9 +30,10 @@ import { provideMessaging, getMessaging } from '@angular/fire/messaging';
 import { environment } from '../environments/environment';
 
 registerLocaleData(localeEsCL);
+import { PagoCarlosComponent } from './pago-carlos.component';
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, PagoCarlosComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

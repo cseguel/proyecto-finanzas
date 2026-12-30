@@ -18,7 +18,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   totalIngresos = 0;
   totalGastos = 0;
   totalCompartidos = 0;
-  cobrosRecibidosPendientes = 0;
+  entradas: EntradaFinanciera[] = [];
   registrosMes: EntradaFinanciera[] = [];
   mesLabel = '';
 
@@ -56,7 +56,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    // Mes actualmente seleccionado (para mostrar junto al monto a transferir)
+    // Mes actualmente seleccionado (para mostrar junto a los totales)
     this.subs.add(
       this.finanzasService.mesActual$.subscribe(({ mes, anio }) => {
         this.mesLabel = MESES[mes - 1] + ' ' + anio;
@@ -74,9 +74,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
         this.totalCompartidos = calcularCompartidos(entradas, perfil)
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-        this.cobrosRecibidosPendientes = entradas
-          .filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === perfil && e.estado === 'Pendiente')
-          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        this.entradas = entradas;
         const porPagar = calcularGastosCompletos(entradas, perfil).filter(e => e.estado === 'Pendiente');
         this.pendientes = porPagar.length;
         this.montoPendiente = porPagar.reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
@@ -120,11 +118,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   toggleMontos(): void {
     this.ocultarMontos = !this.ocultarMontos;
     localStorage.setItem('finanzas-ocultar-montos', String(this.ocultarMontos));
-  }
-
-  /** Lo que debe transferir el perfil de Kathy este mes: gastos compartidos ("juntos") + cobros pendientes. */
-  get totalTransferir(): number {
-    return this.totalCompartidos + this.cobrosRecibidosPendientes;
   }
 
   diasHasta(fecha: string): number {

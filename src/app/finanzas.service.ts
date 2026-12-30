@@ -86,6 +86,21 @@ export function calcularBalance(entradas: EntradaFinanciera[], perfil: string): 
   return calcularTotalIngresos(entradas, perfil) - calcularTotalGastos(entradas, perfil);
 }
 
+/**
+ * Lo que Katherine le paga a Carlos en el mes: su parte de Juntos más los cobros.
+ * juntos y cobros son lo pendiente; pendiente es la suma de ambos.
+ */
+export function calcularPagoACarlos(entradas: EntradaFinanciera[]): { juntos: number; cobros: number; pendiente: number; pagado: number } {
+  const kathy = 'Katherine San Cristobal';
+  const sumar = (lista: EntradaFinanciera[], estado: string) =>
+    lista.filter(e => e.estado === estado).reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+  const compartidos = calcularCompartidos(entradas, kathy);
+  const cobrados = entradas.filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === kathy);
+  const juntos = sumar(compartidos, 'Pendiente');
+  const cobros = sumar(cobrados, 'Pendiente');
+  return { juntos, cobros, pendiente: juntos + cobros, pagado: sumar(compartidos, 'Pagado') + sumar(cobrados, 'Pagado') };
+}
+
 /** El sueldo del perfil. Se agrega solo cada mes y siempre cuenta como recibido. */
 export function esSueldo(e: { tipo: string; descripcion?: string }): boolean {
   return e.tipo === 'Ingreso' && /^\s*sueldo\b/i.test(e.descripcion ?? '');

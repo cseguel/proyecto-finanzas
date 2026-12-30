@@ -23,12 +23,15 @@
 
     <section *ngIf="currentList.length > 0" class="hero mt-4">
       <p class="hero-muted text-sm font-semibold">
-        {{ vista === 'recibidos' ? 'Le debes a ' + otherProfile.split(' ')[0] : otherProfile.split(' ')[0] + ' te debe' }}
+        {{ vista === 'recibidos' ? 'Cobros por pagar a ' + otherProfile.split(' ')[0] : 'Cobros por recibir de ' + otherProfile.split(' ')[0] }}
       </p>
       <p class="hero-amount mt-1">{{ pendienteTotal | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
       <p class="mt-4 text-sm"><span class="hero-muted">Ya pagado este mes</span>
         <strong class="money ml-2 text-base">{{ pagadoTotal | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
     </section>
+
+    <!-- Juntos + cobros: lo ve Katherine en lo que le cobran y Carlos en lo que cobra -->
+    <app-pago-carlos *ngIf="(activeProfile === 'Katherine San Cristobal') === (vista === 'recibidos')" class="mt-4 block" [entradas]="allEntradas" [mesLabel]="mesLabel"></app-pago-carlos>
 
     <div *ngIf="currentList.length === 0" class="empty mt-4">
       <span aria-hidden="true" class="material-symbols-rounded">handshake</span>

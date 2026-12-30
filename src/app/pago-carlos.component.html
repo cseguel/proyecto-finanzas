@@ -1,0 +1,21 @@
+<section *ngIf="pago.pendiente + pago.pagado > 0" class="card p-4" aria-label="Total a pagar a Carlos">
+  <ng-container *ngIf="pago.pendiente > 0; else pagado">
+    <p class="font-bold">{{ esKatherine ? 'Total a pagar a Carlos' : 'Katherine te debe pagar' }}</p>
+    <p class="text-sm text-slate-400">{{ mesLabel }}</p>
+    <p class="money mt-2 text-3xl font-extrabold tracking-tight">{{ monto(pago.pendiente) }}</p>
+    <dl class="mt-3 space-y-2 border-t border-slate-700 pt-3">
+      <div class="flex justify-between gap-4"><dt class="text-slate-400">Juntos</dt><dd class="money font-bold">{{ monto(pago.juntos) }}</dd></div>
+      <div class="flex justify-between gap-4"><dt class="text-slate-400">Cobros</dt><dd class="money font-bold">{{ monto(pago.cobros) }}</dd></div>
+    </dl>
+    <p *ngIf="pago.pagado > 0" class="mt-3 text-sm text-slate-400">Ya {{ esKatherine ? 'pagaste' : 'te pagó' }} {{ monto(pago.pagado) }}, no está incluido en el total.</p>
+  </ng-container>
+  <ng-template #pagado>
+    <div class="flex items-center gap-3">
+      <span aria-hidden="true" class="material-symbols-rounded text-2xl text-green-400">check_circle</span>
+      <div class="min-w-0 flex-1">
+        <p class="font-bold">{{ esKatherine ? 'Ya le pagaste todo a Carlos' : 'Katherine ya te pagó todo' }}</p>
+        <p class="text-sm text-slate-400">{{ mesLabel }}, {{ monto(pago.pagado) }}</p>
+      </div>
+    </div>
+  </ng-template>
+</section>
