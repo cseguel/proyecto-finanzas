@@ -2,10 +2,12 @@ import { Injectable, NgZone } from '@angular/core';
 
 interface VersionPublicada {
   version: string;
+  numero?: string;
   archivos?: { url: string; bytes: number }[];
 }
 
 const VERSION_KEY = 'napp-version';
+const NUMERO_KEY = 'napp-numero';
 const INTENTO_KEY = 'napp-version-intentada';
 
 /**
@@ -22,8 +24,12 @@ export class ActualizacionService {
   /** La app acaba de abrir en una versión distinta a la anterior. */
   recienActualizada = false;
 
+  /** Número que ve la persona, por ejemplo 3.2.0. */
+  readonly numero: string = (window as any).__APP_NUMERO__ ?? '';
+  estado: 'sin-revisar' | 'buscando' | 'al-dia' | 'pendiente' | 'sin-conexion' = 'sin-revisar';
+
   private readonly enUso: string = (window as any).__APP_VERSION__ ?? '';
-  private readonly activa = !!this.enUso && !this.enUso.startsWith('__');
+  readonly activa = !!this.enUso && !this.enUso.startsWith('__');
   private nueva: VersionPublicada | null = null;
   private descargando = false;
 
@@ -32,8 +38,11 @@ export class ActualizacionService {
   iniciar(): void {
     if (!this.activa) return;
     const anterior = localStorage.getItem(VERSION_KEY);
+    const numeroAnterior = localStorage.getItem(NUMERO_KEY);
     localStorage.setItem(VERSION_KEY, this.enUso);
-    if (anterior && anterior !== this.enUso) {
+    localStorage.setItem(NUMERO_KEY, this.numero);
+    // Si solo cambiaron los precios el número es el mismo y no hace falta avisar
+    if (anterior && anterior !== this.enUso && numeroAnterior !== this.numero) {
       this.recienActualizada = true;
       setTimeout(() => (this.recienActualizada = false), 5000);
     }
@@ -43,12 +52,18 @@ export class ActualizacionService {
   /** @param aplicar true al abrir o volver a la app; false mientras se está usando. */
   async revisar(aplicar: boolean): Promise<void> {
     if (!this.activa || this.descargando) return;
+    this.estado = 'buscando';
     try {
       const res = await fetch('/version.json?_=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
+      if (!res.ok) throw new Error('version.json ' + res.status);
       const publicada: VersionPublicada = await res.json();
-      if (!publicada?.version || publicada.version === this.enUso) return;
+      if (!publicada?.version || publicada.version === this.enUso) {
+        this.estado = 'al-dia';
+        this.pendiente = false;
+        return;
+      }
       this.nueva = publicada;
+      this.estado = 'pendiente';
       // Si ya se intentó y sigue la versión anterior, no insistir solo: evita recargar sin fin.
       const yaIntentada = sessionStorage.getItem(INTENTO_KEY) === publicada.version;
       if (aplicar && !yaIntentada && !this.hayAlgoEnCurso()) {
@@ -57,7 +72,8 @@ export class ActualizacionService {
         this.zone.run(() => (this.pendiente = true));
       }
     } catch {
-      // Sin conexión: la app sigue con la versión que tiene.
+      // La app sigue con la versión que tiene.
+      this.estado = 'sin-conexion';
     }
   }
 
@@ -76,6 +92,19 @@ export class ActualizacionService {
       this.descargando = false;
       this.ocultarPantalla();
       this.zone.run(() => (this.pendiente = true));
+    }
+  }
+
+  get textoEstado(): string {
+    switch (this.estado) {
+      case 'buscando': return 'Buscando actualizaciones…';
+      case 'al-dia': return 'Tienes la última versión';
+      case 'pendiente':
+        return this.nueva?.numero && this.nueva.numero !== this.numero
+          ? `Está disponible la versión ${this.nueva.numero}`
+          : 'Hay una actualización disponible';
+      case 'sin-conexion': return 'No pudimos comprobar si hay una versión nueva';
+      default: return '';
     }
   }
 

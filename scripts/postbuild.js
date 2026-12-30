@@ -16,7 +16,10 @@ function listar(dir) {
   );
 }
 
-const hash = crypto.createHash('sha256');
+// Número que ve la persona al final del inicio
+const numero = process.argv[3] || require('../package.json').version;
+
+const hash = crypto.createHash('sha256').update(numero);
 for (const archivo of listar(distDir).sort()) {
   if (path.basename(archivo) === 'version.json') continue;
   hash.update(path.relative(distDir, archivo)).update(fs.readFileSync(archivo));
@@ -26,13 +29,13 @@ const version = hash.digest('hex').slice(0, 16);
 // 1. Service Worker (nombre de caché único por versión) e index.html (window.__APP_VERSION__)
 for (const nombre of ['nuestrapp-sw.js', 'index.html']) {
   const archivo = path.join(distDir, nombre);
-  fs.writeFileSync(archivo, fs.readFileSync(archivo, 'utf8').replace('__BUILD_DATE__', version));
+  fs.writeFileSync(archivo, fs.readFileSync(archivo, 'utf8').replace('__BUILD_DATE__', version).replace('__NUMERO__', numero));
 }
 
 // 2. version.json: versión y archivos con hash en el nombre, con su tamaño para mostrar el avance
 const archivos = fs.readdirSync(distDir)
   .filter((f) => /\.[0-9a-f]{16}\.(js|css)$/.test(f))
   .map((f) => ({ url: '/' + f, bytes: fs.statSync(path.join(distDir, f)).size }));
-fs.writeFileSync(path.join(distDir, 'version.json'), JSON.stringify({ version, archivos }));
+fs.writeFileSync(path.join(distDir, 'version.json'), JSON.stringify({ version, numero, archivos }));
 
-console.log(`Versión ${version}, ${archivos.length} archivos`);
+console.log(`Versión ${numero} (${version}), ${archivos.length} archivos`);

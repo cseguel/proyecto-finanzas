@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ActualizacionService } from './actualizacion.service';
 import { FinanzasService, EntradaFinanciera, calcularTotalIngresos, calcularGastosPuros, calcularCompartidos, calcularGastosCompletos } from './finanzas.service';
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
@@ -53,6 +54,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   constructor(
     public finanzasService: FinanzasService,
     private firestore: Firestore,
+    public actualizacion: ActualizacionService,
   ) {}
 
   ngOnInit(): void {
