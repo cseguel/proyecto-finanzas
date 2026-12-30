@@ -8,6 +8,8 @@
       <div class="flex justify-between gap-4"><dt class="text-slate-400">Cobros</dt><dd class="money font-bold">{{ monto(pago.cobros) }}</dd></div>
     </dl>
     <p *ngIf="pago.pagado > 0" class="mt-3 text-sm text-slate-400">Ya {{ esKatherine ? 'pagaste' : 'te pagó' }} {{ monto(pago.pagado) }}, no está incluido en el total.</p>
+    <p *ngIf="error" role="alert" class="mt-3 text-sm font-semibold text-red-400">No se pudo guardar el pago. Inténtalo de nuevo.</p>
+    <button *ngIf="esKatherine" type="button" (click)="confirmando = true" class="btn btn-primary mt-4 w-full">Ya le pagué a Carlos</button>
   </ng-container>
   <ng-template #pagado>
     <div class="flex items-center gap-3">
@@ -19,3 +21,15 @@
     </div>
   </ng-template>
 </section>
+
+<div *ngIf="confirmando" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="confirmando = false"></div>
+  <div class="sheet" role="alertdialog" aria-modal="true" aria-label="Confirmar pago">
+    <h2 class="sheet-title">¿Ya le pagaste {{ pesos(pago.pendiente) }} a Carlos?</h2>
+    <p class="mt-1 text-slate-400">Se marcará como pagado todo lo pendiente de Juntos y Cobros de {{ mesLabel | lowercase }}, y Carlos recibirá un aviso en la app.</p>
+    <div class="mt-6 flex gap-3">
+      <button type="button" (click)="confirmando = false" class="btn btn-secondary flex-1">Todavía no</button>
+      <button type="button" (click)="pagar()" class="btn btn-primary flex-1">Sí, ya pagué</button>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
+import { FijosService } from './fijos.service';
 import { ActualizacionService } from './actualizacion.service';
 import { FinanzasService, EntradaFinanciera, calcularTotalIngresos, calcularGastosPuros, calcularCompartidos, calcularGastosCompletos } from './finanzas.service';
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
@@ -49,6 +50,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   // Widget eventos
   proximoEvento: Evento | null = null;
 
+  // Aún no elige qué se agrega solo cada mes
+  sinFijos = false;
+
   // Cosas por comprar en el supermercado
   faltanSuper = 0;
 
@@ -58,9 +62,12 @@ export class HomeComponent implements OnInit, OnDestroy {
     public finanzasService: FinanzasService,
     private firestore: Firestore,
     public actualizacion: ActualizacionService,
+    private fijos: FijosService,
   ) {}
 
   ngOnInit(): void {
+    this.fijos.configurado(this.activeProfile).then(si => (this.sinFijos = !si)).catch(() => {});
+
     // Mes actualmente seleccionado (para mostrar junto a los totales)
     this.subs.add(
       this.finanzasService.mesActual$.subscribe(({ mes, anio }) => {

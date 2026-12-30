@@ -1,5 +1,6 @@
 ﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FinanzasService, EntradaFinanciera, esSueldo } from './finanzas.service';
+import { FijosService } from './fijos.service';
 import { Subscription } from 'rxjs';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -26,14 +27,14 @@ export class VisualizationComponent implements OnInit, OnDestroy {
   ];
 
   editingId: string | null = null;
-  editBuffer: { descripcion: string; montoMensual: number; fuente: string; nota: string } = { descripcion: '', montoMensual: 0, fuente: '', nota: '' };
+  editBuffer: { descripcion: string; montoMensual: number; fuente: string; nota: string; cuota: string; fijo: boolean } = { descripcion: '', montoMensual: 0, fuente: '', nota: '', cuota: '', fijo: false };
 
   showModal = false;
   esCompartido = false;
   nuevaEntrada: any = this.emptyEntry();
 
   showDeleteModal = false;
-  deleteTarget: { id: string; descripcion: string } | null = null;
+  deleteTarget: { id: string; descripcion: string; fijo?: boolean } | null = null;
 
   showSeedModal = false;
 
@@ -45,7 +46,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
 
   private sub: Subscription = new Subscription();
 
-  constructor(public finanzasService: FinanzasService) {}
+  constructor(public finanzasService: FinanzasService, private fijos: FijosService) {}
 
   ngOnInit(): void {
     this.sub.add(
@@ -215,16 +216,24 @@ export class VisualizationComponent implements OnInit, OnDestroy {
       montoMensual: row.montoMensual ?? row.monto,
       fuente: row.fuente ?? '',
       nota: row.nota ?? '',
+      cuota: row.cuota ?? '',
+      fijo: !!row.fijo,
     };
   }
 
+  puedeSerFija(row: EntradaFinanciera): boolean {
+    return row.persona === this.activeProfile && this.fijos.puedeSerFija(row);
+  }
+
   saveEdit(id: string): void {
+    const row = this.allEntradas.find(e => e.id === id);
     this.finanzasService.updateEntry(id, {
       descripcion: this.editBuffer.descripcion,
       montoMensual: this.editBuffer.montoMensual,
       monto: this.editBuffer.montoMensual,
       fuente: this.editBuffer.fuente,
       nota: this.editBuffer.nota || undefined,
+      ...(row && this.puedeSerFija(row) ? { cuota: this.editBuffer.cuota.trim(), fijo: this.editBuffer.fijo } : {}),
     });
     this.editingId = null;
   }
@@ -234,7 +243,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
   }
 
   confirmDelete(id: string, descripcion: string): void {
-    this.deleteTarget = { id, descripcion };
+    this.deleteTarget = { id, descripcion, fijo: this.allEntradas.find(e => e.id === id)?.fijo };
     this.showDeleteModal = true;
   }
 
@@ -259,6 +268,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
       descripcion: '',
       fuente: '',
       nota: '',
+      fijo: false,
       monto: null,
       montoMensual: null,
       estado: 'Pendiente',
@@ -307,6 +317,7 @@ export class VisualizationComponent implements OnInit, OnDestroy {
         categoria: 'Compartido',
         descripcion: this.nuevaEntrada.descripcion,
         estado: this.nuevaEntrada.estado,
+        fijo: this.nuevaEntrada.fijo,
         mes,
         anio,
       };

@@ -1,0 +1,33 @@
+<div class="page">
+  <h1 class="page-title">¿Qué se repite cada mes?</h1>
+  <p class="page-sub">Lo que dejes activado se agregará solo al empezar cada mes, como pendiente y con el último monto que tenga.</p>
+
+  <div *ngIf="cargando" class="skeleton mt-6 h-96"></div>
+
+  <div *ngIf="!cargando && opciones.length === 0" class="empty mt-6">
+    <span aria-hidden="true" class="material-symbols-rounded">event_repeat</span>
+    <p>{{ error || 'Aún no hay registros para elegir. Agrega tus gastos en Finanzas y vuelve aquí.' }}</p>
+    <button *ngIf="error" type="button" (click)="cargar()" class="btn btn-secondary">Reintentar</button>
+  </div>
+
+  <ng-container *ngIf="!cargando && opciones.length > 0">
+    <p class="mt-4 text-sm text-slate-400">Estos son tus registros de {{ mesLabel }}. Tu sueldo no aparece porque ya se agrega solo, y los cobros no se repiten.</p>
+    <section *ngFor="let g of grupos" class="mt-6">
+      <h2 class="section-title mb-3">{{ g.titulo }}</h2>
+      <ul class="card divide-y divide-slate-700">
+        <li *ngFor="let o of g.opciones">
+          <button type="button" role="switch" [attr.aria-checked]="o.elegida" (click)="o.elegida = !o.elegida" class="flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left">
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold leading-snug">{{ o.entrada.descripcion }}</span>
+              <span class="block text-sm text-slate-400"><span class="money">{{ (o.entrada.montoMensual ?? o.entrada.monto) | currency:'CLP':'$':'1.0-0':'es-CL' }}</span><ng-container *ngIf="o.entrada.cuota"> · Cuota {{ o.entrada.cuota }}</ng-container><ng-container *ngIf="g.titulo === 'Ingresos' && o.entrada.fuente"> · de {{ o.entrada.fuente }}</ng-container></span>
+            </span>
+            <span class="switch" [class.switch-on]="o.elegida"></span>
+          </button>
+        </li>
+      </ul>
+    </section>
+    <p *ngIf="error" role="alert" class="mt-4 text-sm font-semibold text-red-400">{{ error }}</p>
+    <button type="button" (click)="guardar()" [disabled]="guardando" class="btn btn-primary mt-6 w-full">
+      {{ guardando ? 'Guardando…' : elegidas === 1 ? 'Guardar 1 elegido' : 'Guardar ' + elegidas + ' elegidos' }}</button>
+  </ng-container>
+</div>

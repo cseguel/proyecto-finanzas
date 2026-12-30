@@ -105,7 +105,7 @@
               <div class="min-w-0 flex-1 py-1.5">
                 <p class="font-semibold leading-snug">{{ row.descripcion }}</p>
                 <p class="text-sm text-slate-400">
-                  {{ row.estado === 'Pagado' ? (filterType === 'Ingreso' ? 'Recibido' : 'Pagado') : 'Pendiente' }}<ng-container *ngIf="filterType === 'Ingreso' && row.fuente"> · de {{ row.fuente }}</ng-container><ng-container *ngIf="row.nota"> · {{ row.nota }}</ng-container>
+                  {{ row.estado === 'Pagado' ? (filterType === 'Ingreso' ? 'Recibido' : 'Pagado') : 'Pendiente' }}<ng-container *ngIf="filterType === 'Ingreso' && row.fuente"> · de {{ row.fuente }}</ng-container><ng-container *ngIf="row.cuota"> · Cuota {{ row.cuota }}</ng-container><ng-container *ngIf="row.nota"> · {{ row.nota }}</ng-container><ng-container *ngIf="row.fijo"> · Cada mes</ng-container>
                 </p>
               </div>
               <span class="money text-right font-bold" [ngClass]="row.estado === 'Pagado' ? 'text-slate-400' : ''">
@@ -129,6 +129,16 @@
                 <input type="number" inputmode="numeric" [(ngModel)]="editBuffer.montoMensual" class="field" /></label>
               <label class="block"><span class="label">Nota (opcional)</span>
                 <input [(ngModel)]="editBuffer.nota" placeholder="Cuota 3 de 12, esperando factura…" class="field" /></label>
+              <ng-container *ngIf="puedeSerFija(row)">
+                <label class="block"><span class="label">Cuota (opcional)</span>
+                  <input [(ngModel)]="editBuffer.cuota" placeholder="21 de 60" class="field" /></label>
+                <button type="button" (click)="editBuffer.fijo = !editBuffer.fijo" role="switch" [attr.aria-checked]="!!editBuffer.fijo"
+                  class="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-fill px-4 text-left font-semibold">
+                  <span aria-hidden="true" class="material-symbols-rounded text-xl">event_repeat</span>
+                  <span class="flex-1">Se repite cada mes</span>
+                  <span class="switch" [class.switch-on]="editBuffer.fijo"></span>
+                </button>
+              </ng-container>
               <div class="flex gap-2 pt-1">
                 <button type="button" (click)="confirmDelete(row.id, row.descripcion)" class="icon-btn icon-btn-danger h-11 w-11" [attr.aria-label]="'Eliminar ' + row.descripcion">
                   <span aria-hidden="true" class="material-symbols-rounded">delete</span>
@@ -141,6 +151,9 @@
         </ul>
       </ng-container>
 
+      <a routerLink="/fijos" class="btn btn-secondary mt-4 w-full">
+        <span aria-hidden="true" class="material-symbols-rounded text-lg">event_repeat</span> Elegir lo que se repite cada mes
+      </a>
       <button *ngIf="!esMesActual" type="button" (click)="duplicarDesdeAnterior()" class="btn btn-secondary mt-4 w-full">
         <span aria-hidden="true" class="material-symbols-rounded text-lg">content_copy</span> Copiar datos del mes pasado
       </button>
@@ -177,6 +190,13 @@
       <label class="block"><span class="label">Nota (opcional)</span>
         <input [(ngModel)]="nuevaEntrada.nota" placeholder="Cuota 3 de 12, esperando factura…" class="field" /></label>
 
+      <button type="button" (click)="nuevaEntrada.fijo = !nuevaEntrada.fijo" role="switch" [attr.aria-checked]="!!nuevaEntrada.fijo"
+        class="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-fill px-4 text-left font-semibold">
+        <span aria-hidden="true" class="material-symbols-rounded text-xl">event_repeat</span>
+        <span class="flex-1">Se repite cada mes</span>
+        <span class="switch" [class.switch-on]="nuevaEntrada.fijo"></span>
+      </button>
+
       <div *ngIf="nuevaEntrada.tipo === 'Gasto'">
         <button type="button" (click)="esCompartido = !esCompartido" role="switch" [attr.aria-checked]="esCompartido"
           class="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-fill px-4 text-left font-semibold">
@@ -202,7 +222,7 @@
   <div class="sheet-scrim" (click)="cancelDelete()"></div>
   <div class="sheet" role="alertdialog" aria-modal="true">
     <h2 class="sheet-title">¿Eliminar registro?</h2>
-    <p class="mt-1 text-slate-400">Se eliminará <strong class="text-ink">{{ deleteTarget?.descripcion }}</strong> de forma permanente.</p>
+    <p class="mt-1 text-slate-400">Se eliminará <strong class="text-ink">{{ deleteTarget?.descripcion }}</strong> de forma permanente.<ng-container *ngIf="deleteTarget?.fijo"> Tampoco se agregará en los próximos meses.</ng-container></p>
     <div class="mt-6 flex gap-3">
       <button type="button" (click)="cancelDelete()" class="btn btn-secondary flex-1">Cancelar</button>
       <button type="button" (click)="doDelete()" class="btn btn-danger flex-1">Eliminar</button>

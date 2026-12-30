@@ -14,7 +14,7 @@ import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
 import { SupermercadoComponent } from './supermercado.component';
 import { SegurosComponent } from './seguros.component';
-import { PlantillaComponent } from './plantilla.component';
+import { FijosComponent } from './fijos.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -33,7 +33,7 @@ const routes: Routes = [
   { path: 'salud', component: SaludComponent },
   { path: 'seguros', component: SegurosComponent },
   { path: 'supermercado', component: SupermercadoComponent },
-  { path: 'plantilla', component: PlantillaComponent },
+  { path: 'fijos', component: FijosComponent },
   { path: '**', redirectTo: 'finanzas' },
 ];
 

@@ -6,6 +6,12 @@ El número se cambia en `package.json` con cada publicación que trae cambios
 - El segundo número sube con cada función nueva; el tercero, con cada corrección.
 - La actualización diaria de precios no cambia el número.
 
+## 3.6.0
+- Gastos e ingresos que se repiten: se eligen una vez y se agregan solos cada mes, con las cuotas avanzadas.
+- Botón "Ya le pagué a Carlos" para marcar Juntos y Cobros como pagados, con aviso a Carlos.
+- Copiar el mes pasado y cargar la plantilla ya no repiten lo que está en el mes.
+- Se quita la pantalla Plantilla, que no tenía acceso ni efecto en los registros.
+
 ## 3.5.0
 - Sección Supermercado: lista compartida de lo que falta por comprar.
 
