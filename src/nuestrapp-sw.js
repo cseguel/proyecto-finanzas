@@ -12,7 +12,15 @@ const STATIC_ASSETS = [
 // Instalación: cachear assets estáticos esenciales
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      cache.addAll(STATIC_ASSETS).then(() =>
+        // Guardar también los archivos de esta versión, para que abra sin conexión
+        fetch('/version.json', { cache: 'no-store' })
+          .then((res) => res.json())
+          .then(({ archivos }) => cache.addAll(archivos.map((a) => a.url)))
+          .catch(() => {})
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -48,6 +56,25 @@ self.addEventListener('fetch', (event) => {
       fetch(event.request).catch(() =>
         caches.match('/index.html')
       )
+    );
+    return;
+  }
+
+  // La versión publicada siempre se consulta en el servidor
+  if (url.pathname === '/version.json') return;
+
+  // Datos que cambian con el mismo nombre (catálogo de precios): Network First
+  if (url.origin === self.location.origin && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
     );
     return;
   }
