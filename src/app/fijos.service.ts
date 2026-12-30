@@ -69,7 +69,7 @@ export class FijosService {
   }
 
   puedeSerFija(e: EntradaFinanciera): boolean {
-    return e.categoria !== 'Cobros' && !esSueldo(e);
+    return e.categoria !== 'Cobros' && e.categoria !== 'Perfumes' && !esSueldo(e);
   }
 
   private async agregarFaltantes(hoy: Mes): Promise<void> {

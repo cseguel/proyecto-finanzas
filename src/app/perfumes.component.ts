@@ -68,6 +68,18 @@ export class PerfumesComponent implements OnInit {
     this.modalAbierto = true;
   }
 
+  /** Con cero unidades está agotado, y al revés. */
+  cambiarCantidad(cantidad: number | null): void {
+    this.form.cantidad = cantidad;
+    if (cantidad !== null) this.form.estado = cantidad > 0 ? 'Tengo' : 'Agotado';
+  }
+
+  cambiarEstado(estado: Perfume['estado']): void {
+    this.form.estado = estado;
+    if (estado === 'Agotado') this.form.cantidad = 0;
+    else if (this.form.cantidad === 0) this.form.cantidad = null;
+  }
+
   closeModal(): void {
     this.modalAbierto = false;
   }
@@ -82,9 +94,11 @@ export class PerfumesComponent implements OnInit {
       persona: 'Katherine San Cristobal',
       updatedAt: serverTimestamp(),
     };
-    if (this.form.ml) data['ml'] = Number(this.form.ml);
-    if (this.form.cantidad) data['cantidad'] = Number(this.form.cantidad);
-    if (this.form.precio) data['precio'] = Number(this.form.precio);
+    // El cero y los campos borrados también se guardan
+    const numero = (v: number | null | undefined) => (v === null || v === undefined || (v as any) === '' ? null : Number(v));
+    data['ml'] = numero(this.form.ml);
+    data['cantidad'] = numero(this.form.cantidad);
+    data['precio'] = numero(this.form.precio);
     data['nota'] = this.form.nota?.trim() ?? '';
 
     if (this.editandoId) {

@@ -40,8 +40,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     { label: 'Cumpleaños',  icon: 'cake',              route: '/cumpleanos' },
     { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
     { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
-    { label: 'Perfumes',    icon: 'local_florist',     route: '/perfumes', kathy: true },
-    { label: 'Pedidos',     icon: 'shopping_cart',     route: '/perfumes/pedidos', kathy: true },
+    { label: 'Perfumes',    icon: 'local_florist',     route: '/perfumes/pedidos', kathy: true },
   ];
 
   // Estado de carga

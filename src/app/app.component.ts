@@ -28,7 +28,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
-  { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
+  { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes/pedidos', activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
 
 export interface MenuGroup {

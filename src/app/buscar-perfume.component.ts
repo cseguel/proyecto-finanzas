@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Firestore, collection, collectionData, query, where } from '@angular/fire/firestore';
-import { map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { Perfume } from './perfumes.component';
 
 export interface CatalogoPerfume {
   codigo: string;
@@ -135,59 +136,56 @@ const CATALOGO: CatalogoPerfume[] = [
   styleUrls: ['./buscar-perfume.component.scss'],
 })
 export class BuscarPerfumeComponent {
-  codigo = '';
-  resultado: CatalogoPerfume | null = null;
-  noEncontrado = false;
-  buscado = false;
+  texto = '';
+  elegido: CatalogoPerfume | null = null;
 
-  stockInfo: { estado: string; cantidad: number | null } | null = null;
-  cargandoStock = false;
+  readonly coleccion$: Observable<Perfume[]>;
 
-  constructor(private firestore: Firestore) {}
-
-  private normalizar(s: string): string {
-    return s.trim().toUpperCase().replace(/[-\s]/g, '');
+  constructor(firestore: Firestore) {
+    const q = query(collection(firestore, 'perfumes'), where('persona', '==', 'Katherine San Cristobal'));
+    this.coleccion$ = collectionData(q) as Observable<Perfume[]>;
   }
 
-  buscar(): void {
-    const term = this.normalizar(this.codigo);
-    if (!term) return;
-    const encontrado = CATALOGO.find(p => this.normalizar(p.codigo) === term);
-    this.resultado = encontrado ?? null;
-    this.noEncontrado = !encontrado;
-    this.buscado = true;
-    this.stockInfo = null;
+  /** Busca por código (H22, h-22), nombre o marca. */
+  get resultados(): CatalogoPerfume[] {
+    const t = this.normalizar(this.texto);
+    if (t.length < 2) return [];
+    const codigo = this.normalizarCodigo(this.texto);
+    const exacto = CATALOGO.filter(p => this.normalizarCodigo(p.codigo) === codigo);
+    if (exacto.length > 0) return exacto;
+    const palabras = t.split(' ');
+    return CATALOGO
+      .filter(p => { const en = this.normalizar(`${p.nombre} ${p.marca}`); return palabras.every(w => en.includes(w)); })
+      .slice(0, 20);
+  }
 
-    if (encontrado) {
-      this.cargandoStock = true;
-      const col = collection(this.firestore, 'perfumes');
-      const q = query(col, where('persona', '==', 'Katherine San Cristobal'));
-      (collectionData(q) as any).pipe(
-        map((list: any[]) => list.find(p =>
-          p.nombre?.toUpperCase() === encontrado.nombre.toUpperCase()
-        ))
-      ).subscribe((match: any) => {
-        this.cargandoStock = false;
-        if (match) {
-          this.stockInfo = { estado: match.estado, cantidad: match.cantidad ?? null };
-        } else {
-          this.stockInfo = null;
-        }
-      });
-    }
+  /** El que se muestra en detalle: el elegido o el único resultado. */
+  get detalle(): CatalogoPerfume | null {
+    return this.elegido ?? (this.resultados.length === 1 ? this.resultados[0] : null);
+  }
+
+  enColeccion(lista: Perfume[], p: CatalogoPerfume): Perfume[] {
+    return lista.filter(x => this.normalizar(x.nombre) === this.normalizar(p.nombre));
   }
 
   limpiar(): void {
-    this.codigo = '';
-    this.resultado = null;
-    this.noEncontrado = false;
-    this.buscado = false;
-    this.stockInfo = null;
+    this.texto = '';
+    this.elegido = null;
   }
 
-  get generoColor(): string {
-    return this.resultado?.genero === 'Masculino'
-      ? 'bg-blue-900/30 text-blue-300'
-      : 'bg-pink-900/30 text-pink-300';
+  generoColor(p: CatalogoPerfume): string {
+    return p.genero === 'Masculino' ? 'bg-blue-900/30 text-blue-300' : 'bg-pink-900/30 text-pink-300';
+  }
+
+  porCodigo(_: number, p: CatalogoPerfume): string {
+    return p.codigo;
+  }
+
+  private normalizar(s: string): string {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  private normalizarCodigo(s: string): string {
+    return s.toUpperCase().replace(/[-\s]/g, '').replace(/^([HF])0+/, '$1');
   }
 }

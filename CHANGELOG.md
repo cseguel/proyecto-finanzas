@@ -6,6 +6,14 @@ El número se cambia en `package.json` con cada publicación que trae cambios
 - El segundo número sube con cada función nueva; el tercero, con cada corrección.
 - La actualización diaria de precios no cambia el número.
 
+## 3.7.0
+- Perfumes: la ganancia descuenta el costo de todo lo que falta cobrar.
+- Cada pedido avanza por etapas (por comprar, comprado, entregado) y el pago va aparte.
+- El ingreso queda en el mes en que pagan, una sola vez, y se quita si se desmarca o se elimina el pedido.
+- La cantidad cero se guarda y marca el perfume como agotado.
+- La fecha de los pedidos nuevos es correcta también de noche.
+- Pestañas para las cuatro pantallas y búsqueda por nombre, marca o código.
+
 ## 3.6.0
 - Gastos e ingresos que se repiten: se eligen una vez y se agregan solos cada mes, con las cuotas avanzadas.
 - Botón "Ya le pagué a Carlos" para marcar Juntos y Cobros como pagados, con aviso a Carlos.
