@@ -21,37 +21,17 @@
         [ngClass]="selectedProfile?.key === 'kathy' ? 'object-top' : 'object-center'" />
       <div class="min-w-0 flex-1">
         <h2 class="sheet-title truncate">{{ selectedProfile?.nombre }}</h2>
-        <p class="text-sm text-slate-400">
-          {{ mode === 'bio' ? 'Verifica tu identidad' : setupStep === 'registering' ? 'Registrando tu huella' : 'Escribe tu contraseña' }}
-        </p>
+        <p class="text-sm text-slate-400">Escribe tu contraseña</p>
       </div>
       <button type="button" (click)="closeModal()" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
     </div>
 
-    <!-- Entrar con huella -->
-    <div *ngIf="mode === 'bio'" class="space-y-3">
-      <button type="button" (click)="loginWithBio()" [disabled]="bioChecking || loading" class="btn btn-primary w-full">
-        <span aria-hidden="true" class="material-symbols-rounded text-xl" [class.spin]="bioChecking || loading">{{ (bioChecking || loading) ? 'progress_activity' : 'fingerprint' }}</span>
-        {{ (bioChecking || loading) ? 'Verificando…' : 'Entrar con huella' }}
-      </button>
-      <ng-container *ngIf="bioFailed">
-        <p class="text-center text-sm font-semibold text-red-400" role="alert">{{ error || 'No pudimos verificar tu huella. Intenta de nuevo.' }}</p>
-        <button type="button" (click)="resetBio()" class="btn btn-secondary w-full">Entrar con contraseña</button>
-      </ng-container>
-    </div>
-
-    <!-- Contraseña (y registro de huella la primera vez) -->
-    <form *ngIf="mode === 'setup' && setupStep === 'password'" (ngSubmit)="setupWithPassword()" class="space-y-4">
+    <form (ngSubmit)="entrar()" class="space-y-4">
       <label class="block"><span class="label">Contraseña</span>
         <input [(ngModel)]="clave" name="clave" type="password" autocomplete="current-password" [disabled]="loading" class="field" /></label>
-      <p *ngIf="bioAvailable" class="text-sm text-slate-400">Solo esta vez: después podrás entrar con tu huella.</p>
+      <p class="text-sm text-slate-400">Solo esta vez. Después la app se abrirá directo en este dispositivo.</p>
       <p *ngIf="error" class="text-sm font-semibold text-red-400" role="alert">{{ error }}</p>
       <button type="submit" [disabled]="loading || !clave" class="btn btn-primary w-full">{{ loading ? 'Entrando…' : 'Entrar' }}</button>
     </form>
-
-    <div *ngIf="mode === 'setup' && setupStep === 'registering'" class="flex flex-col items-center gap-3 py-4 text-center">
-      <span aria-hidden="true" class="material-symbols-rounded text-6xl text-brand-400">fingerprint</span>
-      <p class="text-slate-400">Sigue las instrucciones de tu dispositivo.</p>
-    </div>
   </div>
 </div>

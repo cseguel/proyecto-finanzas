@@ -1,14 +1,5 @@
 <ng-container *ngIf="authService.loggedIn$ | async; else loginView">
 
-  <app-lockscreen
-    *ngIf="locked"
-    [userId]="authService.getLoggedUser() || ''"
-    [userName]="activeProfile"
-    [userPhoto]="profilePhoto"
-    (unlocked)="onUnlocked()"
-    (logoutRequest)="logout()">
-  </app-lockscreen>
-
   <div class="shell">
 
     <!-- ── BARRA LATERAL (escritorio) ─────────────────────── -->
@@ -111,11 +102,6 @@
                 <span aria-hidden="true" class="material-symbols-rounded">photo_camera</span> Tomar foto
                 <input type="file" accept="image/*" capture="user" class="hidden" (change)="onPhotoSelected($event)" />
               </label>
-              <button type="button" (click)="toggleBiometric()" class="menu-row" [disabled]="biometricSetupPending">
-                <span aria-hidden="true" class="material-symbols-rounded">fingerprint</span>
-                {{ biometricSetupPending ? 'Configurando…' : (biometricEnabled ? 'Huella activa' : 'Activar huella') }}
-                <span aria-hidden="true" *ngIf="biometricEnabled && !biometricSetupPending" class="material-symbols-rounded ms-filled ml-auto text-green-400">check_circle</span>
-              </button>
               <hr class="my-1.5 border-line" />
               <button type="button" (click)="logout(); closeProfileMenu()" class="menu-row text-red-400">
                 <span aria-hidden="true" class="material-symbols-rounded">logout</span> Cerrar sesión
@@ -205,18 +191,9 @@
     </div>
   </div>
 
-  <!-- ── SESIÓN POR EXPIRAR ───────────────────────────────── -->
-  <div *ngIf="mostrarAvisoSesion" class="session-toast" role="alert">
-    <span aria-hidden="true" class="material-symbols-rounded text-2xl text-amber-400">timer</span>
-    <div class="flex-1">
-      <p class="text-sm font-bold">Tu sesión está por cerrarse</p>
-      <p class="mt-0.5 text-sm text-slate-400">Se cerrará en 1 minuto por inactividad.</p>
-    </div>
-    <button type="button" (click)="seguirActivo()" class="btn btn-primary">Seguir</button>
-  </div>
-
 </ng-container>
 
 <ng-template #loginView>
-  <app-login></app-login>
+  <!-- Solo cuando se confirma que no hay sesión, para no mostrar el ingreso al abrir la app -->
+  <app-login *ngIf="(authService.loggedIn$ | async) === false"></app-login>
 </ng-template>
