@@ -4,6 +4,7 @@ import { FinanzasService, EntradaFinanciera, calcularTotalIngresos, calcularGast
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 import { Evento } from './eventos.component';
+import { ItemSuper } from './supermercado.component';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
@@ -18,7 +19,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   totalIngresos = 0;
   totalGastos = 0;
   totalCompartidos = 0;
-  cobrosRecibidosPendientes = 0;
+  entradas: EntradaFinanciera[] = [];
   registrosMes: EntradaFinanciera[] = [];
   mesLabel = '';
 
@@ -33,12 +34,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     { label: 'Finanzas',    icon: 'credit_card',       route: '/finanzas' },
     { label: 'Resumen',     icon: 'bar_chart',         route: '/totales' },
     { label: 'Cobros',      icon: 'paid',              route: '/cobranzas' },
-    { label: 'Estados',     icon: 'receipt_long',      route: '/estado-cuenta' },
+    { label: 'Súper',       icon: 'shopping_basket',   route: '/supermercado' },
     { label: 'Eventos',     icon: 'calendar_month',    route: '/eventos' },
     { label: 'Cumpleaños',  icon: 'cake',              route: '/cumpleanos' },
     { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
     { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
-    { label: 'Nuevo hogar', icon: 'chair',             route: '/casa-nueva' },
     { label: 'Perfumes',    icon: 'local_florist',     route: '/perfumes', kathy: true },
     { label: 'Pedidos',     icon: 'shopping_cart',     route: '/perfumes/pedidos', kathy: true },
   ];
@@ -49,6 +49,9 @@ export class HomeComponent implements OnInit, OnDestroy {
   // Widget eventos
   proximoEvento: Evento | null = null;
 
+  // Cosas por comprar en el supermercado
+  faltanSuper = 0;
+
   private subs = new Subscription();
 
   constructor(
@@ -58,7 +61,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    // Mes actualmente seleccionado (para mostrar junto al monto a transferir)
+    // Mes actualmente seleccionado (para mostrar junto a los totales)
     this.subs.add(
       this.finanzasService.mesActual$.subscribe(({ mes, anio }) => {
         this.mesLabel = MESES[mes - 1] + ' ' + anio;
@@ -76,9 +79,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
         this.totalCompartidos = calcularCompartidos(entradas, perfil)
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
-        this.cobrosRecibidosPendientes = entradas
-          .filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === perfil && e.estado === 'Pendiente')
-          .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        this.entradas = entradas;
         const porPagar = calcularGastosCompletos(entradas, perfil).filter(e => e.estado === 'Pendiente');
         this.pendientes = porPagar.length;
         this.montoPendiente = porPagar.reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
@@ -87,6 +88,12 @@ export class HomeComponent implements OnInit, OnDestroy {
           .sort((a, b) => b.id.localeCompare(a.id))
           .slice(0, 5);
         this.loading = false;
+      })
+    );
+
+    this.subs.add(
+      (collectionData(collection(this.firestore, 'supermercado')) as any).subscribe((items: ItemSuper[]) => {
+        this.faltanSuper = items.filter(i => i.estado === 'falta').length;
       })
     );
 
@@ -122,11 +129,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   toggleMontos(): void {
     this.ocultarMontos = !this.ocultarMontos;
     localStorage.setItem('finanzas-ocultar-montos', String(this.ocultarMontos));
-  }
-
-  /** Lo que debe transferir el perfil de Kathy este mes: gastos compartidos ("juntos") + cobros pendientes. */
-  get totalTransferir(): number {
-    return this.totalCompartidos + this.cobrosRecibidosPendientes;
   }
 
   diasHasta(fecha: string): number {

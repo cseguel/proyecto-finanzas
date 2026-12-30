@@ -17,14 +17,12 @@ import { EventosComponent } from './eventos.component';
 import { PerfumesComponent } from './perfumes.component';
 import { PedidosPerfumesComponent } from './pedidos-perfumes.component';
 import { BuscarPerfumeComponent } from './buscar-perfume.component';
-import { EstadoCuentaComponent } from './estado-cuenta.component';
 import { PerfumesTotalesComponent } from './perfumes-totales.component';
 import { CumpleanosComponent } from './cumpleanos.component';
 import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
 import { SegurosComponent } from './seguros.component';
 import { PlantillaComponent } from './plantilla.component';
-import { CasaNuevaComponent } from './casa-nueva.component';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
@@ -32,9 +30,11 @@ import { provideMessaging, getMessaging } from '@angular/fire/messaging';
 import { environment } from '../environments/environment';
 
 registerLocaleData(localeEsCL);
+import { PagoCarlosComponent } from './pago-carlos.component';
+import { SupermercadoComponent } from './supermercado.component';
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, CasaNuevaComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, PagoCarlosComponent, SupermercadoComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

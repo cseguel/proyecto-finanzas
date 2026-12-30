@@ -19,14 +19,14 @@ export interface NavItem {
 
 export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'home',       label: 'Inicio',         icon: 'home',              route: '/home',       activeRoutes: ['/home'] },
-  { id: 'finanzas',   label: 'Finanzas',       icon: 'credit_card',       route: '/finanzas',   activeRoutes: ['/finanzas', '/totales', '/cobranzas', '/estado-cuenta'] },
+  { id: 'finanzas',   label: 'Finanzas',       icon: 'credit_card',       route: '/finanzas',   activeRoutes: ['/finanzas', '/totales', '/cobranzas'] },
   { id: 'eventos',    label: 'Agenda',         icon: 'calendar_month',    route: '/eventos',    activeRoutes: ['/eventos', '/cumpleanos'] },
   { id: 'salud',      label: 'Salud',          icon: 'health_and_safety', route: '/salud',      activeRoutes: ['/salud'] },
   { id: 'seguros',    label: 'Seguros',        icon: 'verified_user',     route: '/seguros',    activeRoutes: ['/seguros'] },
+  { id: 'supermercado', label: 'Súper',        icon: 'shopping_basket',   route: '/supermercado', activeRoutes: ['/supermercado'] },
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
-  { id: 'casanueva',  label: 'Nuevo hogar',    icon: 'chair',             route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
 
@@ -42,7 +42,6 @@ export const MENU_GROUPS: MenuGroup[] = [
     { label: 'Mis finanzas',      icon: 'credit_card',  route: '/finanzas' },
     { label: 'Resumen',           icon: 'bar_chart',    route: '/totales' },
     { label: 'Cobros',            icon: 'paid',         route: '/cobranzas' },
-    { label: 'Estados de cuenta', icon: 'receipt_long', route: '/estado-cuenta' },
   ] },
   { title: 'Perfumes', kathaOnly: true, items: [
     { label: 'Mi colección',       icon: 'local_florist', route: '/perfumes' },
@@ -55,9 +54,9 @@ export const MENU_GROUPS: MenuGroup[] = [
     { label: 'Cumpleaños', icon: 'cake',           route: '/cumpleanos' },
   ] },
   { title: 'Hogar', items: [
+    { label: 'Supermercado', icon: 'shopping_basket',  route: '/supermercado' },
     { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
     { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
-    { label: 'Nuevo hogar', icon: 'chair',             route: '/casa-nueva' },
   ] },
 ];
 
@@ -110,12 +109,11 @@ export class AppComponent implements OnInit, OnDestroy {
     if (url.startsWith('/perfumes/totales')) return 'Resumen de pedidos';
     if (url.startsWith('/perfumes')) return 'Perfumes';
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
-    if (url.startsWith('/estado-cuenta')) return 'Estado de cuenta';
     if (url.startsWith('/cumpleanos')) return 'Cumpleaños';
     if (url.startsWith('/salud')) return 'Salud';
+    if (url.startsWith('/supermercado')) return 'Supermercado';
     if (url.startsWith('/seguros')) return 'Seguros';
     if (url.startsWith('/finanzas')) return 'Mis finanzas';
-    if (url.startsWith('/casa-nueva')) return 'Nuevo hogar';
     if (url.startsWith('/plantilla')) return 'Plantilla';
     if (url.startsWith('/home')) return 'NuestrApp';
     return 'Mis finanzas';
@@ -372,20 +370,28 @@ export class AppComponent implements OnInit, OnDestroy {
 
   loadNavTabs(): void {
     const profile = this.finanzasService.getActiveProfile();
+    const porDefecto = profile === 'Katherine San Cristobal'
+      ? ['home', 'perfumes', 'eventos', 'salud']
+      : ['home', 'finanzas', 'eventos', 'salud'];
     const saved = localStorage.getItem(`navTabs-${profile}`);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length === 4) {
-          this.navTabs = parsed;
+          // Una sección que ya no existe se cambia por otra que no esté en la barra
+          const disponibles = this.availableNavItems.map(i => i.id);
+          const usados = new Set<string>(parsed);
+          this.navTabs = parsed.map((id: string) => {
+            if (disponibles.includes(id)) return id;
+            const otra = [...porDefecto, ...disponibles].find(d => !usados.has(d))!;
+            usados.add(otra);
+            return otra;
+          });
           return;
         }
       } catch {}
     }
-    // Defaults por perfil
-    this.navTabs = profile === 'Katherine San Cristobal'
-      ? ['home', 'perfumes', 'eventos', 'salud']
-      : ['home', 'finanzas', 'eventos', 'salud'];
+    this.navTabs = porDefecto;
   }
 
   saveNavTabs(): void {

@@ -63,6 +63,9 @@
         </div>
       </section>
 
+      <!-- Juntos + cobros, para que Katherine sepa cuánto pagar -->
+      <app-pago-carlos *ngIf="filterType === 'Compartido' && activeProfile === 'Katherine San Cristobal'" class="mt-4 block" [entradas]="allEntradas" [mesLabel]="mesLabel"></app-pago-carlos>
+
       <!-- Sin compartidos -->
       <div *ngIf="filterType === 'Compartido' && filteredEntradas.length === 0" class="empty mt-4">
         <span aria-hidden="true" class="material-symbols-rounded">group</span>

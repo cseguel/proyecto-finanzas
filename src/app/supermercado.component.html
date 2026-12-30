@@ -1,0 +1,73 @@
+<div class="page">
+  <form #formulario="ngForm" (ngSubmit)="agregar(formulario)" class="flex items-end gap-2">
+    <label class="min-w-0 flex-1"><span class="label">¿Qué falta?</span>
+      <input name="texto" [(ngModel)]="texto" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="Leche, pan, huevos…" class="field" /></label>
+    <button type="submit" [disabled]="!texto?.trim()" class="btn btn-primary min-h-[48px]">Agregar</button>
+  </form>
+  <p role="status" class="mt-2 min-h-[1.25rem] text-sm text-slate-400">{{ aviso || 'Puedes anotar varias cosas separadas por comas.' }}</p>
+
+  <div *ngIf="cargando" class="skeleton mt-4 h-64"></div>
+
+  <ng-container *ngIf="!cargando">
+    <div *ngIf="faltan.length === 0" class="empty mt-4">
+      <span aria-hidden="true" class="material-symbols-rounded">shopping_basket</span>
+      <p>{{ enCarro.length > 0 ? 'No falta nada más, ya está todo en el carro.' : 'La lista está vacía. Lo que anoten lo verán los dos.' }}</p>
+    </div>
+
+    <section *ngIf="faltan.length > 0" class="mt-4">
+      <h2 class="section-title mb-3">Por comprar ({{ faltan.length }})</h2>
+      <ul class="card divide-y divide-slate-700">
+        <ng-container *ngFor="let item of faltan; trackBy: trackById" [ngTemplateOutlet]="fila" [ngTemplateOutletContext]="{ $implicit: item }"></ng-container>
+      </ul>
+    </section>
+
+    <section *ngIf="enCarro.length > 0" class="mt-6">
+      <h2 class="section-title mb-3">En el carro ({{ enCarro.length }})</h2>
+      <ul class="card divide-y divide-slate-700">
+        <ng-container *ngFor="let item of enCarro; trackBy: trackById" [ngTemplateOutlet]="fila" [ngTemplateOutletContext]="{ $implicit: item }"></ng-container>
+      </ul>
+      <button type="button" (click)="terminarCompra()" class="btn btn-secondary mt-3 w-full">Terminar compra</button>
+    </section>
+
+    <section *ngIf="sugerencias.length > 0" class="mt-6">
+      <h2 class="section-title">Comprar de nuevo</h2>
+      <p class="mb-3 text-sm text-slate-400">Toca lo que haga falta para sumarlo a la lista.</p>
+      <div class="flex flex-wrap gap-2">
+        <button *ngFor="let item of sugerencias; trackBy: trackById" type="button" (click)="pedir(item)" class="chip min-h-[44px]" [attr.aria-label]="'Agregar ' + item.nombre">
+          <span aria-hidden="true" class="material-symbols-rounded text-lg">add</span> {{ item.nombre }}</button>
+      </div>
+    </section>
+  </ng-container>
+</div>
+
+<ng-template #fila let-item>
+  <li class="flex items-center gap-1 py-1.5 pl-2 pr-2 sm:pl-3">
+    <button type="button" (click)="alternar(item)" class="check" [class.check-on]="item.estado === 'carro'" role="checkbox"
+      [attr.aria-checked]="item.estado === 'carro'" [attr.aria-label]="'En el carro: ' + item.nombre"><span aria-hidden="true" class="material-symbols-rounded">check</span></button>
+    <div class="min-w-0 flex-1 py-1.5" (click)="alternar(item)">
+      <p class="break-words font-semibold leading-snug" [ngClass]="item.estado === 'carro' ? 'text-slate-400 line-through' : ''">{{ item.nombre }}</p>
+      <p class="text-sm text-slate-400"><ng-container *ngIf="item.cantidad"><strong class="text-ink">{{ item.cantidad }}</strong>, </ng-container>{{ item.cantidad ? 'lo' : 'Lo' }} anotó {{ item.agregadoPor }}</p>
+    </div>
+    <button type="button" (click)="editar(item)" class="icon-btn" [attr.aria-label]="'Editar ' + item.nombre"><span aria-hidden="true" class="material-symbols-rounded">edit</span></button>
+  </li>
+</ng-template>
+
+<div *ngIf="editando" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="editando = null"></div>
+  <form class="sheet" role="dialog" aria-modal="true" aria-label="Editar" (ngSubmit)="guardarEdicion()">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="sheet-title">Editar</h2>
+      <button type="button" (click)="editando = null" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <label class="block"><span class="label">Nombre</span>
+        <input name="nombre" [(ngModel)]="form.nombre" autocomplete="off" class="field" /></label>
+      <label class="block"><span class="label">Cantidad o detalle (opcional)</span>
+        <input name="cantidad" [(ngModel)]="form.cantidad" autocomplete="off" placeholder="2 kg, sin lactosa…" class="field" /></label>
+    </div>
+    <div class="mt-6 flex gap-3">
+      <button type="button" (click)="eliminar()" class="btn btn-secondary flex-1">Eliminar</button>
+      <button type="submit" [disabled]="!form.nombre.trim()" class="btn btn-primary flex-1">Guardar</button>
+    </div>
+  </form>
+</div>

@@ -117,8 +117,7 @@ export class ActualizacionService {
   private hayAlgoEnCurso(): boolean {
     const activo = document.activeElement;
     return !!document.querySelector('.sheet-wrap, .ng-dirty')
-      || !!activo?.matches('input, textarea, select')
-      || window.location.pathname.startsWith('/estado-cuenta'); // el PDF cargado se perdería
+      || !!activo?.matches('input, textarea, select');
   }
 
   /** Los archivos quedan en la caché del navegador, así la recarga es inmediata. */
