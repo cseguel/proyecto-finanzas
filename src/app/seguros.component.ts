@@ -36,6 +36,16 @@ export class SegurosComponent implements OnInit {
     }
   }
 
+  readonly alternativas: AlternativaSalud[] = [
+    { nombre: 'Alternativa 1', montoMax: 'UF 5.000', deducible: 'UF 50' },
+    { nombre: 'Alternativa 2', montoMax: 'UF 10.000', deducible: 'UF 100' },
+    { nombre: 'Alternativa 3', montoMax: 'UF 30.000', deducible: 'UF 100' },
+  ];
+
+  tel(numero: string): string {
+    return numero.replace(/\s/g, '');
+  }
+
   /* ──────────────────── SEGURO SALUD CARLOS ──────────────────── */
   saludCarlos = {
     aseguradora: 'MetLife',
@@ -98,7 +108,7 @@ export class SegurosComponent implements OnInit {
     deducible: 'Sin deducible',
     contactoCorredor: '800 54 20 20',
     contactoCompania: '600 411 1000',
-    promo: '¡Campaña: 2 cuotas gratis (N° 3 y 12)!',
+    promo: '2 cuotas gratis (N° 3 y 12)',
 
     coberturas: [
       { nombre: 'Pérdida Total · Valor Comercial' },

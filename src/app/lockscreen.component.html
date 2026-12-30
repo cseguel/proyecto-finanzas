@@ -1,49 +1,15 @@
-<div class="lock-overlay">
-  <div class="lock-card">
+<div class="lock" role="dialog" aria-modal="true" aria-label="Aplicación bloqueada">
+  <img [class.carlos]="userName.startsWith('Carlos')" [src]="userPhoto" alt="" />
+  <h1>Hola, {{ userName.split(' ')[0] }}</h1>
+  <p class="lock-sub">NuestrApp está bloqueada</p>
 
-    <!-- Foto -->
-    <div class="lock-avatar-wrap">
-      <img [src]="userPhoto" [alt]="userName" class="lock-avatar" />
-      <div class="lock-icon-badge">
-        <span class="material-symbols-rounded">lock</span>
-      </div>
-    </div>
-
-    <!-- Nombre -->
-    <p class="lock-name">{{ userName.split(' ')[0] }}</p>
-    <p class="lock-subtitle">La app está bloqueada</p>
-
-    <!-- Botón biométrico -->
-    <button
-      *ngIf="bioAvailable"
-      type="button"
-      (click)="tryBiometric()"
-      class="lock-bio-btn"
-      [class.lock-bio-btn--checking]="checking"
-      [class.lock-bio-btn--retry]="failed && !checking"
-      [disabled]="checking">
-      <span class="material-symbols-rounded lock-bio-icon">
-        {{ checking ? 'autorenew' : (failed ? 'refresh' : 'fingerprint') }}
-      </span>
-      <span>{{ checking ? 'Verificando...' : (failed ? 'Intentar de nuevo' : 'Desbloquear con huella') }}</span>
+  <div class="lock-actions">
+    <p *ngIf="failed && !checking" class="font-semibold" role="alert">No pudimos verificar tu huella.</p>
+    <button *ngIf="bioAvailable" type="button" (click)="tryBiometric()" class="lock-main" [disabled]="checking">
+      <span aria-hidden="true" class="material-symbols-rounded text-xl" [class.spin]="checking">{{ checking ? 'progress_activity' : 'fingerprint' }}</span>
+      {{ checking ? 'Verificando…' : (failed ? 'Intentar de nuevo' : 'Desbloquear con huella') }}
     </button>
-
-    <!-- Error -->
-    <p *ngIf="failed" class="lock-error">
-      <span class="material-symbols-rounded text-sm">error</span>
-      Verificación fallida.
-    </p>
-
-    <!-- No biométrico disponible -->
-    <p *ngIf="!bioAvailable" class="lock-no-bio">
-      La autenticación biométrica no está disponible en este dispositivo.
-    </p>
-
-    <!-- Cerrar sesión -->
-    <button type="button" (click)="doLogout()" class="lock-logout-btn">
-      <span class="material-symbols-rounded text-sm">logout</span>
-      Cerrar sesión
-    </button>
-
+    <p *ngIf="!bioAvailable" class="lock-sub">Este dispositivo no permite usar huella. Cierra sesión y entra con tu contraseña.</p>
+    <button type="button" (click)="doLogout()" class="lock-out">Cerrar sesión</button>
   </div>
 </div>

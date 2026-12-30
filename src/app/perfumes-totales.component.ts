@@ -12,6 +12,7 @@ import { PedidoPerfume } from './pedidos-perfumes.component';
 })
 export class PerfumesTotalesComponent implements OnInit {
   pedidos$!: Observable<PedidoPerfume[]>;
+  readonly estados = ['Pendiente de compra', 'Comprado', 'Entregado', 'Pagado'];
 
   constructor(
     private firestore: Firestore,

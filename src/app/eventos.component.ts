@@ -7,7 +7,7 @@ import { FinanzasService } from './finanzas.service';
 import { NotificationService } from './notification.service';
 import { Subscription } from 'rxjs';
 
-const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 
 export interface Evento {
@@ -27,7 +27,6 @@ export interface Evento {
 })
 export class EventosComponent implements OnInit, OnDestroy {
   allEventos: Evento[] = [];
-  showPasados = false;
   notificacionesActivas = false;
   cargandoNotif = false;
   mensajeNotif: string | null = null;
@@ -94,7 +93,7 @@ export class EventosComponent implements OnInit, OnDestroy {
         if (!ok) {
           this.mostrarMensajeNotif('No se pudo activar. Revisa los permisos del navegador');
         } else {
-          this.mostrarMensajeNotif('Notificaciones activadas ✓');
+          this.mostrarMensajeNotif('Notificaciones activadas');
         }
       }
     } catch (e) {
@@ -153,22 +152,12 @@ export class EventosComponent implements OnInit, OnDestroy {
     return Math.ceil((d.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
   }
 
-  cardClass(evento: Evento): string {
-    const dias = this.diasRestantes(evento.fechaInicio);
-    if (dias <= 0)  return 'border-l-red-500';
-    if (dias <= 7)  return 'border-l-amber-500';
-    if (dias <= 30) return 'border-l-blue-500';
-    return 'border-l-emerald-500';
-  }
-
   badge(evento: Evento): { text: string; cls: string } {
     const dias = this.diasRestantes(evento.fechaInicio);
-    if (dias < 0)  return { text: 'Pasado',  cls: 'bg-slate-700 text-slate-300' };
-    if (dias === 0) return { text: '¡Hoy!',  cls: 'bg-red-500 text-white' };
-    if (dias === 1) return { text: 'Mañana', cls: 'bg-orange-500 text-white' };
-    if (dias <= 7)  return { text: `En ${dias} días`, cls: 'bg-amber-500 text-white' };
-    if (dias <= 30) return { text: `En ${dias} días`, cls: 'bg-sky-500 text-white' };
-    return { text: `En ${dias} días`, cls: 'bg-teal-500 text-white' };
+    if (dias < 0)  return { text: 'En curso', cls: 'bg-brand-600 text-white' };
+    if (dias === 0) return { text: 'Hoy', cls: 'bg-brand-600 text-white' };
+    if (dias === 1) return { text: 'Mañana', cls: 'bg-amber-900/30 text-amber-300' };
+    return { text: `En ${dias} días`, cls: dias <= 7 ? 'bg-amber-900/30 text-amber-300' : 'bg-fill text-slate-300' };
   }
 
   // ── CRUD ──────────────────────────────────────────────────

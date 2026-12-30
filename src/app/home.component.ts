@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { FinanzasService, EntradaFinanciera, calcularTotalIngresos, calcularGastosPuros, calcularCompartidos } from './finanzas.service';
+import { FinanzasService, EntradaFinanciera, calcularTotalIngresos, calcularGastosPuros, calcularCompartidos, calcularGastosCompletos } from './finanzas.service';
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 import { Evento } from './eventos.component';
@@ -20,6 +20,27 @@ export class HomeComponent implements OnInit, OnDestroy {
   cobrosRecibidosPendientes = 0;
   registrosMes: EntradaFinanciera[] = [];
   mesLabel = '';
+
+  // Gastos del mes que aún no se pagan
+  pendientes = 0;
+  montoPendiente = 0;
+
+  // Privacidad: oculta los montos en pantalla (preferencia por dispositivo)
+  ocultarMontos = localStorage.getItem('finanzas-ocultar-montos') === 'true';
+
+  readonly accesos: { label: string; icon: string; route: string; kathy?: boolean }[] = [
+    { label: 'Finanzas',    icon: 'credit_card',       route: '/finanzas' },
+    { label: 'Resumen',     icon: 'bar_chart',         route: '/totales' },
+    { label: 'Cobros',      icon: 'paid',              route: '/cobranzas' },
+    { label: 'Estados',     icon: 'receipt_long',      route: '/estado-cuenta' },
+    { label: 'Eventos',     icon: 'calendar_month',    route: '/eventos' },
+    { label: 'Cumpleaños',  icon: 'cake',              route: '/cumpleanos' },
+    { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
+    { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
+    { label: 'Nuevo hogar', icon: 'chair',             route: '/casa-nueva' },
+    { label: 'Perfumes',    icon: 'local_florist',     route: '/perfumes', kathy: true },
+    { label: 'Pedidos',     icon: 'shopping_cart',     route: '/perfumes/pedidos', kathy: true },
+  ];
 
   // Estado de carga
   loading = true;
@@ -56,6 +77,9 @@ export class HomeComponent implements OnInit, OnDestroy {
         this.cobrosRecibidosPendientes = entradas
           .filter(e => e.tipo === 'Gasto' && e.categoria === 'Cobros' && e.persona === perfil && e.estado === 'Pendiente')
           .reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
+        const porPagar = calcularGastosCompletos(entradas, perfil).filter(e => e.estado === 'Pendiente');
+        this.pendientes = porPagar.length;
+        this.montoPendiente = porPagar.reduce((s, e) => s + (e.montoMensual ?? e.monto ?? 0), 0);
         this.registrosMes = entradas
           .filter(e => e.persona === perfil)
           .sort((a, b) => b.id.localeCompare(a.id))
@@ -86,6 +110,16 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   get balance(): number {
     return this.totalIngresos - this.totalGastos - this.totalCompartidos;
+  }
+
+  monto(valor: number): string {
+    if (this.ocultarMontos) return '$ ••••••';
+    return (valor < 0 ? '-$' : '$') + Math.abs(Math.round(valor)).toLocaleString('es-CL');
+  }
+
+  toggleMontos(): void {
+    this.ocultarMontos = !this.ocultarMontos;
+    localStorage.setItem('finanzas-ocultar-montos', String(this.ocultarMontos));
   }
 
   /** Lo que debe transferir el perfil de Kathy este mes: gastos compartidos ("juntos") + cobros pendientes. */

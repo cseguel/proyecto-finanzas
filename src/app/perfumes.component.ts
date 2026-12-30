@@ -23,6 +23,7 @@ export interface Perfume {
 })
 export class PerfumesComponent implements OnInit {
   perfumes$!: Observable<Perfume[]>;
+  readonly estados: Perfume['estado'][] = ['Tengo', 'Agotado'];
   modalAbierto = false;
   editandoId: string | null = null;
   confirmandoEliminarId: string | null = null;
@@ -109,8 +110,8 @@ export class PerfumesComponent implements OnInit {
   }
 
   estadoColor(estado: string): string {
-    if (estado === 'Tengo') return 'bg-emerald-100 text-emerald-700';
-    return 'bg-rose-100 text-rose-700';
+    if (estado === 'Tengo') return 'bg-green-900/30 text-green-300';
+    return 'bg-red-900/30 text-red-300';
   }
 
   countEstado(lista: Perfume[], estado: string): number {

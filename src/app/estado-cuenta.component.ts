@@ -109,20 +109,28 @@ export class EstadoCuentaComponent implements OnDestroy {
   }
 
   // Categorías con renombrado personalizado
-  get porCategoria(): { key: string; label: string; total: number; color: string }[] {
+  get porCategoria(): { key: string; label: string; total: number }[] {
     const map = new Map<string, number>();
     for (const m of this.movimientosFiltrados) {
       if (!m.cargo) continue;
       map.set(m.categoria, (map.get(m.categoria) ?? 0) + m.cargo);
     }
-    const colores = ['#6366f1','#f59e0b','#10b981','#ef4444','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16'];
     return [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10)
-      .map(([key, total], i) => ({
+      .map(([key, total]) => ({
         key,
         label: this.categoriasPersonalizadas.get(key) ?? key,
         total,
-        color: colores[i % colores.length],
       }));
+  }
+
+  /** Los getters crean objetos nuevos en cada ciclo; sin esto se recrean las filas y se pierde el foco al editar. */
+  porClave(_: number, cat: { key: string }): string {
+    return cat.key;
+  }
+
+  /** Ancho de barra relativo a la categoría mayor. */
+  anchoCategoria(total: number): number {
+    return (total / (this.porCategoria[0]?.total || 1)) * 100;
   }
 
   // Edición inline de categoría
@@ -277,6 +285,6 @@ export class EstadoCuentaComponent implements OnDestroy {
 
   formatCLP(n: number | null): string {
     if (n == null) return '-';
-    return '$' + Math.round(n).toLocaleString('es-CL');
+    return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
   }
 }

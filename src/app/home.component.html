@@ -1,110 +1,109 @@
-<!-- home.component.html — Diseño Premium 2026 -->
-<div class="home-container">
+<div class="page flex flex-col gap-6">
 
-  <!-- ── HERO ─────────────────────────────────────────────── -->
-  <div class="hero-section">
-    <div class="orb orb-violet"></div>
-    <div class="orb orb-pink"></div>
-    <div class="orb orb-blue"></div>
-
-    <div class="greeting-row">
-      <p class="greeting-date">{{ fechaHoy }}</p>
-      <h1 class="greeting-title">
-        {{ saludo }}, <span class="gradient-name">{{ nombreCorto }}</span> 👋
-      </h1>
-    </div>
-
-  <!-- ACCESOS RÁPIDOS -->
-  <div class="content-pad">
-    <p class="sec-label">Accesos rápidos</p>
-    <div class="quick-grid">
-          <a routerLink="/finanzas" class="qlink">
-            <span class="ql-icon" style="background:rgba(99,102,241,0.18)"><span class="material-symbols-rounded" style="color:#818cf8">credit_card</span></span>
-            <span class="ql-label">Finanzas</span>
-          </a>
-          <a routerLink="/totales" class="qlink">
-            <span class="ql-icon" style="background:rgba(56,189,248,0.18)"><span class="material-symbols-rounded" style="color:#38bdf8">bar_chart</span></span>
-            <span class="ql-label">Resumen</span>
-          </a>
-          <a routerLink="/cobranzas" class="qlink">
-            <span class="ql-icon" style="background:rgba(52,211,153,0.18)"><span class="material-symbols-rounded" style="color:#34d399">paid</span></span>
-            <span class="ql-label">Cobros</span>
-          </a>
-          <a routerLink="/estado-cuenta" class="qlink">
-            <span class="ql-icon" style="background:rgba(148,163,184,0.14)"><span class="material-symbols-rounded" style="color:#94a3b8">receipt_long</span></span>
-            <span class="ql-label">Estados</span>
-          </a>
-          <a routerLink="/eventos" class="qlink">
-            <span class="ql-icon" style="background:rgba(251,191,36,0.18)"><span class="material-symbols-rounded" style="color:#fbbf24">calendar_month</span></span>
-            <span class="ql-label">Eventos</span>
-          </a>
-          <a routerLink="/cumpleanos" class="qlink">
-            <span class="ql-icon" style="background:rgba(244,114,182,0.18)"><span class="material-symbols-rounded" style="color:#f472b6">cake</span></span>
-            <span class="ql-label">Cumplea&#241;os</span>
-          </a>
-          <a routerLink="/salud" class="qlink">
-            <span class="ql-icon" style="background:rgba(45,212,191,0.18)"><span class="material-symbols-rounded" style="color:#2dd4bf">health_and_safety</span></span>
-            <span class="ql-label">Salud</span>
-          </a>
-          <a routerLink="/seguros" class="qlink">
-            <span class="ql-icon" style="background:rgba(34,211,238,0.18)"><span class="material-symbols-rounded" style="color:#22d3ee">verified_user</span></span>
-            <span class="ql-label">Seguros</span>
-          </a>
-          <a routerLink="/casa-nueva" class="qlink">
-            <span class="ql-icon" style="background:rgba(251,191,36,0.18)"><span class="material-symbols-rounded" style="color:#fbbf24">home</span></span>
-            <span class="ql-label">Nuevo Hogar</span>
-          </a>
-          <a *ngIf="esKatherine" routerLink="/perfumes" class="qlink">
-            <span class="ql-icon" style="background:rgba(167,139,250,0.18)"><span class="material-symbols-rounded" style="color:#a78bfa">local_florist</span></span>
-            <span class="ql-label">Perfumes</span>
-          </a>
-          <a *ngIf="esKatherine" routerLink="/perfumes/pedidos" class="qlink">
-            <span class="ql-icon" style="background:rgba(192,132,252,0.18)"><span class="material-symbols-rounded" style="color:#c084fc">shopping_cart</span></span>
-            <span class="ql-label">Pedidos</span>
-          </a>
-        </div>
-      </div>
-
-  <!-- TRANSFERENCIA MENSUAL (solo perfil Kathy) -->
-  <div class="content-pad" *ngIf="esKatherine">
-    <p class="sec-label">Debes transferir · {{ mesLabel }}</p>
-    <div class="widget-card transfer-card" style="width: 100%">
-      <div class="wcard-top">
-        <span class="wcard-icon transfer-icon"><span class="material-symbols-rounded">sync_alt</span></span>
-        <p class="wcard-title">Juntos + Cobros</p>
-      </div>
-      <p class="transfer-amount">{{ totalTransferir | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-      <p class="transfer-breakdown">
-        Juntos {{ totalCompartidos | currency:'CLP':'$':'1.0-0':'es-CL' }}
-        &middot;
-        Cobros {{ cobrosRecibidosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}
-      </p>
-    </div>
+  <div>
+    <p class="page-sub first-letter:uppercase">{{ fechaHoy }}</p>
+    <h1 class="page-title">{{ saludo }}, {{ nombreCorto }}</h1>
   </div>
 
-  <!-- PRÓXIMOS EVENTOS -->
-  <div class="content-pad" style="padding-bottom: 24px">
-    <p class="sec-label">Próximos eventos</p>
-    <a routerLink="/eventos" class="widget-card" style="width: 100%">
-      <div class="wcard-top">
-        <span class="wcard-icon ev-icon"><span class="material-symbols-rounded">calendar_month</span></span>
-        <p class="wcard-title">Próximo evento</p>
+  <!-- Balance del mes -->
+  <div *ngIf="loading" class="skeleton h-48 !rounded-3xl"></div>
+  <section *ngIf="!loading" class="hero" aria-label="Balance del mes">
+    <div class="flex items-center justify-between gap-3">
+      <p class="hero-muted text-sm font-semibold">Balance de {{ mesLabel | lowercase }}</p>
+      <button type="button" (click)="toggleMontos()" class="ojo"
+        [attr.aria-label]="ocultarMontos ? 'Mostrar montos' : 'Ocultar montos'" [attr.aria-pressed]="ocultarMontos">
+        <span aria-hidden="true" class="material-symbols-rounded">{{ ocultarMontos ? 'visibility_off' : 'visibility' }}</span>
+      </button>
+    </div>
+    <p class="hero-amount mt-1">{{ monto(balance) }}</p>
+
+    <div class="mt-6 grid grid-cols-2 gap-4">
+      <div>
+        <p class="hero-muted text-sm">Ingresos recibidos</p>
+        <p class="money mt-0.5 text-lg font-bold">{{ monto(totalIngresos) }}</p>
       </div>
+      <div>
+        <p class="hero-muted text-sm">Gastos del mes</p>
+        <p class="money mt-0.5 text-lg font-bold">{{ monto(totalGastos + totalCompartidos) }}</p>
+      </div>
+    </div>
+    <a routerLink="/totales" class="hero-link">
+      Ver resumen <span aria-hidden="true" class="material-symbols-rounded text-lg">arrow_forward</span>
+    </a>
+  </section>
+
+  <!-- Lo que requiere atención -->
+  <section *ngIf="!loading" class="card divide-y divide-slate-700 overflow-hidden">
+    <a *ngIf="esKatherine" routerLink="/cobranzas" class="row">
+      <span class="row-icon bg-pink-900/30 text-pink-300"><span aria-hidden="true" class="material-symbols-rounded">sync_alt</span></span>
+      <span class="min-w-0 flex-1">
+        <span class="block font-bold">Debes transferir</span>
+        <span class="block text-sm text-slate-400">Juntos {{ monto(totalCompartidos) }} + cobros {{ monto(cobrosRecibidosPendientes) }}</span>
+      </span>
+      <span class="money font-extrabold">{{ monto(totalTransferir) }}</span>
+    </a>
+    <a routerLink="/finanzas" class="row">
+      <span class="row-icon" [ngClass]="pendientes > 0 ? 'bg-amber-900/30 text-amber-300' : 'bg-green-900/30 text-green-300'">
+        <span aria-hidden="true" class="material-symbols-rounded">{{ pendientes > 0 ? 'schedule' : 'check' }}</span>
+      </span>
+      <span class="min-w-0 flex-1">
+        <span class="block font-bold">{{ pendientes > 0 ? 'Por pagar' : 'Sin pagos pendientes' }}</span>
+        <span class="block text-sm text-slate-400">{{ pendientes > 0 ? (pendientes === 1 ? '1 gasto pendiente' : pendientes + ' gastos pendientes') : 'No quedan gastos por pagar' }}</span>
+      </span>
+      <span *ngIf="pendientes > 0" class="money font-extrabold">{{ monto(montoPendiente) }}</span>
+    </a>
+    <a routerLink="/eventos" class="row">
       <ng-container *ngIf="proximoEvento; else sinEvento">
-        <p class="wcard-body">{{ proximoEvento.titulo }}</p>
-        <span class="ev-badge"
-          [class.badge-today]="diasHasta(proximoEvento.fechaInicio) === 0"
-          [class.badge-soon]="diasHasta(proximoEvento.fechaInicio) > 0 && diasHasta(proximoEvento.fechaInicio) <= 7"
-          [class.badge-far]="diasHasta(proximoEvento.fechaInicio) > 7">
-          {{ diasHasta(proximoEvento.fechaInicio) === 0 ? '¡Hoy!' :
+        <span class="row-date">
+          <span class="text-lg font-extrabold leading-none">{{ proximoEvento.fechaInicio | date:'d' }}</span>
+          <span class="text-xs font-semibold leading-none">{{ proximoEvento.fechaInicio | date:'MMM' }}</span>
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="block truncate font-bold">{{ proximoEvento.titulo }}</span>
+          <span class="block text-sm text-slate-400">Próximo evento</span>
+        </span>
+        <span class="badge" [ngClass]="diasHasta(proximoEvento.fechaInicio) <= 1 ? 'bg-brand-600 text-white' : 'bg-fill text-slate-300'">
+          {{ diasHasta(proximoEvento.fechaInicio) < 0 ? 'En curso' :
+             diasHasta(proximoEvento.fechaInicio) === 0 ? 'Hoy' :
              diasHasta(proximoEvento.fechaInicio) === 1 ? 'Mañana' :
              'En ' + diasHasta(proximoEvento.fechaInicio) + ' días' }}
         </span>
       </ng-container>
       <ng-template #sinEvento>
-        <p class="wcard-empty">Sin próximos eventos</p>
+        <span class="row-icon bg-fill text-slate-400"><span aria-hidden="true" class="material-symbols-rounded">calendar_month</span></span>
+        <span class="flex-1 text-slate-400">Sin próximos eventos</span>
       </ng-template>
     </a>
-  </div>
+  </section>
+
+  <!-- Accesos rápidos -->
+  <section>
+    <h2 class="section-title mb-3">Accesos rápidos</h2>
+    <div class="quick-grid">
+      <ng-container *ngFor="let q of accesos">
+        <a *ngIf="!q.kathy || esKatherine" [routerLink]="q.route" class="quick">
+          <span class="quick-icon"><span aria-hidden="true" class="material-symbols-rounded">{{ q.icon }}</span></span>
+          {{ q.label }}
+        </a>
+      </ng-container>
+    </div>
+  </section>
+
+  <!-- Registros recientes -->
+  <section *ngIf="registrosMes.length > 0">
+    <div class="mb-3 flex items-baseline justify-between">
+      <h2 class="section-title">Últimos registros</h2>
+      <a routerLink="/finanzas" class="text-sm font-bold text-brand-400">Ver todos</a>
+    </div>
+    <div class="card divide-y divide-slate-700">
+      <div *ngFor="let e of registrosMes" class="flex items-center gap-3 px-4 py-3">
+        <span class="min-w-0 flex-1">
+          <span class="block truncate font-semibold">{{ e.descripcion }}</span>
+          <span class="block text-sm text-slate-400">{{ e.tipo === 'Compartido' ? 'Juntos' : e.tipo }}, {{ e.estado | lowercase }}</span>
+        </span>
+        <span class="money font-bold" [class.text-green-400]="e.tipo === 'Ingreso'">{{ e.tipo === 'Ingreso' ? '+' : '' }}{{ monto(e.montoMensual ?? e.monto) }}</span>
+      </div>
+    </div>
+  </section>
 
 </div>

@@ -1,106 +1,49 @@
-<div class="mx-auto max-w-2xl px-4 py-6 pb-24 min-h-screen bg-slate-900">
-
-  <!-- Encabezado -->
-  <div class="mb-6">
-    <h1 class="text-xl font-bold text-white">Resumen de Pedidos</h1>
-    <p class="text-xs text-slate-400 mt-0.5">Totales y evolución de ventas</p>
-  </div>
-
+<div class="page flex flex-col gap-5">
   <ng-container *ngIf="pedidos$ | async as lista; else skeletonTpl">
-
-    <!-- Badges de estado -->
-    <div class="flex flex-wrap gap-2 mb-4">
-      <span class="rounded-xl bg-amber-900/30 px-3 py-1.5 text-xs font-semibold text-amber-400">
-        Pendiente de compra: {{ countEstado(lista, 'Pendiente de compra') }}
-      </span>
-      <span class="rounded-xl bg-blue-900/30 px-3 py-1.5 text-xs font-semibold text-blue-400">
-        Comprado: {{ countEstado(lista, 'Comprado') }}
-      </span>
-      <span class="rounded-xl bg-emerald-900/30 px-3 py-1.5 text-xs font-semibold text-emerald-400">
-        Entregado: {{ countEstado(lista, 'Entregado') }}
-      </span>
-      <span class="rounded-xl bg-violet-900/30 px-3 py-1.5 text-xs font-semibold text-violet-400">
-        Pagado: {{ countEstado(lista, 'Pagado') }}
-      </span>
-    </div>
-
-    <!-- Tarjetas de totales -->
-    <div class="space-y-3 mb-6">
-
-      <!-- Total a recibir -->
-      <div class="rounded-2xl bg-violet-500 px-4 py-3 flex items-center justify-between shadow">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-lg text-violet-200">attach_money</span>
-          <span class="text-sm font-semibold text-violet-100">Total a recibir</span>
-        </div>
-        <span class="text-lg font-black text-white">{{ totalPendiente(lista) | currency:'CLP':'symbol':'1.0-0' }}</span>
+    <section class="hero">
+      <p class="hero-muted text-sm font-semibold">Ganancia estimada</p>
+      <p class="hero-amount mt-1">{{ ganancia(lista) | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <p><span class="hero-muted text-sm">Por cobrar</span><strong class="money block text-lg">{{ totalPendiente(lista) | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+        <p><span class="hero-muted text-sm">Por comprar</span><strong class="money block text-lg">{{ totalCompra(lista) | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
       </div>
+    </section>
 
-      <!-- Total a comprar -->
-      <div class="rounded-2xl bg-rose-500 px-4 py-3 flex items-center justify-between shadow">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-lg text-rose-200">credit_card</span>
-          <span class="text-sm font-semibold text-rose-100">Total a comprar</span>
-        </div>
-        <span class="text-lg font-black text-white">{{ totalCompra(lista) | currency:'CLP':'symbol':'1.0-0' }}</span>
-      </div>
+    <section class="card p-4 sm:p-5">
+      <h2 class="section-title">Estado de los pedidos</h2>
+      <dl class="facts mt-1">
+        <div *ngFor="let e of estados"><dt class="!text-ink">{{ e }}</dt><dd class="!text-base !font-bold">{{ countEstado(lista, e) }}</dd></div>
+      </dl>
+      <a routerLink="/perfumes/pedidos" class="btn btn-secondary mt-3 w-full">Ver pedidos</a>
+    </section>
 
-      <!-- Ganancia -->
-      <div class="rounded-2xl px-4 py-3 flex items-center justify-between shadow"
-        [class]="ganancia(lista) >= 0 ? 'bg-emerald-500' : 'bg-slate-500'">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-lg text-emerald-100">trending_up</span>
-          <span class="text-sm font-semibold text-emerald-100">Ganancia estimada</span>
-        </div>
-        <span class="text-lg font-black text-white">{{ ganancia(lista) | currency:'CLP':'symbol':'1.0-0' }}</span>
-      </div>
-    </div>
-
-    <!-- Lista de compra -->
     <ng-container *ngIf="listaCompra(lista) as compra">
-      <div *ngIf="compra.length > 0" class="mb-6">
-        <p class="text-xs font-semibold text-slate-400 mb-2 uppercase tracking-wide">Lista de compra</p>
-        <div class="rounded-2xl border border-slate-700 bg-slate-800 divide-y divide-slate-700 shadow-sm overflow-hidden">
-          <div *ngFor="let item of compra" class="flex items-center justify-between px-4 py-2.5">
-            <span class="text-sm text-slate-200">{{ item.perfume }}</span>
-            <span class="text-sm font-bold text-violet-400">x{{ item.cantidad }}</span>
-          </div>
-        </div>
-      </div>
+      <section *ngIf="compra.length > 0" class="card p-4 sm:p-5">
+        <h2 class="section-title">Lista de compra</h2>
+        <dl class="facts mt-1">
+          <div *ngFor="let item of compra"><dt class="!shrink !text-ink">{{ item.perfume }}</dt><dd class="!text-base !font-bold">×{{ item.cantidad }}</dd></div>
+        </dl>
+      </section>
     </ng-container>
 
-    <!-- Gráfico ventas por mes -->
     <ng-container *ngIf="ventasPorMes(lista) as datos">
-      <div *ngIf="datos.length > 1" class="rounded-2xl bg-slate-800 border border-slate-700 p-4 shadow-sm">
-        <p class="text-xs font-semibold text-slate-400 mb-3">Ingresos últimos meses</p>
-        <div class="flex items-end gap-1 h-24">
-          <ng-container *ngFor="let d of datos">
-            <div class="flex flex-col items-center gap-0.5 flex-1">
-              <span class="text-[10px] text-slate-400">{{ (d.ingresos / 1000 | number:'1.0-0') }}k</span>
-              <div class="w-full rounded-t-md bg-violet-500 transition-all"
-                [style.height.px]="(d.ingresos / maxIngresos(datos)) * 64"></div>
-              <span class="text-[10px] text-slate-400">{{ d.mes }}</span>
+      <section *ngIf="datos.length > 1" class="card p-4 sm:p-5">
+        <h2 class="section-title mb-4">Ventas por mes</h2>
+        <ul class="space-y-3.5">
+          <li *ngFor="let d of datos">
+            <div class="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
+              <span><strong>{{ d.mes }}</strong><span class="ml-1.5 text-slate-400">{{ d.unidades }} {{ d.unidades === 1 ? 'unidad' : 'unidades' }}</span></span>
+              <strong class="money">{{ d.ingresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong>
             </div>
-          </ng-container>
-        </div>
-      </div>
+            <div class="meter"><span class="bg-green-600" [style.width.%]="(d.ingresos / maxIngresos(datos)) * 100"></span></div>
+          </li>
+        </ul>
+      </section>
     </ng-container>
-
   </ng-container>
 
-  <!-- Skeleton -->
   <ng-template #skeletonTpl>
-    <div class="animate-pulse space-y-3">
-      <div class="flex gap-2 flex-wrap">
-        <div class="h-7 w-36 rounded-xl bg-slate-700"></div>
-        <div class="h-7 w-28 rounded-xl bg-slate-700"></div>
-        <div class="h-7 w-32 rounded-xl bg-slate-700"></div>
-      </div>
-      <div class="h-14 rounded-2xl bg-violet-900/40"></div>
-      <div class="h-14 rounded-2xl bg-rose-900/40"></div>
-      <div class="h-14 rounded-2xl bg-emerald-900/40"></div>
-      <div class="h-32 rounded-2xl bg-slate-800 mt-4"></div>
-    </div>
+    <div class="skeleton h-48 !rounded-3xl"></div>
+    <div class="skeleton h-56"></div>
   </ng-template>
-
 </div>

@@ -26,8 +26,39 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
-  { id: 'casanueva',  label: 'Nuevo Hogar',    icon: 'home',              route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
+  { id: 'casanueva',  label: 'Nuevo hogar',    icon: 'chair',             route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
+];
+
+export interface MenuGroup {
+  title: string;
+  kathaOnly?: boolean;
+  items: { label: string; icon: string; route: string }[];
+}
+
+/** Todas las secciones, agrupadas. La usan el menú "Más" y la barra lateral de escritorio. */
+export const MENU_GROUPS: MenuGroup[] = [
+  { title: 'Dinero', items: [
+    { label: 'Mis finanzas',      icon: 'credit_card',  route: '/finanzas' },
+    { label: 'Resumen',           icon: 'bar_chart',    route: '/totales' },
+    { label: 'Cobros',            icon: 'paid',         route: '/cobranzas' },
+    { label: 'Estados de cuenta', icon: 'receipt_long', route: '/estado-cuenta' },
+  ] },
+  { title: 'Perfumes', kathaOnly: true, items: [
+    { label: 'Mi colección',       icon: 'local_florist', route: '/perfumes' },
+    { label: 'Pedidos',            icon: 'shopping_cart', route: '/perfumes/pedidos' },
+    { label: 'Resumen de pedidos', icon: 'payments',      route: '/perfumes/totales' },
+    { label: 'Buscar perfume',     icon: 'search',        route: '/perfumes/buscar' },
+  ] },
+  { title: 'Agenda', items: [
+    { label: 'Eventos',    icon: 'calendar_month', route: '/eventos' },
+    { label: 'Cumpleaños', icon: 'cake',           route: '/cumpleanos' },
+  ] },
+  { title: 'Hogar', items: [
+    { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
+    { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
+    { label: 'Nuevo hogar', icon: 'chair',             route: '/casa-nueva' },
+  ] },
 ];
 
 // 30 minutos de inactividad → bloquear/cerrar sesión automáticamente
@@ -44,9 +75,6 @@ const LOCK_AFTER_BG_MS      =  2 * 60 * 1000; // bloquear si vuelve del fondo tr
 export class AppComponent implements OnInit, OnDestroy {
   menuOpen = false;
   profileMenuOpen = false;
-  perfumesSubmenuOpen = false;
-  finanzasSubmenuOpen = false;
-  recordatoriosSubmenuOpen = false;
   notifPanelOpen = false;
 
   // Banner de instalación PWA
@@ -87,19 +115,22 @@ export class AppComponent implements OnInit, OnDestroy {
 
   get pageTitle(): string {
     const url = this.router.url.split('?')[0];
-    if (url.startsWith('/totales')) return 'Totales';
-    if (url.startsWith('/cobranzas')) return 'Mis cobranzas';
+    if (url.startsWith('/totales')) return 'Resumen';
+    if (url.startsWith('/cobranzas')) return 'Cobros';
     if (url.startsWith('/eventos')) return 'Eventos';
-    if (url.startsWith('/perfumes/pedidos')) return 'Ingresar Pedido';
-    if (url.startsWith('/perfumes/buscar')) return 'Buscar Perfume';
+    if (url.startsWith('/perfumes/pedidos')) return 'Pedidos';
+    if (url.startsWith('/perfumes/buscar')) return 'Buscar perfume';
+    if (url.startsWith('/perfumes/totales')) return 'Resumen de pedidos';
     if (url.startsWith('/perfumes')) return 'Perfumes';
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
     if (url.startsWith('/estado-cuenta')) return 'Estado de cuenta';
     if (url.startsWith('/cumpleanos')) return 'Cumpleaños';
-    if (url.startsWith('/salud')) return 'Plan de salud';
+    if (url.startsWith('/salud')) return 'Salud';
     if (url.startsWith('/seguros')) return 'Seguros';
     if (url.startsWith('/finanzas')) return 'Mis finanzas';
-    if (url.startsWith('/home')) return 'Inicio';
+    if (url.startsWith('/casa-nueva')) return 'Nuevo hogar';
+    if (url.startsWith('/plantilla')) return 'Plantilla';
+    if (url.startsWith('/home')) return 'NuestrApp';
     return 'Mis finanzas';
   }
 
@@ -344,11 +375,6 @@ export class AppComponent implements OnInit, OnDestroy {
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) this.profileMenuOpen = false;
-    if (!this.menuOpen) {
-      this.perfumesSubmenuOpen = false;
-      this.finanzasSubmenuOpen = false;
-      this.recordatoriosSubmenuOpen = false;
-    }
   }
 
   toggleDarkMode(): void {
@@ -366,13 +392,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private applyDarkMode(): void {
     document.documentElement.classList.toggle('dark', this.darkMode);
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', this.darkMode ? '#110e15' : '#f6f4f8');
   }
 
   closeMenu(): void {
     this.menuOpen = false;
-    this.perfumesSubmenuOpen = false;
-    this.finanzasSubmenuOpen = false;
-    this.recordatoriosSubmenuOpen = false;
   }
 
   toggleProfileMenu(): void {
@@ -440,9 +465,29 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-    if (!target.closest('#nav-menu-container')) this.menuOpen = false;
+    if (!target.closest('#nav-menu-container, #nav-menu-sheet')) this.menuOpen = false;
     if (!target.closest('#profile-menu-container')) this.profileMenuOpen = false;
     if (!target.closest('#notif-container')) this.notifPanelOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    // Cierra la hoja abierta en cualquier pantalla, igual que tocar fuera de ella
+    const fondos = document.querySelectorAll<HTMLElement>('.sheet-scrim');
+    fondos[fondos.length - 1]?.click();
+    this.closeMenu();
+    this.profileMenuOpen = false;
+    this.notifPanelOpen = false;
+    this.customizeNavOpen = false;
+  }
+
+  get menuGroups(): MenuGroup[] {
+    return MENU_GROUPS.filter(g => !g.kathaOnly || this.activeProfile === 'Katherine San Cristobal');
+  }
+
+  notifIcon(tipo: string): string {
+    const iconos: Record<string, string> = { cobro: 'paid', evento: 'calendar_month', nota: 'sticky_note_2', gps: 'location_on' };
+    return iconos[tipo] ?? 'notifications';
   }
 
   // ─── Nav personalizable ─────────────────────────────────────────────────

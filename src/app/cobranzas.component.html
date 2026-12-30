@@ -1,220 +1,101 @@
-<div class="page-shell bg-slate-900 pb-16">
-  <section class="mx-auto max-w-5xl px-2 py-3 sm:px-6 sm:py-8">
+<div class="page">
+  <div class="month-nav">
+    <button type="button" (click)="navegarMes(-1)" class="icon-btn" aria-label="Mes anterior"><span aria-hidden="true" class="material-symbols-rounded">chevron_left</span></button>
+    <h1 class="text-lg font-extrabold">{{ mesLabel }}</h1>
+    <button type="button" (click)="navegarMes(1)" class="icon-btn" aria-label="Mes siguiente"><span aria-hidden="true" class="material-symbols-rounded">chevron_right</span></button>
+  </div>
 
-      <!-- Skeleton loader -->
-      <ng-container *ngIf="cargando">
-        <div class="animate-pulse space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="h-8 w-8 rounded-full bg-slate-700"></div>
-            <div class="h-5 w-32 rounded-lg bg-slate-700"></div>
-            <div class="h-8 w-8 rounded-full bg-slate-700"></div>
-          </div>
-          <div class="flex gap-2 mt-4">
-            <div class="h-16 flex-1 rounded-xl bg-slate-700"></div>
-            <div class="h-16 flex-1 rounded-xl bg-slate-700"></div>
-          </div>
-          <div class="space-y-2 mt-4">
-            <div class="h-14 rounded-xl bg-slate-700/50"></div>
-            <div class="h-14 rounded-xl bg-slate-700/50"></div>
-            <div class="h-14 rounded-xl bg-slate-700/50"></div>
-          </div>
-        </div>
-      </ng-container>
+  <div *ngIf="cargando" class="space-y-4">
+    <div class="skeleton h-14"></div>
+    <div class="skeleton h-40 !rounded-3xl"></div>
+    <div class="skeleton h-48"></div>
+  </div>
 
-      <!-- Contenido real -->
-      <ng-container *ngIf="!cargando">
-
-      <!-- Navegación de mes -->
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-xl">chevron_left</span>
-        </button>
-        <span class="text-base font-bold text-white capitalize">{{ mesLabel }}</span>
-        <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-xl">chevron_right</span>
-        </button>
-      </div>
-
-      <!-- Toggle recibidos / enviados -->
-      <div class="mt-4 flex gap-2">
-        <button type="button" (click)="vista = 'recibidos'"
-          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-3 transition"
-          [ngClass]="vista === 'recibidos'
-            ? 'border-rose-400 bg-rose-900/30 text-rose-300 shadow-md'
-            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <span class="material-symbols-rounded text-xl">redeem</span>
-          <span class="text-xs font-semibold">Me cobran</span>
-          <span class="text-[10px] text-current opacity-70">de {{ otherProfile.split(' ')[0] }}</span>
-        </button>
-
-        <button type="button" (click)="vista = 'enviados'"
-          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-3 transition"
-          [ngClass]="vista === 'enviados'
-            ? 'border-amber-400 bg-amber-900/30 text-amber-300 shadow-md'
-            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <span class="material-symbols-rounded text-xl">attach_money</span>
-          <span class="text-xs font-semibold">Cobro yo</span>
-          <span class="text-[10px] text-current opacity-70">a {{ otherProfile.split(' ')[0] }}</span>
-        </button>
-      </div>
-
-      <!-- Resumen totales -->
-      <div class="mt-4 grid grid-cols-2 gap-2">
-        <div class="rounded-xl bg-slate-700/50 p-3 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pendiente</p>
-          <p class="mt-1 text-sm font-bold"
-            [ngClass]="vista === 'recibidos' ? 'text-rose-400' : 'text-amber-400'">
-            {{ pendienteTotal | currency:'CLP':'$':'1.0-0':'es-CL' }}
-          </p>
-        </div>
-        <div class="rounded-xl bg-slate-700/50 p-3 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pagado</p>
-          <p class="mt-1 text-sm font-bold text-emerald-400">
-            {{ pagadoTotal | currency:'CLP':'$':'1.0-0':'es-CL' }}
-          </p>
-        </div>
-      </div>
-
-      <!-- Sin datos -->
-      <div *ngIf="currentList.length === 0"
-        class="mt-6 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-slate-700 p-6 text-center">
-        <p class="text-sm text-slate-400">No hay cobranzas para este mes.</p>
-        <button type="button" (click)="openAddModal()"
-          class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
-          Agregar
-        </button>
-      </div>
-
-      <!-- Lista -->
-      <ul *ngIf="currentList.length > 0" class="mt-4 flex flex-col gap-2">
-        <li *ngFor="let entry of currentList"
-          class="flex items-center gap-3 rounded-xl border px-3 py-2.5 transition"
-          [ngClass]="entry.estado === 'Pendiente'
-            ? (vista === 'recibidos' ? 'border-rose-800/50 bg-rose-900/20' : 'border-amber-800/50 bg-amber-900/20')
-            : 'border-slate-700 bg-slate-700/30'">
-
-          <!-- Toggle estado -->
-          <button type="button" (click)="toggleEstado(entry)"
-            class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition"
-            [ngClass]="entry.estado === 'Pagado' ? 'border-emerald-500 bg-emerald-500' : 'border-slate-400 bg-transparent'">
-            <span *ngIf="entry.estado === 'Pagado'" class="material-symbols-rounded ms-filled text-sm text-white">check</span>
-          </button>
-
-          <!-- Info -->
-          <div class="flex flex-1 flex-col min-w-0">
-            <p class="truncate text-sm font-semibold text-white">{{ entry.descripcion }}</p>
-            <p *ngIf="entry.fuente" class="text-xs text-slate-400">de {{ entry.fuente.split(' ')[0] }}</p>
-          </div>
-
-          <!-- Monto -->
-          <span class="shrink-0 text-sm font-bold"
-            [ngClass]="entry.estado === 'Pendiente'
-              ? (vista === 'recibidos' ? 'text-rose-400' : 'text-amber-400')
-              : 'text-slate-500 line-through'">
-            {{ (entry.montoMensual ?? entry.monto) | currency:'CLP':'$':'1.0-0':'es-CL' }}
-          </span>
-
-          <!-- Acciones -->
-          <div class="flex shrink-0 gap-1">
-            <button type="button" (click)="openEditModal(entry)"
-              class="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-700 hover:text-brand-400">
-              <span class="material-symbols-rounded text-base">edit</span>
-            </button>
-            <button type="button" (click)="confirmDelete(entry)"
-              class="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-900/30 hover:text-rose-400">
-              <span class="material-symbols-rounded text-base">delete</span>
-            </button>
-          </div>
-        </li>
-      </ul>
-
-      </ng-container><!-- fin !cargando -->
-  </section>
-
-  <!-- FAB agregar -->
-  <button type="button" (click)="openAddModal()" aria-label="Agregar cobranza"
-    class="fixed bottom-24 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition hover:bg-brand-700 active:scale-95">
-    <span class="material-symbols-rounded text-3xl">add</span>
-  </button>
-
-  <!-- Modal agregar / editar -->
-  <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="closeModal()"></div>
-    <div class="relative z-10 w-full max-w-lg rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
-      <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">{{ editingId ? 'Editar cobranza' : (form.tipo === 'enviado' ? 'Cobrar a ' + otherProfile.split(' ')[0] : 'Registrar cobro de ' + otherProfile.split(' ')[0]) }}</h2>
-        <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-700 hover:text-slate-200">
-          <span class="material-symbols-rounded text-xl">close</span>
-        </button>
-      </div>
-      <div class="flex flex-col gap-3">
-
-        <!-- Dirección (solo al crear) -->
-        <div *ngIf="!editingId" class="flex gap-2">
-          <button type="button" (click)="form.tipo = 'enviado'"
-            class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 py-2.5 text-xs font-semibold transition"
-            [ngClass]="form.tipo === 'enviado'
-              ? 'border-amber-400 bg-amber-900/30 text-amber-300'
-              : 'border-slate-600 bg-slate-700 text-slate-400 hover:border-slate-500'">
-            <span class="material-symbols-rounded text-base">attach_money</span>
-            Cobro yo a {{ otherProfile.split(' ')[0] }}
-          </button>
-          <button type="button" (click)="form.tipo = 'recibido'"
-            class="flex flex-1 items-center justify-center gap-2 rounded-xl border-2 py-2.5 text-xs font-semibold transition"
-            [ngClass]="form.tipo === 'recibido'
-              ? 'border-rose-400 bg-rose-900/30 text-rose-300'
-              : 'border-slate-600 bg-slate-700 text-slate-400 hover:border-slate-500'">
-            <span class="material-symbols-rounded text-base">redeem</span>
-            Me cobra {{ otherProfile.split(' ')[0] }}
-          </button>
-        </div>
-
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Mes a cobrar</label>
-          <select [ngModel]="form.mes + '-' + form.anio" (ngModelChange)="onMesChange($event)" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none">
-            <option *ngFor="let op of mesesOpciones" [value]="op.mes + '-' + op.anio">{{ op.label }}</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Descripción</label>
-          <input [(ngModel)]="form.descripcion" placeholder="Deuda, préstamo..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Monto</label>
-          <input type="number" [(ngModel)]="form.monto" placeholder="0" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Estado</label>
-          <select [(ngModel)]="form.estado" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none">
-            <option value="Pendiente">Pendiente</option>
-            <option value="Pagado">Pagado</option>
-          </select>
-        </div>
-      </div>
-      <button type="button" (click)="saveModal()"
-        [disabled]="!form.descripcion || !form.monto || form.monto <= 0"
-        class="mt-5 w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-40">
-        {{ editingId ? 'Guardar cambios' : 'Agregar' }}
+  <ng-container *ngIf="!cargando">
+    <div class="seg" role="group" aria-label="Dirección del cobro">
+      <button type="button" (click)="vista = 'recibidos'" class="seg-btn" [class.seg-on]="vista === 'recibidos'" [attr.aria-pressed]="vista === 'recibidos'">
+        <span aria-hidden="true" class="material-symbols-rounded text-lg">south_west</span> Me cobran
+      </button>
+      <button type="button" (click)="vista = 'enviados'" class="seg-btn" [class.seg-on]="vista === 'enviados'" [attr.aria-pressed]="vista === 'enviados'">
+        <span aria-hidden="true" class="material-symbols-rounded text-lg">north_east</span> Yo cobro
       </button>
     </div>
-  </div>
 
-  <!-- Modal eliminar -->
-  <div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="cancelDelete()"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
-      <div class="mb-5 flex flex-col items-center gap-3 text-center">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-900/40">
-          <span class="material-symbols-rounded text-2xl text-rose-400">delete</span>
+    <section *ngIf="currentList.length > 0" class="hero mt-4">
+      <p class="hero-muted text-sm font-semibold">
+        {{ vista === 'recibidos' ? 'Le debes a ' + otherProfile.split(' ')[0] : otherProfile.split(' ')[0] + ' te debe' }}
+      </p>
+      <p class="hero-amount mt-1">{{ pendienteTotal | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+      <p class="mt-4 text-sm"><span class="hero-muted">Ya pagado este mes</span>
+        <strong class="money ml-2 text-base">{{ pagadoTotal | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+    </section>
+
+    <div *ngIf="currentList.length === 0" class="empty mt-4">
+      <span aria-hidden="true" class="material-symbols-rounded">handshake</span>
+      <p>{{ vista === 'recibidos' ? 'No tienes cobros de ' + otherProfile.split(' ')[0] + ' este mes.' : 'No le has cobrado nada a ' + otherProfile.split(' ')[0] + ' este mes.' }}</p>
+      <button type="button" (click)="openAddModal()" class="btn btn-primary">Agregar cobro</button>
+    </div>
+
+    <ul *ngIf="currentList.length > 0" class="card mt-4 divide-y divide-slate-700">
+      <li *ngFor="let entry of currentList" class="flex items-center gap-1 py-1.5 pl-2 pr-2 sm:pl-3">
+        <button type="button" (click)="toggleEstado(entry)" class="check" [class.check-on]="entry.estado === 'Pagado'"
+          role="checkbox" [attr.aria-checked]="entry.estado === 'Pagado'" [attr.aria-label]="'Pagado: ' + entry.descripcion">
+          <span aria-hidden="true" class="material-symbols-rounded">check</span>
+        </button>
+        <div class="min-w-0 flex-1 py-1.5">
+          <p class="font-semibold leading-snug">{{ entry.descripcion }}</p>
+          <p class="text-sm text-slate-400">{{ entry.estado }}</p>
         </div>
-        <h2 class="text-base font-bold text-white">¿Eliminar cobranza?</h2>
-        <p class="text-sm text-slate-400">Se eliminará <span class="font-semibold text-slate-200">{{ deleteTarget?.descripcion }}</span> permanentemente.</p>
+        <span class="money font-bold" [class.text-slate-400]="entry.estado === 'Pagado'">{{ (entry.montoMensual ?? entry.monto) | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+        <button type="button" (click)="openEditModal(entry)" class="icon-btn" [attr.aria-label]="'Editar ' + entry.descripcion"><span aria-hidden="true" class="material-symbols-rounded">edit</span></button>
+        <button type="button" (click)="confirmDelete(entry)" class="icon-btn icon-btn-danger -ml-1" [attr.aria-label]="'Eliminar ' + entry.descripcion"><span aria-hidden="true" class="material-symbols-rounded">delete</span></button>
+      </li>
+    </ul>
+  </ng-container>
+</div>
+
+<button type="button" (click)="openAddModal()" aria-label="Agregar cobro" class="fab"><span aria-hidden="true" class="material-symbols-rounded">add</span></button>
+
+<div *ngIf="showModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="closeModal()"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="sheet-title">{{ editingId ? 'Editar cobro' : 'Nuevo cobro' }}</h2>
+      <button type="button" (click)="closeModal()" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <div *ngIf="!editingId" class="seg">
+        <button type="button" (click)="form.tipo = 'recibido'" class="seg-btn" [class.seg-on]="form.tipo === 'recibido'" [attr.aria-pressed]="form.tipo === 'recibido'">{{ otherProfile.split(' ')[0] }} me cobra</button>
+        <button type="button" (click)="form.tipo = 'enviado'" class="seg-btn" [class.seg-on]="form.tipo === 'enviado'" [attr.aria-pressed]="form.tipo === 'enviado'">Le cobro a {{ otherProfile.split(' ')[0] }}</button>
       </div>
-      <div class="flex gap-3">
-        <button type="button" (click)="cancelDelete()" class="flex-1 rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-700">Cancelar</button>
-        <button type="button" (click)="doDelete()" class="flex-1 rounded-xl bg-rose-600 py-3 text-sm font-semibold text-white transition hover:bg-rose-700">Eliminar</button>
+      <label class="block"><span class="label">Monto</span>
+        <input type="number" inputmode="numeric" [(ngModel)]="form.monto" placeholder="0" class="field !text-2xl !font-extrabold tabular-nums" /></label>
+      <label class="block"><span class="label">Descripción</span>
+        <input [(ngModel)]="form.descripcion" placeholder="Supermercado, préstamo…" class="field" /></label>
+      <label class="block"><span class="label">Mes a cobrar</span>
+        <select [ngModel]="form.mes + '-' + form.anio" (ngModelChange)="onMesChange($event)" class="field">
+          <option *ngFor="let op of mesesOpciones" [value]="op.mes + '-' + op.anio">{{ op.label }}</option>
+        </select></label>
+      <div>
+        <span class="label">Estado</span>
+        <div class="seg">
+          <button type="button" (click)="form.estado = 'Pendiente'" class="seg-btn" [class.seg-on]="form.estado === 'Pendiente'" [attr.aria-pressed]="form.estado === 'Pendiente'">Pendiente</button>
+          <button type="button" (click)="form.estado = 'Pagado'" class="seg-btn" [class.seg-on]="form.estado === 'Pagado'" [attr.aria-pressed]="form.estado === 'Pagado'">Pagado</button>
+        </div>
       </div>
     </div>
+    <button type="button" (click)="saveModal()" [disabled]="!form.descripcion || !form.monto || form.monto <= 0" class="btn btn-primary mt-6 w-full">Guardar</button>
   </div>
+</div>
 
+<div *ngIf="showDeleteModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="cancelDelete()"></div>
+  <div class="sheet" role="alertdialog" aria-modal="true">
+    <h2 class="sheet-title">¿Eliminar cobro?</h2>
+    <p class="mt-1 text-slate-400">Se eliminará <strong class="text-ink">{{ deleteTarget?.descripcion }}</strong> de forma permanente.</p>
+    <div class="mt-6 flex gap-3">
+      <button type="button" (click)="cancelDelete()" class="btn btn-secondary flex-1">Cancelar</button>
+      <button type="button" (click)="doDelete()" class="btn btn-danger flex-1">Eliminar</button>
+    </div>
+  </div>
 </div>

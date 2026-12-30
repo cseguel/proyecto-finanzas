@@ -36,7 +36,7 @@ const routes: Routes = [
   { path: 'seguros', component: SegurosComponent },
   { path: 'casa-nueva', component: CasaNuevaComponent },
   { path: 'plantilla', component: PlantillaComponent },
-  { path: '**', redirectTo: 'visualizar' },
+  { path: '**', redirectTo: 'finanzas' },
 ];
 
 @NgModule({
