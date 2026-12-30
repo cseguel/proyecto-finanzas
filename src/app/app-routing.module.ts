@@ -8,14 +8,12 @@ import { EventosComponent } from './eventos.component';
 import { PerfumesComponent } from './perfumes.component';
 import { PedidosPerfumesComponent } from './pedidos-perfumes.component';
 import { BuscarPerfumeComponent } from './buscar-perfume.component';
-import { EstadoCuentaComponent } from './estado-cuenta.component';
 import { PerfumesTotalesComponent } from './perfumes-totales.component';
 import { CumpleanosComponent } from './cumpleanos.component';
 import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
 import { SegurosComponent } from './seguros.component';
 import { PlantillaComponent } from './plantilla.component';
-import { CasaNuevaComponent } from './casa-nueva.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -30,11 +28,9 @@ const routes: Routes = [
   { path: 'perfumes/pedidos', component: PedidosPerfumesComponent },
   { path: 'perfumes/totales', component: PerfumesTotalesComponent },
   { path: 'perfumes/buscar', component: BuscarPerfumeComponent },
-  { path: 'estado-cuenta', component: EstadoCuentaComponent },
   { path: 'cumpleanos', component: CumpleanosComponent },
   { path: 'salud', component: SaludComponent },
   { path: 'seguros', component: SegurosComponent },
-  { path: 'casa-nueva', component: CasaNuevaComponent },
   { path: 'plantilla', component: PlantillaComponent },
   { path: '**', redirectTo: 'finanzas' },
 ];

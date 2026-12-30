@@ -6,6 +6,9 @@ El número se cambia en `package.json` con cada publicación que trae cambios
 - El segundo número sube con cada función nueva; el tercero, con cada corrección.
 - La actualización diaria de precios no cambia el número.
 
+## 3.3.0
+- Se quitan Nuevo hogar y Estados de cuenta.
+
 ## 3.2.0
 - Número de versión al final del inicio, con botón para buscar actualizaciones.
 

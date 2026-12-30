@@ -1,6 +1,6 @@
 {
   "name": "proyecto-finanzas",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -27,7 +27,6 @@
     "firebase": "^9.23.0",
     "jspdf": "^4.2.1",
     "leaflet": "^1.9.4",
-    "pdfjs-dist": "^3.11.174",
     "rxjs": "^7.8.0",
     "tslib": "^2.6.0",
     "zone.js": "~0.13.0"

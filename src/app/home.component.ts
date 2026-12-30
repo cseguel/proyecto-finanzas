@@ -33,12 +33,10 @@ export class HomeComponent implements OnInit, OnDestroy {
     { label: 'Finanzas',    icon: 'credit_card',       route: '/finanzas' },
     { label: 'Resumen',     icon: 'bar_chart',         route: '/totales' },
     { label: 'Cobros',      icon: 'paid',              route: '/cobranzas' },
-    { label: 'Estados',     icon: 'receipt_long',      route: '/estado-cuenta' },
     { label: 'Eventos',     icon: 'calendar_month',    route: '/eventos' },
     { label: 'Cumpleaños',  icon: 'cake',              route: '/cumpleanos' },
     { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
     { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
-    { label: 'Nuevo hogar', icon: 'chair',             route: '/casa-nueva' },
     { label: 'Perfumes',    icon: 'local_florist',     route: '/perfumes', kathy: true },
     { label: 'Pedidos',     icon: 'shopping_cart',     route: '/perfumes/pedidos', kathy: true },
   ];
