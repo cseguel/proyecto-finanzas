@@ -3,6 +3,7 @@ import { Router, RouterOutlet } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
+import { FijosService } from './fijos.service';
 import { ActualizacionService } from './actualizacion.service';
 import { Firestore, collection, collectionData, query, where, doc, writeBatch } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
@@ -19,7 +20,7 @@ export interface NavItem {
 
 export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'home',       label: 'Inicio',         icon: 'home',              route: '/home',       activeRoutes: ['/home'] },
-  { id: 'finanzas',   label: 'Finanzas',       icon: 'credit_card',       route: '/finanzas',   activeRoutes: ['/finanzas', '/totales', '/cobranzas'] },
+  { id: 'finanzas',   label: 'Finanzas',       icon: 'credit_card',       route: '/finanzas',   activeRoutes: ['/finanzas', '/totales', '/cobranzas', '/fijos'] },
   { id: 'eventos',    label: 'Agenda',         icon: 'calendar_month',    route: '/eventos',    activeRoutes: ['/eventos', '/cumpleanos'] },
   { id: 'salud',      label: 'Salud',          icon: 'health_and_safety', route: '/salud',      activeRoutes: ['/salud'] },
   { id: 'seguros',    label: 'Seguros',        icon: 'verified_user',     route: '/seguros',    activeRoutes: ['/seguros'] },
@@ -42,6 +43,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     { label: 'Mis finanzas',      icon: 'credit_card',  route: '/finanzas' },
     { label: 'Resumen',           icon: 'bar_chart',    route: '/totales' },
     { label: 'Cobros',            icon: 'paid',         route: '/cobranzas' },
+    { label: 'Cada mes',          icon: 'event_repeat', route: '/fijos' },
   ] },
   { title: 'Perfumes', kathaOnly: true, items: [
     { label: 'Mi colección',       icon: 'local_florist', route: '/perfumes' },
@@ -97,6 +99,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private firestore: Firestore,
     public actualizacion: ActualizacionService,
+    private fijos: FijosService,
   ) {}
 
   get pageTitle(): string {
@@ -114,7 +117,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (url.startsWith('/supermercado')) return 'Supermercado';
     if (url.startsWith('/seguros')) return 'Seguros';
     if (url.startsWith('/finanzas')) return 'Mis finanzas';
-    if (url.startsWith('/plantilla')) return 'Plantilla';
+    if (url.startsWith('/fijos')) return 'Se repite cada mes';
     if (url.startsWith('/home')) return 'NuestrApp';
     return 'Mis finanzas';
   }
@@ -169,7 +172,9 @@ export class AppComponent implements OnInit, OnDestroy {
     this.borrarDatosDeHuella();
 
     this.visibilityChangeHandler = () => {
-      if (!document.hidden) this.actualizacion.revisar(true);
+      if (document.hidden) return;
+      this.actualizacion.revisar(true);
+      if (this.authService.getLoggedUser()) this.agregarFijos();
     };
     document.addEventListener('visibilitychange', this.visibilityChangeHandler);
 
@@ -183,6 +188,7 @@ export class AppComponent implements OnInit, OnDestroy {
             this.finanzasService.setActiveProfile(perfil);
             this.finanzasService.asegurarSueldo(perfil)
               .catch(e => console.warn('No se pudo agregar el sueldo del mes', e));
+            this.agregarFijos();
             this.loadNavTabs();
             this.subscribeToNotificaciones(perfil);
             // Redirigir al home según perfil
@@ -202,6 +208,10 @@ export class AppComponent implements OnInit, OnDestroy {
         this.notificaciones = [];
       }
     });
+  }
+
+  private agregarFijos(): void {
+    this.fijos.asegurarMes().catch(e => console.warn('No se pudieron agregar los registros fijos', e));
   }
 
   // Versiones anteriores guardaban en el dispositivo la contraseña y el registro

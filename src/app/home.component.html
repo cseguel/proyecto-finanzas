@@ -35,6 +35,13 @@
   <!-- Lo que Katherine le paga a Carlos -->
   <app-pago-carlos *ngIf="!loading && esKatherine" [entradas]="entradas" [mesLabel]="mesLabel" [ocultar]="ocultarMontos"></app-pago-carlos>
 
+  <!-- Se muestra hasta que elige sus registros fijos -->
+  <section *ngIf="!loading && sinFijos" class="card p-4">
+    <p class="font-bold">Que tus gastos se agreguen solos</p>
+    <p class="mt-0.5 text-sm text-slate-400">Elige una vez los que se repiten y aparecerán al empezar cada mes.</p>
+    <a routerLink="/fijos" class="btn btn-secondary mt-3 w-full">Elegir mis gastos fijos</a>
+  </section>
+
   <!-- Lo que requiere atención -->
   <section *ngIf="!loading" class="card divide-y divide-slate-700 overflow-hidden">
     <a routerLink="/finanzas" class="row">

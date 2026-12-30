@@ -1,18 +1,8 @@
 ﻿import { Injectable } from '@angular/core';
 import {
-  Firestore,
-  collection,
-  collectionData,
-  addDoc,
-  updateDoc,
-  deleteDoc,
-  doc,
-  setDoc,
-  getDoc,
-  getDocsFromServer,
-  query,
-  where,
+  Firestore, collection, collectionData, addDoc, updateDoc, deleteDoc, doc, setDoc, getDoc, getDocsFromServer, query, where, writeBatch, serverTimestamp,
 } from '@angular/fire/firestore';
+import { claveRegistro, pasarAMes } from './fijos.util';
 import { Observable, BehaviorSubject, switchMap } from 'rxjs';
 
 export interface EntradaFinanciera {
@@ -28,6 +18,8 @@ export interface EntradaFinanciera {
   montoMensual?: number;
   monto: number;
   estado: 'Pendiente' | 'Pagado';
+  /** Se agrega solo cada mes (ver fijos.service.ts). */
+  fijo?: boolean;
   mes: number;
   anio: number;
 }
@@ -99,6 +91,12 @@ export function calcularPagoACarlos(entradas: EntradaFinanciera[]): { juntos: nu
   const juntos = sumar(compartidos, 'Pendiente');
   const cobros = sumar(cobrados, 'Pendiente');
   return { juntos, cobros, pendiente: juntos + cobros, pagado: sumar(compartidos, 'Pagado') + sumar(cobrados, 'Pagado') };
+}
+
+/** Registros que Katherine aún no le paga a Carlos en el mes. */
+export function pendientesConCarlos(entradas: EntradaFinanciera[]): EntradaFinanciera[] {
+  return entradas.filter(e => e.persona === 'Katherine San Cristobal' && e.estado === 'Pendiente'
+    && (e.tipo === 'Compartido' || (e.tipo === 'Gasto' && e.categoria === 'Cobros')));
 }
 
 /** El sueldo del perfil. Se agrega solo cada mes y siempre cuenta como recibido. */
@@ -294,10 +292,27 @@ export class FinanzasService {
       .filter(e => e.persona === perfil && esSueldo(e));
   }
 
-  /** Perfiles que ya tienen sueldo en el mes: al copiar o cargar la plantilla no se les repite. */
-  private async perfilesConSueldo(mes: number, anio: number): Promise<Set<string>> {
+  /** Dice si un registro ya está en el mes, para no repetirlo al copiar o cargar la plantilla. */
+  private async buscadorDeRepetidos(mes: number, anio: number): Promise<(e: Omit<EntradaFinanciera, 'id'>) => boolean> {
     const entradas = await this.getEntradasMes(mes, anio);
-    return new Set(entradas.filter(esSueldo).map(e => e.persona));
+    const conSueldo = new Set(entradas.filter(esSueldo).map(e => e.persona));
+    const claves = new Set(entradas.map(claveRegistro));
+    return e => (esSueldo(e) ? conSueldo.has(e.persona) : claves.has(claveRegistro(e)));
+  }
+
+  /** Katherine le pagó a Carlos: marca Juntos y Cobros pendientes como pagados y le avisa. */
+  async pagarACarlos(entradas: EntradaFinanciera[], total: string, mesLabel: string): Promise<void> {
+    const lote = writeBatch(this.firestore);
+    pendientesConCarlos(entradas).forEach(e => lote.update(doc(this.firestore, 'entradas', e.id), { estado: 'Pagado' }));
+    lote.set(doc(this.firestore, 'notificaciones', `pago-${Date.now()}`), {
+      para: 'Carlos Seguel',
+      titulo: `Katherine te pagó ${total}`,
+      cuerpo: `Juntos y cobros de ${mesLabel.toLowerCase()}`,
+      tipo: 'cobro',
+      leido: false,
+      creadoEn: serverTimestamp(),
+    });
+    await lote.commit();
   }
 
   async duplicarDesdeAnterior(): Promise<void> {
@@ -311,11 +326,11 @@ export class FinanzasService {
       const sub = (collectionData(q, { idField: 'id' }) as Observable<EntradaFinanciera[]>)
         .subscribe((data) => { resolve(data); sub.unsubscribe(); });
     });
-    const conSueldo = await this.perfilesConSueldo(mes, anio);
+    const repetido = await this.buscadorDeRepetidos(mes, anio);
     for (const entrada of snap) {
-      if (esSueldo(entrada) && conSueldo.has(entrada.persona)) continue;
-      const { id, ...rest } = entrada;
-      await addDoc(ref, this.cleanEntry({ ...rest, mes, anio, estado: esSueldo(entrada) ? 'Pagado' : 'Pendiente' }));
+      const copia = pasarAMes(entrada, mes, anio);
+      if (!copia || repetido(entrada)) continue;
+      await addDoc(ref, this.cleanEntry({ ...copia, estado: esSueldo(entrada) ? 'Pagado' : 'Pendiente' }));
     }
   }
 
@@ -326,9 +341,9 @@ export class FinanzasService {
       ...DEFAULT_ENTRIES_CARLOS.map((e) => ({ ...e, mes, anio })),
       ...DEFAULT_ENTRIES_KATHY.map((e) => ({ ...e, mes, anio })),
     ];
-    const conSueldo = await this.perfilesConSueldo(mes, anio);
+    const repetido = await this.buscadorDeRepetidos(mes, anio);
     for (const entrada of todas) {
-      if (esSueldo(entrada) && conSueldo.has(entrada.persona)) continue;
+      if (repetido(entrada)) continue;
       await addDoc(ref, this.cleanEntry(entrada));
     }
   }
@@ -340,7 +355,9 @@ export class FinanzasService {
       ...DEFAULT_ENTRIES_COMPARTIDOS_KATHY.map(e => ({ ...e, mes, anio })),
       ...DEFAULT_ENTRIES_COMPARTIDOS_CARLOS.map(e => ({ ...e, mes, anio })),
     ];
+    const repetido = await this.buscadorDeRepetidos(mes, anio);
     for (const entrada of todas) {
+      if (repetido(entrada)) continue;
       await addDoc(ref, this.cleanEntry(entrada));
     }
   }

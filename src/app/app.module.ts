@@ -22,7 +22,7 @@ import { CumpleanosComponent } from './cumpleanos.component';
 import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
 import { SegurosComponent } from './seguros.component';
-import { PlantillaComponent } from './plantilla.component';
+import { FijosComponent } from './fijos.component';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
@@ -34,7 +34,7 @@ import { PagoCarlosComponent } from './pago-carlos.component';
 import { SupermercadoComponent } from './supermercado.component';
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, PagoCarlosComponent, SupermercadoComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, FijosComponent, PagoCarlosComponent, SupermercadoComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
