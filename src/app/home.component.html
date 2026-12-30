@@ -106,4 +106,17 @@
     </div>
   </section>
 
+  <!-- Versión en uso -->
+  <footer *ngIf="actualizacion.activa" class="flex flex-col items-center gap-1 pt-2 text-center">
+    <p class="font-bold">Versión {{ actualizacion.numero }}</p>
+    <p class="flex items-center gap-1.5 text-sm text-slate-400" role="status">
+      <span *ngIf="actualizacion.estado === 'al-dia'" aria-hidden="true" class="material-symbols-rounded text-lg text-green-400">check_circle</span>
+      {{ actualizacion.textoEstado }}
+    </p>
+    <button *ngIf="actualizacion.estado === 'pendiente'; else buscar" type="button" (click)="actualizacion.aplicar()" class="btn btn-primary mt-2">Actualizar</button>
+    <ng-template #buscar>
+      <button type="button" (click)="actualizacion.revisar(false)" [disabled]="actualizacion.estado === 'buscando'" class="btn btn-secondary mt-2">Buscar actualizaciones</button>
+    </ng-template>
+  </footer>
+
 </div>
