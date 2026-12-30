@@ -1,5 +1,7 @@
 name: Actualizar Catálogo de Precios
 
+# Lee los precios y, solo si cambiaron, los guarda y publica la app.
+# Para publicar cambios de la app sin esperar los precios está publicar.yml.
 on:
   schedule:
     # Todos los días a las 11:00 AM hora Chile (UTC-3 → 14:00 UTC)
@@ -7,8 +9,11 @@ on:
   workflow_dispatch: # permite ejecutarlo manualmente desde GitHub
 
 jobs:
-  scrape-y-deploy:
+  precios:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      cambio: ${{ steps.guardar.outputs.cambio }}
     permissions:
       contents: write
 
@@ -43,27 +48,28 @@ jobs:
             scraper/debug-login.html
           if-no-files-found: ignore
 
-      - name: Instalar dependencias de Angular
-        run: npm ci
-
-      - name: Build de producción
-        run: npm run build -- --configuration production
-
-      - name: Instalar Firebase Tools
-        run: npm install -g firebase-tools
-
-      - name: Deploy a Firebase Hosting
-        uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          channelId: live
-          projectId: finanzas-c18fd
-
-      - name: Commit del catálogo actualizado
+      - name: Guardar el catálogo si cambió
+        id: guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add src/assets/precios-parfums.json
-          git diff --staged --quiet || git commit -m "chore: actualizar catálogo precios parfums.cl"
-          git push
+          if git diff --staged --quiet; then
+            echo "Los precios no cambiaron"
+            echo "cambio=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: actualizar catálogo precios parfums.cl"
+            git pull --rebase --autostash origin master
+            git push
+            echo "cambio=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  publicar:
+    needs: precios
+    if: needs.precios.outputs.cambio == 'true'
+    permissions:
+      contents: read
+      checks: write
+    uses: ./.github/workflows/publicar.yml
+    secrets:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
