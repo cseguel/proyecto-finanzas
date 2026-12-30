@@ -3,7 +3,6 @@ import { Router, RouterOutlet } from '@angular/router';
 import { FinanzasService } from './finanzas.service';
 import { AuthService } from './auth.service';
 import { NotificationService } from './notification.service';
-import { BiometricService } from './biometric.service';
 import { Firestore, collection, collectionData, query, where, doc, writeBatch } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 import { routeAnimations } from './route-animations';
@@ -26,14 +25,40 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
-  { id: 'casanueva',  label: 'Nuevo Hogar',    icon: 'home',              route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
+  { id: 'casanueva',  label: 'Nuevo hogar',    icon: 'chair',             route: '/casa-nueva', activeRoutes: ['/casa-nueva'] },
   { id: 'perfumes',   label: 'Perfumes',       icon: 'local_florist',     route: '/perfumes',   activeRoutes: ['/perfumes'], kathaOnly: true },
 ];
 
-// 30 minutos de inactividad → bloquear/cerrar sesión automáticamente
-const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
-const WARNING_BEFORE_MS     =  1 * 60 * 1000; // aviso 1 min antes
-const LOCK_AFTER_BG_MS      =  2 * 60 * 1000; // bloquear si vuelve del fondo tras 2 min
+export interface MenuGroup {
+  title: string;
+  kathaOnly?: boolean;
+  items: { label: string; icon: string; route: string }[];
+}
+
+/** Todas las secciones, agrupadas. La usan el menú "Más" y la barra lateral de escritorio. */
+export const MENU_GROUPS: MenuGroup[] = [
+  { title: 'Dinero', items: [
+    { label: 'Mis finanzas',      icon: 'credit_card',  route: '/finanzas' },
+    { label: 'Resumen',           icon: 'bar_chart',    route: '/totales' },
+    { label: 'Cobros',            icon: 'paid',         route: '/cobranzas' },
+    { label: 'Estados de cuenta', icon: 'receipt_long', route: '/estado-cuenta' },
+  ] },
+  { title: 'Perfumes', kathaOnly: true, items: [
+    { label: 'Mi colección',       icon: 'local_florist', route: '/perfumes' },
+    { label: 'Pedidos',            icon: 'shopping_cart', route: '/perfumes/pedidos' },
+    { label: 'Resumen de pedidos', icon: 'payments',      route: '/perfumes/totales' },
+    { label: 'Buscar perfume',     icon: 'search',        route: '/perfumes/buscar' },
+  ] },
+  { title: 'Agenda', items: [
+    { label: 'Eventos',    icon: 'calendar_month', route: '/eventos' },
+    { label: 'Cumpleaños', icon: 'cake',           route: '/cumpleanos' },
+  ] },
+  { title: 'Hogar', items: [
+    { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
+    { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
+    { label: 'Nuevo hogar', icon: 'chair',             route: '/casa-nueva' },
+  ] },
+];
 
 @Component({
   selector: 'app-root',
@@ -44,9 +69,6 @@ const LOCK_AFTER_BG_MS      =  2 * 60 * 1000; // bloquear si vuelve del fondo tr
 export class AppComponent implements OnInit, OnDestroy {
   menuOpen = false;
   profileMenuOpen = false;
-  perfumesSubmenuOpen = false;
-  finanzasSubmenuOpen = false;
-  recordatoriosSubmenuOpen = false;
   notifPanelOpen = false;
 
   // Banner de instalación PWA
@@ -55,11 +77,8 @@ export class AppComponent implements OnInit, OnDestroy {
   private installBannerDismissKey = 'pwa-install-dismissed';
   customPhotoUrl = '';
   darkMode = false;
-  locked = false;
-  biometricSetupPending = false;
   private _systemDarkQuery: MediaQueryList | null = null;
   private _systemDarkListener: ((e: MediaQueryListEvent) => void) | null = null;
-  private hiddenAt: number | null = null;
   private visibilityChangeHandler: () => void = () => {};
   private swUpdateInterval: any = null;
 
@@ -71,35 +90,32 @@ export class AppComponent implements OnInit, OnDestroy {
   notificaciones: any[] = [];
   private notifSub: Subscription | null = null;
 
-  // Timeout de inactividad
-  mostrarAvisoSesion = false;
-  private timerLogout: any;
-  private timerWarning: any;
-
   constructor(
     public finanzasService: FinanzasService,
     public authService: AuthService,
     public router: Router,
     private notificationService: NotificationService,
     private firestore: Firestore,
-    public bioService: BiometricService,
   ) {}
 
   get pageTitle(): string {
     const url = this.router.url.split('?')[0];
-    if (url.startsWith('/totales')) return 'Totales';
-    if (url.startsWith('/cobranzas')) return 'Mis cobranzas';
+    if (url.startsWith('/totales')) return 'Resumen';
+    if (url.startsWith('/cobranzas')) return 'Cobros';
     if (url.startsWith('/eventos')) return 'Eventos';
-    if (url.startsWith('/perfumes/pedidos')) return 'Ingresar Pedido';
-    if (url.startsWith('/perfumes/buscar')) return 'Buscar Perfume';
+    if (url.startsWith('/perfumes/pedidos')) return 'Pedidos';
+    if (url.startsWith('/perfumes/buscar')) return 'Buscar perfume';
+    if (url.startsWith('/perfumes/totales')) return 'Resumen de pedidos';
     if (url.startsWith('/perfumes')) return 'Perfumes';
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
     if (url.startsWith('/estado-cuenta')) return 'Estado de cuenta';
     if (url.startsWith('/cumpleanos')) return 'Cumpleaños';
-    if (url.startsWith('/salud')) return 'Plan de salud';
+    if (url.startsWith('/salud')) return 'Salud';
     if (url.startsWith('/seguros')) return 'Seguros';
     if (url.startsWith('/finanzas')) return 'Mis finanzas';
-    if (url.startsWith('/home')) return 'Inicio';
+    if (url.startsWith('/casa-nueva')) return 'Nuevo hogar';
+    if (url.startsWith('/plantilla')) return 'Plantilla';
+    if (url.startsWith('/home')) return 'NuestrApp';
     return 'Mis finanzas';
   }
 
@@ -171,29 +187,18 @@ export class AppComponent implements OnInit, OnDestroy {
       this.installPromptEvent = null;
     });
 
-    // Bloquear pantalla al volver del fondo después de 2 min
-    this.visibilityChangeHandler = () => {
-      if (document.hidden) {
-        this.hiddenAt = Date.now();
-      } else {
-        // Al volver a primer plano, revisar si hay una versión nueva publicada
-        this.checkAppVersion();
-        this.checkForAppUpdate();
+    this.borrarDatosDeHuella();
 
-        const user = this.authService.getLoggedUser();
-        if (this.hiddenAt && user &&
-            Date.now() - this.hiddenAt > LOCK_AFTER_BG_MS &&
-            this.bioService.isRegistered(user)) {
-          this.locked = true;
-        }
-        this.hiddenAt = null;
-      }
+    // Al volver a primer plano, revisar si hay una versión nueva publicada
+    this.visibilityChangeHandler = () => {
+      if (document.hidden) return;
+      this.checkAppVersion();
+      this.checkForAppUpdate();
     };
     document.addEventListener('visibilitychange', this.visibilityChangeHandler);
 
     this.authService.loggedIn$.subscribe(loggedIn => {
       if (loggedIn) {
-        this.iniciarTimerInactividad();
         const usuario = this.authService.getLoggedUser();
         if (usuario) {
           const perfil = this.authService.getPerfilDelUsuario(usuario);
@@ -211,25 +216,24 @@ export class AppComponent implements OnInit, OnDestroy {
           this.customPhotoUrl = localStorage.getItem(`finanzas-photo-${usuario}`) ?? '';
           // Escuchar notificaciones en primer plano
           this.notificationService.escucharForeground();
-          // Bloquear al iniciar sesión si tiene huella registrada,
-          // PERO no si acaba de autenticarse explícitamente en el login
-          if (this.bioService.isRegistered(usuario) && !this.bioService.justSignedIn) {
-            this.locked = true;
-          }
-          this.bioService.justSignedIn = false;
         }
       } else {
         this.customPhotoUrl = '';
-        this.locked = false;
-        this.detenerTimerInactividad();
         if (this.notifSub) { this.notifSub.unsubscribe(); this.notifSub = null; }
         this.notificaciones = [];
       }
     });
   }
 
+  // Versiones anteriores guardaban en el dispositivo la contraseña y el registro
+  // de la huella. Ya no se usan, así que se eliminan.
+  private borrarDatosDeHuella(): void {
+    Object.keys(localStorage)
+      .filter(k => k.startsWith('napp-bio-') || k.startsWith('napp-cred-'))
+      .forEach(k => localStorage.removeItem(k));
+  }
+
   ngOnDestroy(): void {
-    this.detenerTimerInactividad();
     if (this.notifSub) this.notifSub.unsubscribe();
     if (this._systemDarkQuery && this._systemDarkListener) {
       this._systemDarkQuery.removeEventListener('change', this._systemDarkListener);
@@ -284,49 +288,6 @@ export class AppComponent implements OnInit, OnDestroy {
       .finally(() => window.location.reload());
   }
 
-  // ─── Inactividad ──────────────────────────────────────────────────────
-
-  @HostListener('document:mousemove')
-  @HostListener('document:keydown')
-  @HostListener('document:touchstart')
-  @HostListener('document:scroll')
-  onUserActivity(): void {
-    if (this.authService.isLoggedIn()) {
-      this.mostrarAvisoSesion = false;
-      this.iniciarTimerInactividad();
-    }
-  }
-
-  private iniciarTimerInactividad(): void {
-    this.detenerTimerInactividad();
-    this.timerWarning = setTimeout(() => {
-      this.mostrarAvisoSesion = true;
-    }, INACTIVITY_TIMEOUT_MS - WARNING_BEFORE_MS);
-    this.timerLogout = setTimeout(() => {
-      const user = this.authService.getLoggedUser();
-      if (user && this.bioService.isRegistered(user)) {
-        // Biométrico activo: bloquear la pantalla en vez de cerrar sesión
-        this.locked = true;
-        this.mostrarAvisoSesion = false;
-        // Si no desbloquea en 5 min, cerrar sesión definitivamente
-        this.timerLogout = setTimeout(() => this.logout(), 5 * 60 * 1000);
-      } else {
-        this.logout();
-      }
-    }, INACTIVITY_TIMEOUT_MS);
-  }
-
-  private detenerTimerInactividad(): void {
-    clearTimeout(this.timerWarning);
-    clearTimeout(this.timerLogout);
-    this.mostrarAvisoSesion = false;
-  }
-
-  seguirActivo(): void {
-    this.mostrarAvisoSesion = false;
-    this.iniciarTimerInactividad();
-  }
-
   get activeProfile(): string {
     return this.finanzasService.getActiveProfile();
   }
@@ -344,11 +305,6 @@ export class AppComponent implements OnInit, OnDestroy {
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
     if (this.menuOpen) this.profileMenuOpen = false;
-    if (!this.menuOpen) {
-      this.perfumesSubmenuOpen = false;
-      this.finanzasSubmenuOpen = false;
-      this.recordatoriosSubmenuOpen = false;
-    }
   }
 
   toggleDarkMode(): void {
@@ -366,13 +322,12 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private applyDarkMode(): void {
     document.documentElement.classList.toggle('dark', this.darkMode);
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', this.darkMode ? '#110e15' : '#f6f4f8');
   }
 
   closeMenu(): void {
     this.menuOpen = false;
-    this.perfumesSubmenuOpen = false;
-    this.finanzasSubmenuOpen = false;
-    this.recordatoriosSubmenuOpen = false;
   }
 
   toggleProfileMenu(): void {
@@ -440,9 +395,29 @@ export class AppComponent implements OnInit, OnDestroy {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-    if (!target.closest('#nav-menu-container')) this.menuOpen = false;
+    if (!target.closest('#nav-menu-container, #nav-menu-sheet')) this.menuOpen = false;
     if (!target.closest('#profile-menu-container')) this.profileMenuOpen = false;
     if (!target.closest('#notif-container')) this.notifPanelOpen = false;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    // Cierra la hoja abierta en cualquier pantalla, igual que tocar fuera de ella
+    const fondos = document.querySelectorAll<HTMLElement>('.sheet-scrim');
+    fondos[fondos.length - 1]?.click();
+    this.closeMenu();
+    this.profileMenuOpen = false;
+    this.notifPanelOpen = false;
+    this.customizeNavOpen = false;
+  }
+
+  get menuGroups(): MenuGroup[] {
+    return MENU_GROUPS.filter(g => !g.kathaOnly || this.activeProfile === 'Katherine San Cristobal');
+  }
+
+  notifIcon(tipo: string): string {
+    const iconos: Record<string, string> = { cobro: 'paid', evento: 'calendar_month', nota: 'sticky_note_2', gps: 'location_on' };
+    return iconos[tipo] ?? 'notifications';
   }
 
   // ─── Nav personalizable ─────────────────────────────────────────────────
@@ -503,36 +478,9 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   logout(): void {
-    this.locked = false;
-    this.detenerTimerInactividad();
     this.authService.logout();
     this.menuOpen = false;
     this.profileMenuOpen = false;
-  }
-
-  // ─── Biométrico ───────────────────────────────────────────────────────
-
-  get biometricEnabled(): boolean {
-    const user = this.authService.getLoggedUser();
-    return user ? this.bioService.isRegistered(user) : false;
-  }
-
-  async toggleBiometric(): Promise<void> {
-    const user = this.authService.getLoggedUser();
-    if (!user) return;
-    if (this.biometricEnabled) {
-      this.bioService.unregister(user);
-    } else {
-      this.biometricSetupPending = true;
-      await this.bioService.register(user);
-      this.biometricSetupPending = false;
-    }
-    this.profileMenuOpen = false;
-  }
-
-  onUnlocked(): void {
-    this.locked = false;
-    this.iniciarTimerInactividad();
   }
 
   async installApp(): Promise<void> {

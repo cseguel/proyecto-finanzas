@@ -1,84 +1,37 @@
-<div class="plantilla-container">
-
-  <!-- ── HEADER ────────────────────────────────────────── -->
-  <header class="plantilla-header">
-    <h1 class="plantilla-title">Plantilla de entradas</h1>
-    <p class="plantilla-sub">Montos base para {{ activeProfile.split(' ')[0] }}</p>
-    <div *ngIf="saved" class="plantilla-toast">
-      <span class="material-symbols-rounded">check_circle</span>
-      Guardado
+<div class="page">
+  <div class="mb-5 flex items-start justify-between gap-3">
+    <div>
+      <h1 class="page-title">Montos base</h1>
+      <p class="page-sub">Valores predeterminados de {{ activeProfile.split(' ')[0] }}</p>
     </div>
-  </header>
-
-  <div *ngIf="cargando" class="plantilla-loading">
-    <div class="spin-ring"></div>
+    <span *ngIf="saved" class="badge bg-green-900/30 text-green-300" role="status">Guardado</span>
   </div>
 
-  <div *ngIf="!cargando" class="plantilla-body">
+  <div *ngIf="cargando" class="skeleton h-96"></div>
 
-    <!-- GASTOS -->
-    <section class="plantilla-section" *ngIf="gastos.length > 0">
-      <h2 class="plantilla-section-title">
-        <span class="material-symbols-rounded" style="color:#f43f5e;font-size:18px">arrow_downward</span>
-        Gastos
-      </h2>
-      <ng-container *ngFor="let item of gastos">
-        <ng-container *ngTemplateOutlet="itemRow; context: { item: item }"></ng-container>
-      </ng-container>
-    </section>
-
-    <!-- INGRESOS -->
-    <section class="plantilla-section" *ngIf="ingresos.length > 0">
-      <h2 class="plantilla-section-title">
-        <span class="material-symbols-rounded" style="color:#10b981;font-size:18px">arrow_upward</span>
-        Ingresos
-      </h2>
-      <ng-container *ngFor="let item of ingresos">
-        <ng-container *ngTemplateOutlet="itemRow; context: { item: item }"></ng-container>
-      </ng-container>
-    </section>
-
-    <!-- COMPARTIDOS -->
-    <section class="plantilla-section" *ngIf="compartidos.length > 0">
-      <h2 class="plantilla-section-title">
-        <span class="material-symbols-rounded" style="color:#6366f1;font-size:18px">group</span>
-        Compartidos
-      </h2>
-      <ng-container *ngFor="let item of compartidos">
-        <ng-container *ngTemplateOutlet="itemRow; context: { item: item }"></ng-container>
-      </ng-container>
-    </section>
-
-  </div>
+  <ng-container *ngIf="!cargando">
+    <ng-container *ngFor="let g of grupos; trackBy: porTitulo">
+      <section *ngIf="g.items.length > 0" class="mb-6">
+        <h2 class="section-title mb-2">{{ g.titulo }}</h2>
+        <ul class="card divide-y divide-slate-700">
+          <li *ngFor="let item of g.items" class="py-1.5 pl-4 pr-2">
+            <div *ngIf="editingKey !== item.descripcion" class="flex items-center gap-1">
+              <div class="min-w-0 flex-1 py-1.5">
+                <p class="font-semibold leading-snug">{{ item.descripcion }}</p>
+                <p *ngIf="isOverridden(item)" class="text-sm text-brand-400">Modificado</p>
+              </div>
+              <span class="money font-bold">{{ getMontoActivo(item) | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+              <button *ngIf="isOverridden(item)" type="button" (click)="resetOverride(item)" class="icon-btn" [attr.aria-label]="'Restaurar ' + item.descripcion"><span aria-hidden="true" class="material-symbols-rounded">restart_alt</span></button>
+              <button type="button" (click)="startEdit(item)" class="icon-btn" [attr.aria-label]="'Editar ' + item.descripcion"><span aria-hidden="true" class="material-symbols-rounded">edit</span></button>
+            </div>
+            <form *ngIf="editingKey === item.descripcion" (ngSubmit)="confirmEdit(item)" class="py-2 pr-2">
+              <label class="block"><span class="label">{{ item.descripcion }}</span>
+                <span class="flex gap-2"><input type="number" inputmode="numeric" name="monto" [(ngModel)]="editValue" class="field" />
+                  <button type="submit" class="btn btn-primary">Guardar</button></span></label>
+            </form>
+          </li>
+        </ul>
+      </section>
+    </ng-container>
+  </ng-container>
 </div>
-
-<!-- ── TEMPLATE: FILA DE ITEM ───────────────────────────── -->
-<ng-template #itemRow let-item="item">
-  <div class="plantilla-item" [class.plantilla-item-override]="isOverridden(item)">
-    <div class="plantilla-item-info">
-      <span class="plantilla-desc">{{ item.descripcion }}</span>
-      <span *ngIf="isOverridden(item)" class="plantilla-badge">Modificado</span>
-    </div>
-
-    <div class="plantilla-item-right">
-      <ng-container *ngIf="editingKey !== item.descripcion">
-        <span class="plantilla-monto"
-          [class.plantilla-monto-override]="isOverridden(item)">
-          ${{ getMontoActivo(item) | number:'1.0-0':'es-CL' }}
-        </span>
-        <button type="button" (click)="startEdit(item)" class="plantilla-edit-btn">
-          <span class="material-symbols-rounded">edit</span>
-        </button>
-        <button *ngIf="isOverridden(item)" type="button" (click)="resetOverride(item)" class="plantilla-reset-btn" title="Restaurar default">
-          <span class="material-symbols-rounded">restart_alt</span>
-        </button>
-      </ng-container>
-      <ng-container *ngIf="editingKey === item.descripcion">
-        <input type="number" [(ngModel)]="editValue" class="plantilla-input" />
-        <button type="button" (click)="confirmEdit(item)" class="plantilla-save-btn">
-          <span class="material-symbols-rounded">check</span>
-        </button>
-      </ng-container>
-    </div>
-  </div>
-</ng-template>

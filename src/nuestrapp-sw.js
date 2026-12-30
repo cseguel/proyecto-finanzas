@@ -5,8 +5,8 @@ const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/assets/icons/icon-192x192.png',
-  '/assets/icons/icon-512x512.png',
+  '/assets/icons/logo-playa-192.png',
+  '/assets/icons/logo-playa-512.png',
 ];
 
 // Instalación: cachear assets estáticos esenciales

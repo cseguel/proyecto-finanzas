@@ -1,433 +1,214 @@
-﻿<div class="page-shell bg-slate-900 pb-8">
-  <section class="mx-auto max-w-7xl px-2 py-3 sm:px-6 sm:py-8">
+<div class="page">
 
-      <!-- Skeleton loader -->
-      <ng-container *ngIf="cargando">
-        <div class="animate-pulse space-y-4">
-          <div class="flex items-center justify-between">
-            <div class="h-8 w-8 rounded-full bg-slate-700"></div>
-            <div class="h-5 w-32 rounded-lg bg-slate-700"></div>
-            <div class="h-8 w-8 rounded-full bg-slate-700"></div>
-          </div>
-          <div class="mt-4 flex gap-2">
-            <div class="h-20 flex-1 rounded-xl bg-slate-700"></div>
-            <div class="h-20 flex-1 rounded-xl bg-slate-700"></div>
-            <div class="h-20 flex-1 rounded-xl bg-slate-700"></div>
-          </div>
-          <div class="h-4 w-24 rounded bg-slate-700"></div>
-          <div class="space-y-2">
-            <div class="h-12 rounded-xl bg-slate-700/50"></div>
-            <div class="h-12 rounded-xl bg-slate-700/50"></div>
-            <div class="h-12 rounded-xl bg-slate-700/50"></div>
-            <div class="h-12 rounded-xl bg-slate-700/50"></div>
-          </div>
-        </div>
-      </ng-container>
-
-      <!-- Contenido real -->
-      <ng-container *ngIf="!cargando">
-
-      <!-- Navegación de mes -->
-      <div class="flex items-center justify-between gap-2">
-        <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-xl">chevron_left</span>
-        </button>
-        <span class="text-base font-bold text-white capitalize">{{ mesLabel }}</span>
-        <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-xl">chevron_right</span>
-        </button>
-      </div>
-
-      <!-- Sin datos: opciones para poblar el mes -->
-      <div *ngIf="!tieneEntradas" class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-slate-600 p-6 text-center">
-        <p class="text-sm text-slate-400">No hay registros para este mes.</p>
-        <button *ngIf="!esMesActual" type="button" (click)="duplicarDesdeAnterior()" class="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700">
-          Cargar mismos datos del mes pasado
-        </button>
-        <button type="button" (click)="showSeedModal = true" class="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
-          Cargar plantilla base
-        </button>
-      </div>
-
-      <!-- Botón cargar desde mes anterior cuando hay datos y no es el mes actual -->
-      <div *ngIf="tieneEntradas && !esMesActual" class="mt-4 flex justify-end">
-        <button type="button" (click)="duplicarDesdeAnterior()"
-          class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:bg-slate-50">
-          <span class="material-symbols-rounded text-sm">download</span>
-          Cargar mismos datos del mes pasado
-        </button>
-      </div>
-
-      <!-- Contenido del mes -->
-      <ng-container *ngIf="tieneEntradas">
-      <div class="mt-3 flex gap-2 sm:mt-8">
-        <!-- Card Gastos -->
-        <button type="button" (click)="setFilter('Gasto')"
-          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
-          [ngClass]="filterType === 'Gasto'
-            ? 'border-rose-400 bg-rose-900/30 text-rose-300 shadow-md'
-            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <span class="material-symbols-rounded text-base">credit_card</span>
-          <span class="text-xs font-semibold sm:text-sm">Gastos</span>
-        </button>
-
-        <!-- Card Ingresos -->
-        <button type="button" (click)="setFilter('Ingreso')"
-          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
-          [ngClass]="filterType === 'Ingreso'
-            ? 'border-emerald-400 bg-emerald-900/30 text-emerald-300 shadow-md'
-            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <span class="material-symbols-rounded text-base">payments</span>
-          <span class="text-xs font-semibold sm:text-sm">Ingresos</span>
-        </button>
-
-        <!-- Card Compartidos -->
-        <button type="button" (click)="setFilter('Compartido')"
-          class="flex flex-1 flex-col items-center gap-1 rounded-xl border-2 p-2 transition sm:gap-2 sm:rounded-2xl sm:p-4"
-          [ngClass]="filterType === 'Compartido'
-            ? 'border-violet-400 bg-violet-900/30 text-violet-300 shadow-md'
-            : 'border-slate-700 bg-slate-800 text-slate-500 hover:border-slate-600 hover:bg-slate-700'">
-          <span class="material-symbols-rounded text-base">group</span>
-          <span class="text-xs font-semibold sm:text-sm">Juntos</span>
-        </button>
-      </div>
-
-      <!-- Selector de orden -->
-      <div class="mt-3 flex items-center gap-2">
-        <span class="shrink-0 text-xs text-slate-400 font-semibold">Orden:</span>
-        <div class="flex flex-1 rounded-xl bg-slate-700 p-0.5">
-          <button type="button" (click)="setSort('descripcion')"
-            class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
-            [ngClass]="sortBy === 'descripcion' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
-            A–Z
-            <ng-container *ngIf="sortBy === 'descripcion'">
-              <span *ngIf="sortDir === 'asc'" class="material-symbols-rounded text-xs">arrow_upward</span>
-              <span *ngIf="sortDir === 'desc'" class="material-symbols-rounded text-xs">arrow_downward</span>
-            </ng-container>
-          </button>
-          <button type="button" (click)="setSort('montoMensual')"
-            class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
-            [ngClass]="sortBy === 'montoMensual' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
-            Monto
-            <ng-container *ngIf="sortBy === 'montoMensual'">
-              <span *ngIf="sortDir === 'asc'" class="material-symbols-rounded text-xs">arrow_upward</span>
-              <span *ngIf="sortDir === 'desc'" class="material-symbols-rounded text-xs">arrow_downward</span>
-            </ng-container>
-          </button>
-          <button type="button" (click)="setSort('estado')"
-            class="flex flex-1 items-center justify-center gap-1 rounded-[10px] py-1.5 text-xs font-semibold transition"
-            [ngClass]="sortBy === 'estado' ? 'bg-slate-500 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'">
-            Estado
-            <ng-container *ngIf="sortBy === 'estado'">
-              <span *ngIf="sortDir === 'asc'" class="material-symbols-rounded text-xs">arrow_upward</span>
-              <span *ngIf="sortDir === 'desc'" class="material-symbols-rounded text-xs">arrow_downward</span>
-            </ng-container>
-          </button>
-        </div>
-      </div>
-
-      <!-- Resumen totales -->
-      <div *ngIf="filteredEntradas.length > 0" class="mt-3 grid grid-cols-3 gap-2">
-        <div class="rounded-xl bg-slate-700/50 p-2 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pendiente</p>
-          <p class="mt-0.5 text-xs font-bold text-rose-400">{{ totalPendiente | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-        </div>
-        <div class="rounded-xl bg-slate-700/50 p-2 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Pagado</p>
-          <p class="mt-0.5 text-xs font-bold text-emerald-400">{{ totalPagado | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-        </div>
-        <div class="rounded-xl bg-violet-900/30 p-2 text-center">
-          <p class="text-[10px] font-semibold uppercase tracking-wide text-violet-400">Total</p>
-          <p class="mt-0.5 text-xs font-bold text-violet-300">{{ totalGeneral | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-        </div>
-      </div>
-
-      <!-- CARDS: móvil (< sm) -->
-      <!-- Estado vacío compartidos -->
-      <div *ngIf="filterType === 'Compartido' && filteredEntradas.length === 0"
-        class="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-violet-700 p-6 text-center">
-        <p class="text-sm text-violet-400">No hay gastos compartidos para este mes.</p>
-        <button type="button" (click)="seedCompartidos()" [disabled]="seedingCompartidos"
-          class="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-violet-700 disabled:opacity-60">
-          {{ seedingCompartidos ? 'Cargando...' : 'Cargar gastos compartidos' }}
-        </button>
-      </div>
-      <div class="mt-3 flex flex-col gap-2 sm:hidden">
-        <div *ngFor="let row of filteredEntradas; trackBy: trackByEntrada"
-          class="rounded-xl border p-3 shadow-sm"
-          [ngClass]="row.estado === 'Pagado'
-            ? (filterType === 'Compartido' ? 'border-violet-800/50 bg-violet-900/20' : 'border-emerald-800/50 bg-emerald-900/20')
-            : (filterType === 'Compartido' ? 'border-violet-800/30 bg-slate-800'    : 'border-sky-800/30 bg-slate-800')">
-
-          <!-- Vista normal -->
-          <ng-container *ngIf="editingId !== row.id">
-            <div *ngIf="filterType === 'Ingreso'" class="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{{ row.fuente }}</div>
-            <div *ngIf="filterType === 'Compartido'" class="mb-1 flex items-center gap-1">
-              <span class="rounded-full bg-violet-800/50 px-2 py-0.5 text-xs font-semibold text-violet-300">{{ row.persona.split(' ')[0] }}</span>
-            </div>
-            <div class="flex items-start justify-between gap-2">
-              <span class="text-sm font-semibold text-white leading-snug">{{ row.descripcion }}</span>
-              <span class="shrink-0 text-sm font-bold" [ngClass]="filterType === 'Ingreso' ? 'text-emerald-400' : filterType === 'Compartido' ? 'text-violet-300' : 'text-slate-200'">
-                {{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '-' }}
-              </span>
-            </div>
-            <!-- Nota -->
-            <p *ngIf="row.nota" class="mt-1 text-xs text-slate-400 italic">{{ row.nota }}</p>
-            <div class="mt-2 flex items-center justify-between">
-              <span class="rounded-full px-2 py-0.5 text-xs font-semibold"
-                [ngClass]="row.estado === 'Pagado'
-                  ? (filterType === 'Compartido' ? 'bg-violet-800/50 text-violet-300' : 'bg-emerald-800/50 text-emerald-300')
-                  : 'bg-sky-800/50 text-sky-300'">
-                {{ row.estado }}
-              </span>
-              <div class="flex gap-2">
-                <button type="button" (click)="toggleEntryStatus(row.id, row.estado)"
-                  class="rounded-full h-9 w-9 flex items-center justify-center text-white transition"
-                  [ngClass]="row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700'"
-                  [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'">
-                  <span class="material-symbols-rounded ms-filled text-base">check_circle</span>
-                </button>
-                <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
-                  class="rounded-full bg-amber-500 h-9 w-9 flex items-center justify-center text-white transition hover:bg-amber-600">
-                  <span class="material-symbols-rounded text-base">edit</span>
-                </button>
-                <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
-                  class="rounded-full bg-rose-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-rose-700">
-                  <span class="material-symbols-rounded text-base">delete</span>
-                </button>
-              </div>
-            </div>
-          </ng-container>
-
-          <!-- Vista ediciÃ³n -->
-          <ng-container *ngIf="editingId === row.id">
-            <div class="flex flex-col gap-2">
-              <div *ngIf="filterType === 'Ingreso'">
-                <label class="text-xs font-semibold text-slate-400">Persona</label>
-                <input [(ngModel)]="editBuffer.fuente" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-              </div>
-              <div>
-                <label class="text-xs font-semibold text-slate-400">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
-                <input [(ngModel)]="editBuffer.descripcion" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-              </div>
-              <div>
-                <label class="text-xs font-semibold text-slate-400">Monto</label>
-                <input type="number" [(ngModel)]="editBuffer.montoMensual" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-              </div>
-              <div>
-                <label class="text-xs font-semibold text-slate-400">Nota <span class="font-normal text-slate-500">(opcional)</span></label>
-                <input [(ngModel)]="editBuffer.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500" />
-              </div>
-              <div class="flex justify-end gap-2 pt-1">
-                <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-emerald-700" aria-label="Guardar">
-                  <span class="material-symbols-rounded text-base">save</span>
-                </button>
-                <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 h-9 w-9 flex items-center justify-center text-white transition hover:bg-slate-500" aria-label="Cancelar">
-                  <span class="material-symbols-rounded text-base">close</span>
-                </button>
-              </div>
-            </div>
-          </ng-container>
-
-        </div>
-      </div>
-
-      <!-- TABLA: desktop (>= sm) -->
-      <div class="mt-8 hidden overflow-x-auto rounded-[28px] border border-slate-700 bg-slate-800/50 p-4 sm:block">
-        <table class="min-w-full divide-y divide-slate-700 text-left text-sm text-slate-300">
-          <thead class="border-b border-slate-700 bg-slate-700/50 text-slate-200">
-            <tr>
-              <th *ngIf="filterType === 'Ingreso' || filterType === 'Compartido'" class="px-4 py-3">{{ filterType === 'Compartido' ? 'Quién paga' : 'Persona' }}</th>
-              <th class="px-4 py-3">{{ filterType === 'Ingreso' ? 'Motivo' : filterType === 'Compartido' ? 'Descripción' : 'Cuentas y Créditos' }}</th>
-              <th class="px-4 py-3">Monto</th>
-              <th class="px-4 py-3">Transacción</th>
-              <th class="px-4 py-3">Acciones</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-700">
-            <tr *ngFor="let row of filteredEntradas; trackBy: trackByEntrada" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-900/20 hover:bg-violet-900/30' : 'bg-slate-800 hover:bg-violet-900/10') : (row.estado === 'Pagado' ? 'bg-emerald-900/20 hover:bg-emerald-900/30' : 'bg-slate-800 hover:bg-sky-900/10')">
-              <td *ngIf="filterType === 'Ingreso' || filterType === 'Compartido'" class="px-4 py-3">
-                <ng-container *ngIf="editingId !== row.id">
-                  <span *ngIf="filterType === 'Compartido'" class="rounded-full bg-violet-800/50 px-2 py-0.5 text-xs font-semibold text-violet-300">{{ row.persona.split(' ')[0] }}</span>
-                  <span *ngIf="filterType === 'Ingreso'">{{ row.fuente }}</span>
-                </ng-container>
-                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.fuente" class="w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-sm text-white" />
-              </td>
-              <td class="px-4 py-3">
-                <span *ngIf="editingId !== row.id">
-                  {{ row.descripcion }}
-                  <span *ngIf="row.nota" class="block text-xs text-slate-400 italic">{{ row.nota }}</span>
-                </span>
-                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.descripcion" class="w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-sm text-white" />
-                <input *ngIf="editingId === row.id" [(ngModel)]="editBuffer.nota" placeholder="Nota opcional..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-xs text-slate-300" />
-              </td>
-              <td class="px-4 py-3">
-                <span *ngIf="editingId !== row.id">{{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '-' }}</span>
-                <input *ngIf="editingId === row.id" type="number" [(ngModel)]="editBuffer.montoMensual" class="w-full rounded-xl border border-slate-600 bg-slate-700 px-2 py-1 text-sm text-white" />
-              </td>
-              <td class="px-4 py-3" [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'text-violet-300 font-semibold' : 'text-slate-400') : (row.estado === 'Pagado' ? 'text-emerald-300 font-semibold' : 'text-slate-400')">{{ row.estado }}</td>
-              <td class="px-4 py-3">
-                <div class="flex flex-wrap gap-2">
-                  <ng-container *ngIf="editingId !== row.id">
-                    <button type="button" (click)="toggleEntryStatus(row.id, row.estado)"
-                      [attr.aria-label]="row.estado === 'Pendiente' ? 'Marcar pagado' : 'Marcar pendiente'"
-                      class="rounded-full h-9 w-9 flex items-center justify-center text-white transition"
-                      [ngClass]="filterType === 'Compartido' ? (row.estado === 'Pagado' ? 'bg-violet-600 hover:bg-violet-700' : 'bg-violet-500 hover:bg-violet-600') : (row.estado === 'Pagado' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-600 hover:bg-brand-700')">
-                      <span class="material-symbols-rounded ms-filled text-base">check_circle</span>
-                    </button>
-                    <button type="button" (click)="startEdit(row)" aria-label="Editar entrada"
-                      class="rounded-full bg-amber-500 h-9 w-9 flex items-center justify-center text-white transition hover:bg-amber-600">
-                      <span class="material-symbols-rounded text-base">edit</span>
-                    </button>
-                    <button type="button" (click)="confirmDelete(row.id, row.descripcion)" aria-label="Eliminar entrada"
-                      class="rounded-full bg-rose-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-rose-700">
-                      <span class="material-symbols-rounded text-base">delete</span>
-                    </button>
-                  </ng-container>
-                  <ng-container *ngIf="editingId === row.id">
-                    <button type="button" (click)="saveEdit(row.id)" class="rounded-full bg-emerald-600 h-9 w-9 flex items-center justify-center text-white transition hover:bg-emerald-700" aria-label="Guardar">
-                      <span class="material-symbols-rounded text-base">save</span>
-                    </button>
-                    <button type="button" (click)="cancelEdit()" class="rounded-full bg-slate-400 h-9 w-9 flex items-center justify-center text-white transition hover:bg-slate-500" aria-label="Cancelar">
-                      <span class="material-symbols-rounded text-base">close</span>
-                    </button>
-                  </ng-container>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      </ng-container>
-      </ng-container><!-- fin !cargando -->
-  </section>
-
-  <!-- Botón flotante + -->
-  <button
-    type="button"
-    (click)="openModal()"
-    aria-label="Agregar registro"
-    class="fixed bottom-24 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition hover:bg-brand-700 active:scale-95">
-    <span class="material-symbols-rounded text-3xl">add</span>
-  </button>
-
-  <!-- Modal -->
-  <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="closeModal()"></div>
-    <div class="relative z-10 w-full max-w-lg rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
-      <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">Nuevo {{ filterType === 'Ingreso' ? 'ingreso' : 'gasto' }}</h2>
-        <button type="button" (click)="closeModal()" class="rounded-full p-1 text-slate-400 hover:bg-slate-700 hover:text-slate-200">
-          <span class="material-symbols-rounded text-xl">close</span>
-        </button>
-      </div>
-      <div class="flex flex-col gap-3">
-        <div *ngIf="filterType === 'Ingreso'">
-          <label class="text-xs font-semibold text-slate-400">Persona (quién paga)</label>
-          <input [(ngModel)]="nuevaEntrada.fuente" placeholder="Amorcito, Mamá..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</label>
-          <input [(ngModel)]="nuevaEntrada.descripcion" placeholder="Arriendo, Sueldo..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Monto</label>
-          <input type="number" [(ngModel)]="nuevaEntrada.monto" placeholder="0" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Estado</label>
-          <select [(ngModel)]="nuevaEntrada.estado" class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white focus:border-brand-500 focus:outline-none">
-            <option value="Pendiente">Pendiente</option>
-            <option value="Pagado">Pagado</option>
-          </select>
-        </div>
-        <div>
-          <label class="text-xs font-semibold text-slate-400">Nota <span class="font-normal text-slate-500">(opcional)</span></label>
-          <input [(ngModel)]="nuevaEntrada.nota" placeholder="cuota 3 de 12, esperando factura..." class="mt-1 w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-brand-500 focus:outline-none" />
-        </div>
-        <div *ngIf="nuevaEntrada.tipo === 'Gasto'">
-          <button type="button" (click)="esCompartido = !esCompartido"
-            class="flex w-full items-center gap-3 rounded-xl border-2 px-4 py-2.5 text-sm font-semibold transition"
-            [ngClass]="esCompartido ? 'border-violet-400 bg-violet-900/30 text-violet-300' : 'border-slate-600 bg-slate-700/50 text-slate-400'">
-            <div class="flex h-5 w-9 shrink-0 items-center rounded-full transition"
-              [ngClass]="esCompartido ? 'bg-violet-500' : 'bg-slate-600'">
-              <div class="h-4 w-4 rounded-full bg-white shadow transition-all"
-                [ngClass]="esCompartido ? 'translate-x-4' : 'translate-x-0.5'"></div>
-            </div>
-            <span class="material-symbols-rounded text-base shrink-0">group</span>
-            Gasto compartido (Juntos)
-          </button>
-
-          <!-- Preview del split -->
-          <div *ngIf="esCompartido && nuevaEntrada.monto > 0"
-            class="mt-2 flex gap-3 rounded-xl border border-violet-700/50 bg-violet-900/20 p-3">
-            <div class="flex-1 text-center">
-              <p class="text-xs font-semibold text-violet-400 uppercase tracking-wide">Katherine</p>
-              <p class="mt-0.5 text-sm font-bold text-violet-300">{{ montoKathy | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-              <p class="text-xs text-violet-500">34.21%</p>
-            </div>
-            <div class="w-px bg-violet-700/50"></div>
-            <div class="flex-1 text-center">
-              <p class="text-xs font-semibold text-violet-400 uppercase tracking-wide">Carlos</p>
-              <p class="mt-0.5 text-sm font-bold text-violet-300">{{ montoCarlosCompartido | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-              <p class="text-xs text-violet-500">65.79%</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-      <button
-        type="button"
-        (click)="saveModal()"
-        [disabled]="!nuevaEntrada.descripcion || nuevaEntrada.monto <= 0"
-        class="mt-5 w-full rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:opacity-40">
-        Guardar
-      </button>
-    </div>
+  <!-- Mes -->
+  <div class="mb-3 flex items-center justify-between">
+    <button type="button" (click)="navegarMes(-1)" class="icon-btn" aria-label="Mes anterior">
+      <span aria-hidden="true" class="material-symbols-rounded">chevron_left</span>
+    </button>
+    <h1 class="text-lg font-extrabold">{{ mesLabel }}</h1>
+    <button type="button" (click)="navegarMes(1)" class="icon-btn" aria-label="Mes siguiente">
+      <span aria-hidden="true" class="material-symbols-rounded">chevron_right</span>
+    </button>
   </div>
 
-  <!-- Modal confirmar eliminaciÃ³n -->
-  <div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="cancelDelete()"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
-      <div class="mb-5 flex flex-col items-center gap-3 text-center">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-900/40">
-          <span class="material-symbols-rounded text-2xl text-rose-400">delete</span>
-        </div>
-        <h2 class="text-base font-bold text-white">¿Eliminar registro?</h2>
-        <p class="text-sm text-slate-400">
-          Se eliminará <span class="font-semibold text-slate-200">{{ deleteTarget?.descripcion }}</span> permanentemente.
+  <div *ngIf="cargando" class="space-y-4">
+    <div class="skeleton h-40 !rounded-3xl"></div>
+    <div class="skeleton h-14"></div>
+    <div class="skeleton h-80"></div>
+  </div>
+
+  <ng-container *ngIf="!cargando">
+
+    <!-- Mes vacío -->
+    <div *ngIf="!tieneEntradas" class="empty mt-4">
+      <span aria-hidden="true" class="material-symbols-rounded">receipt_long</span>
+      <p>No hay registros para este mes.</p>
+      <div class="flex w-full max-w-xs flex-col gap-2">
+        <button *ngIf="!esMesActual" type="button" (click)="duplicarDesdeAnterior()" class="btn btn-primary">Copiar datos del mes pasado</button>
+        <button type="button" (click)="showSeedModal = true" class="btn btn-secondary">Cargar plantilla base</button>
+      </div>
+    </div>
+
+    <ng-container *ngIf="tieneEntradas">
+
+      <!-- Tipo -->
+      <div class="seg" role="group" aria-label="Tipo de registro">
+        <button *ngFor="let t of tiposFiltro" type="button" (click)="setFilter(t.id)" class="seg-btn"
+          [class.seg-on]="filterType === t.id" [attr.aria-pressed]="filterType === t.id">
+          <span aria-hidden="true" class="material-symbols-rounded text-lg">{{ t.icon }}</span> {{ t.label }}
+        </button>
+      </div>
+
+      <!-- Total del tipo elegido -->
+      <section *ngIf="filteredEntradas.length > 0" class="hero mt-4">
+        <p class="hero-muted text-sm font-semibold">
+          {{ filterType === 'Ingreso' ? 'Total de ingresos' : filterType === 'Compartido' ? 'Tu parte de lo compartido' : 'Total de gastos' }}
         </p>
-      </div>
-      <div class="flex gap-3">
-        <button type="button" (click)="cancelDelete()"
-          class="flex-1 rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-700">
-          Cancelar
-        </button>
-        <button type="button" (click)="doDelete()"
-          class="flex-1 rounded-xl bg-rose-600 py-3 text-sm font-semibold text-white transition hover:bg-rose-700">
-          Eliminar
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal confirmar plantilla base -->
-  <div *ngIf="showSeedModal" class="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="showSeedModal = false"></div>
-    <div class="relative z-10 w-full max-w-sm rounded-t-3xl bg-slate-800 p-6 shadow-xl sm:rounded-3xl">
-      <div class="mb-5 flex flex-col items-center gap-3 text-center">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-brand-900/40">
-          <span class="material-symbols-rounded text-2xl text-brand-400">layers</span>
+        <p class="hero-amount mt-1">{{ totalGeneral | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+        <div class="hero-meter" role="img" [attr.aria-label]="porcentajePagado + '% ' + (filterType === 'Ingreso' ? 'recibido' : 'pagado')">
+          <span [style.width.%]="porcentajePagado"></span>
         </div>
-        <h2 class="text-base font-bold text-white">Cargar plantilla base</h2>
-        <p class="text-sm text-slate-400">Se cargaran todos los gastos e ingresos predeterminados para este mes.</p>
+        <div class="mt-3 flex justify-between gap-4 text-sm">
+          <p><span class="hero-muted">{{ filterType === 'Ingreso' ? 'Recibido' : 'Pagado' }}</span>
+            <strong class="money block text-base">{{ totalPagado | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+          <p class="text-right"><span class="hero-muted">{{ filterType === 'Ingreso' ? 'Por recibir' : 'Pendiente' }}</span>
+            <strong class="money block text-base">{{ totalPendiente | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+        </div>
+      </section>
+
+      <!-- Sin compartidos -->
+      <div *ngIf="filterType === 'Compartido' && filteredEntradas.length === 0" class="empty mt-4">
+        <span aria-hidden="true" class="material-symbols-rounded">group</span>
+        <p>No hay gastos compartidos para este mes.</p>
+        <button type="button" (click)="seedCompartidos()" [disabled]="seedingCompartidos" class="btn btn-primary">
+          {{ seedingCompartidos ? 'Cargando…' : 'Cargar gastos compartidos' }}
+        </button>
       </div>
-      <div class="flex gap-3">
-        <button type="button" (click)="showSeedModal = false" class="flex-1 rounded-xl border border-slate-600 py-3 text-sm font-semibold text-slate-300 transition hover:bg-slate-700">Cancelar</button>
-        <button type="button" (click)="seedMes()" class="flex-1 rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white transition hover:bg-brand-700">Cargar</button>
+      <div *ngIf="filterType !== 'Compartido' && filteredEntradas.length === 0" class="empty mt-4">
+        <span aria-hidden="true" class="material-symbols-rounded">{{ filterType === 'Ingreso' ? 'payments' : 'credit_card' }}</span>
+        <p>{{ filterType === 'Ingreso' ? 'Aún no hay ingresos este mes.' : 'Aún no hay gastos este mes.' }}</p>
+        <button type="button" (click)="openModal()" class="btn btn-primary">Agregar</button>
+      </div>
+
+      <ng-container *ngIf="filteredEntradas.length > 0">
+        <!-- Orden -->
+        <div class="mb-3 mt-6 flex items-center gap-2 overflow-x-auto">
+          <span class="mr-1 text-sm font-semibold text-slate-400">Ordenar</span>
+          <button *ngFor="let o of opcionesOrden" type="button" (click)="setSort(o.id)" class="chip"
+            [class.chip-on]="sortBy === o.id" [attr.aria-pressed]="sortBy === o.id">
+            {{ o.label }}
+            <span *ngIf="sortBy === o.id" class="material-symbols-rounded text-base"
+              [attr.aria-label]="sortDir === 'asc' ? 'ascendente' : 'descendente'">{{ sortDir === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</span>
+          </button>
+        </div>
+
+        <!-- Lista -->
+        <ul class="card divide-y divide-slate-700 overflow-hidden">
+          <li *ngFor="let row of filteredEntradas; trackBy: trackByEntrada">
+
+            <div *ngIf="editingId !== row.id" class="flex items-center gap-1 py-1.5 pl-2 pr-2 sm:pl-3">
+              <button type="button" (click)="toggleEntryStatus(row.id, row.estado)" class="check"
+                [class.check-on]="row.estado === 'Pagado'" role="checkbox" [attr.aria-checked]="row.estado === 'Pagado'"
+                [attr.aria-label]="(row.estado === 'Pendiente' ? 'Marcar como pagado: ' : 'Marcar como pendiente: ') + row.descripcion">
+                <span aria-hidden="true" class="material-symbols-rounded">check</span>
+              </button>
+              <div class="min-w-0 flex-1 py-1.5">
+                <p class="font-semibold leading-snug">{{ row.descripcion }}</p>
+                <p class="text-sm text-slate-400">
+                  {{ row.estado === 'Pagado' ? (filterType === 'Ingreso' ? 'Recibido' : 'Pagado') : 'Pendiente' }}<ng-container *ngIf="filterType === 'Ingreso' && row.fuente"> · de {{ row.fuente }}</ng-container><ng-container *ngIf="row.nota"> · {{ row.nota }}</ng-container>
+                </p>
+              </div>
+              <span class="money text-right font-bold" [ngClass]="row.estado === 'Pagado' ? 'text-slate-400' : ''">
+                {{ row.montoMensual ? (row.montoMensual | currency:'CLP':'$':'1.0-0':'es-CL') : '–' }}
+              </span>
+              <button type="button" (click)="startEdit(row)" class="icon-btn" [attr.aria-label]="'Editar ' + row.descripcion">
+                <span aria-hidden="true" class="material-symbols-rounded">edit</span>
+              </button>
+              <button type="button" (click)="confirmDelete(row.id, row.descripcion)" class="icon-btn icon-btn-danger !hidden sm:!inline-flex" [attr.aria-label]="'Eliminar ' + row.descripcion">
+                <span aria-hidden="true" class="material-symbols-rounded">delete</span>
+              </button>
+            </div>
+
+            <!-- Edición en la misma fila -->
+            <div *ngIf="editingId === row.id" class="space-y-3 bg-fill/50 p-4">
+              <label *ngIf="filterType === 'Ingreso'" class="block"><span class="label">Persona</span>
+                <input [(ngModel)]="editBuffer.fuente" class="field" /></label>
+              <label class="block"><span class="label">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</span>
+                <input [(ngModel)]="editBuffer.descripcion" class="field" /></label>
+              <label class="block"><span class="label">Monto</span>
+                <input type="number" inputmode="numeric" [(ngModel)]="editBuffer.montoMensual" class="field" /></label>
+              <label class="block"><span class="label">Nota (opcional)</span>
+                <input [(ngModel)]="editBuffer.nota" placeholder="Cuota 3 de 12, esperando factura…" class="field" /></label>
+              <div class="flex gap-2 pt-1">
+                <button type="button" (click)="confirmDelete(row.id, row.descripcion)" class="icon-btn icon-btn-danger h-11 w-11" [attr.aria-label]="'Eliminar ' + row.descripcion">
+                  <span aria-hidden="true" class="material-symbols-rounded">delete</span>
+                </button>
+                <button type="button" (click)="cancelEdit()" class="btn btn-secondary flex-1">Cancelar</button>
+                <button type="button" (click)="saveEdit(row.id)" class="btn btn-primary flex-1">Guardar</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </ng-container>
+
+      <button *ngIf="!esMesActual" type="button" (click)="duplicarDesdeAnterior()" class="btn btn-secondary mt-4 w-full">
+        <span aria-hidden="true" class="material-symbols-rounded text-lg">content_copy</span> Copiar datos del mes pasado
+      </button>
+    </ng-container>
+  </ng-container>
+</div>
+
+<button type="button" (click)="openModal()" aria-label="Agregar registro" class="fab">
+  <span aria-hidden="true" class="material-symbols-rounded">add</span>
+</button>
+
+<!-- Nuevo registro -->
+<div *ngIf="showModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="closeModal()"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="sheet-title">Nuevo {{ filterType === 'Ingreso' ? 'ingreso' : 'gasto' }}</h2>
+      <button type="button" (click)="closeModal()" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <label class="block"><span class="label">Monto</span>
+        <input type="number" inputmode="numeric" [(ngModel)]="nuevaEntrada.monto" placeholder="0" class="field !text-2xl !font-extrabold tabular-nums" /></label>
+      <label *ngIf="filterType === 'Ingreso'" class="block"><span class="label">Quién paga</span>
+        <input [(ngModel)]="nuevaEntrada.fuente" placeholder="Amorcito, Mamá…" class="field" /></label>
+      <label class="block"><span class="label">{{ filterType === 'Ingreso' ? 'Motivo' : 'Descripción' }}</span>
+        <input [(ngModel)]="nuevaEntrada.descripcion" placeholder="Arriendo, Sueldo…" class="field" /></label>
+      <div>
+        <span class="label">Estado</span>
+        <div class="seg">
+          <button type="button" *ngFor="let e of ['Pendiente', 'Pagado']" (click)="nuevaEntrada.estado = e" class="seg-btn"
+            [class.seg-on]="nuevaEntrada.estado === e" [attr.aria-pressed]="nuevaEntrada.estado === e">{{ e }}</button>
+        </div>
+      </div>
+      <label class="block"><span class="label">Nota (opcional)</span>
+        <input [(ngModel)]="nuevaEntrada.nota" placeholder="Cuota 3 de 12, esperando factura…" class="field" /></label>
+
+      <div *ngIf="nuevaEntrada.tipo === 'Gasto'">
+        <button type="button" (click)="esCompartido = !esCompartido" role="switch" [attr.aria-checked]="esCompartido"
+          class="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-fill px-4 text-left font-semibold">
+          <span aria-hidden="true" class="material-symbols-rounded text-xl">group</span>
+          <span class="flex-1">Gasto compartido (Juntos)</span>
+          <span class="switch" [class.switch-on]="esCompartido"></span>
+        </button>
+        <div *ngIf="esCompartido && nuevaEntrada.monto > 0" class="mt-3">
+          <div class="split"><span style="width:34.21%"></span><span class="flex-1"></span></div>
+          <div class="mt-2 flex justify-between text-sm">
+            <p><span class="text-slate-400">Katherine 34,21%</span><strong class="money block text-base">{{ montoKathy | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+            <p class="text-right"><span class="text-slate-400">Carlos 65,79%</span><strong class="money block text-base">{{ montoCarlosCompartido | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+          </div>
+        </div>
       </div>
     </div>
+    <button type="button" (click)="saveModal()" [disabled]="!nuevaEntrada.descripcion || nuevaEntrada.monto <= 0" class="btn btn-primary mt-6 w-full">Guardar</button>
   </div>
+</div>
 
+<!-- Eliminar -->
+<div *ngIf="showDeleteModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="cancelDelete()"></div>
+  <div class="sheet" role="alertdialog" aria-modal="true">
+    <h2 class="sheet-title">¿Eliminar registro?</h2>
+    <p class="mt-1 text-slate-400">Se eliminará <strong class="text-ink">{{ deleteTarget?.descripcion }}</strong> de forma permanente.</p>
+    <div class="mt-6 flex gap-3">
+      <button type="button" (click)="cancelDelete()" class="btn btn-secondary flex-1">Cancelar</button>
+      <button type="button" (click)="doDelete()" class="btn btn-danger flex-1">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Plantilla base -->
+<div *ngIf="showSeedModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="showSeedModal = false"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <h2 class="sheet-title">Cargar plantilla base</h2>
+    <p class="mt-1 text-slate-400">Se cargarán todos los gastos e ingresos predeterminados para este mes.</p>
+    <div class="mt-6 flex gap-3">
+      <button type="button" (click)="showSeedModal = false" class="btn btn-secondary flex-1">Cancelar</button>
+      <button type="button" (click)="seedMes()" class="btn btn-primary flex-1">Cargar</button>
+    </div>
+  </div>
 </div>

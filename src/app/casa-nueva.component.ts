@@ -16,14 +16,14 @@ export interface ItemCasa {
 }
 
 export const CATEGORIAS_CASA = [
-  { id: 'dormitorio', label: '🛏️ Dormitorio' },
-  { id: 'cocina',     label: '🍳 Cocina' },
-  { id: 'living',     label: '🛋️ Living / Comedor' },
-  { id: 'bano',       label: '🚿 Baño' },
-  { id: 'lavanderia', label: '🧺 Lavandería' },
-  { id: 'tecnologia', label: '💡 Tecnología' },
-  { id: 'deco',       label: '🪴 Decoración' },
-  { id: 'general',    label: '📦 General' },
+  { id: 'dormitorio', label: 'Dormitorio', icon: 'bed' },
+  { id: 'cocina',     label: 'Cocina', icon: 'kitchen' },
+  { id: 'living',     label: 'Living / Comedor', icon: 'chair' },
+  { id: 'bano',       label: 'Baño', icon: 'shower' },
+  { id: 'lavanderia', label: 'Lavandería', icon: 'local_laundry_service' },
+  { id: 'tecnologia', label: 'Tecnología', icon: 'devices' },
+  { id: 'deco',       label: 'Decoración', icon: 'potted_plant' },
+  { id: 'general',    label: 'General', icon: 'inventory_2' },
 ];
 
 @Component({

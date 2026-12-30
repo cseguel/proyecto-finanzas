@@ -1,89 +1,37 @@
-<div class="login-wrap" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=80')">
-  <div class="login-overlay"></div>
-
+<main class="login">
   <div class="login-body">
-    <!-- Logo + Título -->
-    <div class="login-header">
-      <svg class="logo-svg" width="62" height="40" viewBox="0 0 62 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 37C8 28.5 2 22 2 11.5C2 6.9 5.8 3 10.5 3C13.8 3 16.7 5 18 7.6C19.3 5 22.2 3 25.5 3C30.2 3 34 6.9 34 11.5C34 22 28 28.5 18 37Z"
-              stroke="rgba(255,255,255,0.88)" stroke-width="1.9" fill="none" stroke-linejoin="round"/>
-        <path d="M44 37C34 28.5 28 22 28 11.5C28 6.9 31.8 3 36.5 3C39.8 3 42.7 5 44 7.6C45.3 5 48.2 3 51.5 3C56.2 3 60 6.9 60 11.5C60 22 54 28.5 44 37Z"
-              stroke="rgba(255,255,255,0.88)" stroke-width="1.9" fill="none" stroke-linejoin="round"/>
-      </svg>
-      <h1 class="login-title">NuestrApp</h1>
-      <p class="login-subtitle">Selecciona tu perfil para continuar</p>
-    </div>
+    <p class="login-brand">NuestrApp</p>
+    <h1 class="login-title">¿Quién entra hoy?</h1>
 
-    <!-- Perfiles -->
-    <div class="profiles-row">
-      <button *ngFor="let p of profiles" type="button" (click)="selectProfile(p.key)"
-              class="profile-btn" [class.active]="selectedKey === p.key">
-        <div class="profile-ring-wrap">
-          <img [src]="p.foto" [alt]="p.nombre"
-               [ngClass]="p.key === 'kathy' ? 'object-top' : 'object-center'" />
-        </div>
-        <span class="profile-label">{{ p.nombre.split(' ')[0] }}</span>
+    <div class="people">
+      <button *ngFor="let p of profiles" type="button" (click)="selectProfile(p.key)" class="person"
+        [class.person-b]="p.key === 'kathy'">
+        <img [src]="p.foto" alt="" [ngClass]="p.key === 'kathy' ? 'object-top' : 'object-center'" />
+        <span>{{ p.nombre.split(' ')[0] }}</span>
       </button>
     </div>
-
-    <!-- Sparkle decorativo -->
-    <span class="sparkle-icon" aria-hidden="true">✦</span>
   </div>
+</main>
 
-  <!-- Modal credenciales -->
-  <div *ngIf="showModal" class="modal-backdrop" (click)="closeModal()">
-    <div class="modal-card" (click)="$event.stopPropagation()">
-
-      <!-- Foto y nombre -->
-      <div class="modal-profile-header">
-        <img [src]="selectedProfile?.foto" [alt]="selectedProfile?.nombre"
-             class="modal-photo"
-             [ngClass]="selectedProfile?.key === 'kathy' ? 'object-top' : 'object-center'" />
-        <h2 class="modal-name">{{ selectedProfile?.nombre }}</h2>
-        <p class="modal-hint">
-          <ng-container *ngIf="mode === 'bio'">Verifica tu identidad</ng-container>
-          <ng-container *ngIf="mode === 'setup' && setupStep === 'password'">Configura tu acceso con huella</ng-container>
-          <ng-container *ngIf="mode === 'setup' && setupStep === 'registering'">Registrando huella...</ng-container>
-        </p>
+<div *ngIf="showModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="closeModal()"></div>
+  <div class="sheet" role="dialog" aria-modal="true" [attr.aria-label]="'Entrar como ' + selectedProfile?.nombre">
+    <div class="mb-6 flex items-center gap-3">
+      <img [src]="selectedProfile?.foto" alt="" class="h-14 w-14 rounded-full object-cover"
+        [ngClass]="selectedProfile?.key === 'kathy' ? 'object-top' : 'object-center'" />
+      <div class="min-w-0 flex-1">
+        <h2 class="sheet-title truncate">{{ selectedProfile?.nombre }}</h2>
+        <p class="text-sm text-slate-400">Escribe tu contraseña</p>
       </div>
-
-      <!-- MODO: autenticación biométrica -->
-      <div *ngIf="mode === 'bio'" class="modal-bio">
-        <button type="button" (click)="loginWithBio()" [disabled]="bioChecking || loading" class="bio-btn">
-          <span class="material-symbols-rounded bio-icon" [class.spin]="bioChecking || loading">
-            {{ (bioChecking || loading) ? 'autorenew' : 'fingerprint' }}
-          </span>
-          {{ (bioChecking || loading) ? 'Verificando...' : 'Entrar con huella' }}
-        </button>
-        <p *ngIf="bioFailed" class="bio-error">
-          <span class="material-symbols-rounded" style="font-size:14px">error</span>
-          {{ error || 'Verificación fallida. Intenta de nuevo.' }}
-        </p>
-        <button *ngIf="bioFailed" type="button" (click)="resetBio()" class="bio-reset">
-          ¿Problemas? Restablecer acceso
-        </button>
-      </div>
-
-      <!-- MODO: primera configuración -->
-      <div *ngIf="mode === 'setup'" class="modal-setup">
-        <ng-container *ngIf="setupStep === 'password'">
-          <p class="setup-hint">Ingresa tu contraseña una sola vez para registrar tu huella.</p>
-          <input [(ngModel)]="clave" type="password" autocomplete="current-password"
-                 placeholder="Contraseña" [disabled]="loading"
-                 (keyup.enter)="setupWithPassword()" class="setup-input" />
-          <p *ngIf="error" class="bio-error" style="margin-top:-4px">{{ error }}</p>
-          <button type="button" (click)="setupWithPassword()" [disabled]="loading || !clave" class="setup-btn">
-            <span *ngIf="loading" class="material-symbols-rounded spin" style="font-size:16px">autorenew</span>
-            {{ loading ? 'Configurando...' : 'Continuar' }}
-          </button>
-        </ng-container>
-        <ng-container *ngIf="setupStep === 'registering'">
-          <div class="setup-registering">
-            <span class="material-symbols-rounded fingerprint-pulse">fingerprint</span>
-            <p>Sigue las instrucciones del dispositivo para registrar tu huella.</p>
-          </div>
-        </ng-container>
-      </div>
+      <button type="button" (click)="closeModal()" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
     </div>
+
+    <form (ngSubmit)="entrar()" class="space-y-4">
+      <label class="block"><span class="label">Contraseña</span>
+        <input [(ngModel)]="clave" name="clave" type="password" autocomplete="current-password" [disabled]="loading" class="field" /></label>
+      <p class="text-sm text-slate-400">Solo esta vez. Después la app se abrirá directo en este dispositivo.</p>
+      <p *ngIf="error" class="text-sm font-semibold text-red-400" role="alert">{{ error }}</p>
+      <button type="submit" [disabled]="loading || !clave" class="btn btn-primary w-full">{{ loading ? 'Entrando…' : 'Entrar' }}</button>
+    </form>
   </div>
 </div>

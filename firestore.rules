@@ -1,9 +1,18 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Solo las dos cuentas de la app. Tener sesión iniciada no basta: cualquiera
+    // podría crear una cuenta en el proyecto.
+    function esDeLaCasa() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'carlos.seguel94@gmail.com',
+          'kathysancristobal@gmail.com'
+        ];
+    }
+
     match /{document=**} {
-      // Solo usuarios autenticados con Firebase Auth pueden leer o escribir
-      allow read, write: if request.auth != null;
+      allow read, write: if esDeLaCasa();
     }
   }
 }

@@ -1,394 +1,199 @@
-﻿<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
+<ng-container *ngIf="authService.loggedIn$ | async; else loginView">
 
-  <!-- ── BANNER INSTALACIÓN PWA ──────────────────────────── -->
-  <div *ngIf="showInstallBanner"
-    class="install-banner">
-    <span class="material-symbols-rounded" style="color:#f472b6;font-size:20px;flex-shrink:0">install_mobile</span>
-    <div class="install-banner-text">
-      <span class="install-banner-title">Instalar NuestrApp</span>
-      <span class="install-banner-sub">Acceso rápido desde tu pantalla de inicio</span>
-    </div>
-    <button type="button" class="install-banner-btn" (click)="installApp()">Instalar</button>
-    <button type="button" class="install-banner-close" (click)="dismissInstallBanner()" aria-label="Cerrar">
-      <span class="material-symbols-rounded" style="font-size:18px">close</span>
-    </button>
-  </div>
+  <div class="shell">
 
-  <!-- ── LOCK SCREEN ─────────────────────────────────────── -->
-  <app-lockscreen
-    *ngIf="locked"
-    [userId]="authService.getLoggedUser() || ''"
-    [userName]="activeProfile"
-    [userPhoto]="profilePhoto"
-    (unlocked)="onUnlocked()"
-    (logoutRequest)="logout()">
-  </app-lockscreen>
-
-  <!-- ── HEADER PREMIUM ──────────────────────────────────── -->
-  <header class="app-header">
-
-    <!-- Branding -->
-    <div class="flex items-center gap-2">
-      <span class="material-symbols-rounded ms-filled" style="color:#f472b6;font-size:18px">favorite</span>
-      <a routerLink="/home" class="text-sm font-bold text-white tracking-wide" style="text-decoration:none">NuestrApp</a>
-    </div>
-
-    <!-- Titulo de pagina (centro, absoluto) -->
-    <a routerLink="/home"
-      class="absolute left-1/2 -translate-x-1/2 text-sm font-semibold text-slate-300 hover:text-white transition"
-      style="text-decoration:none">{{ pageTitle }}</a>
-
-    <!-- Acciones -->
-    <div class="flex items-center gap-1">
-
-      <!-- Modo oscuro / claro -->
-      <button type="button" (click)="toggleDarkMode()" class="icon-btn"
-        [title]="darkMode ? 'Modo claro' : 'Modo oscuro'">
-        <span class="material-symbols-rounded">{{ darkMode ? 'light_mode' : 'dark_mode' }}</span>
-      </button>
-
-      <!-- Campana de notificaciones -->
-      <div class="relative" id="notif-container">
-        <button type="button" (click)="toggleNotifPanel()" class="icon-btn" aria-label="Notificaciones">
-          <span class="relative inline-flex">
-            <span class="material-symbols-rounded">notifications</span>
-            <span *ngIf="notifNoLeidas > 0"
-              class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white leading-none">
-              {{ notifNoLeidas > 9 ? '9+' : notifNoLeidas }}
-            </span>
-          </span>
-        </button>
-
-        <!-- Panel notificaciones -->
-        <div *ngIf="notifPanelOpen" class="notif-panel">
-          <div class="flex items-center justify-between px-4 py-3 border-b border-slate-700">
-            <p class="text-xs font-bold text-white uppercase tracking-widest">Notificaciones</p>
-            <span *ngIf="notificaciones.length > 0" class="text-[10px] text-slate-500">
-              {{ notificaciones.length }} total
-            </span>
-          </div>
-          <div class="max-h-96 overflow-y-auto divide-y divide-slate-700/50">
-            <ng-container *ngIf="notificaciones.length > 0; else sinNotif">
-              <div *ngFor="let n of notificaciones"
-                class="flex gap-3 px-4 py-3 transition-colors"
-                [ngClass]="n.leido ? '' : 'bg-slate-700/25'">
-                <span class="mt-0.5 shrink-0 text-base leading-none">
-                  <ng-container [ngSwitch]="n.tipo">
-                    <ng-container *ngSwitchCase="'cobro'">&#128184;</ng-container>
-                    <ng-container *ngSwitchCase="'evento'">&#128197;</ng-container>
-                    <ng-container *ngSwitchCase="'nota'">&#128221;</ng-container>
-                    <ng-container *ngSwitchCase="'gps'">&#128205;</ng-container>
-                    <ng-container *ngSwitchDefault>&#128276;</ng-container>
-                  </ng-container>
-                </span>
-                <div class="min-w-0 flex-1">
-                  <p class="text-xs font-semibold text-white leading-snug">{{ n.titulo }}</p>
-                  <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">{{ n.cuerpo }}</p>
-                  <p class="text-[10px] text-slate-500 mt-1">
-                    {{ n.creadoEn?.toDate() | date:'dd/MM HH:mm' }}
-                  </p>
-                </div>
-                <span *ngIf="!n.leido"
-                  class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-violet-400"></span>
-              </div>
-            </ng-container>
-            <ng-template #sinNotif>
-              <div class="flex flex-col items-center py-10 gap-2">
-                <span class="material-symbols-rounded text-4xl text-slate-600">notifications_off</span>
-                <p class="text-xs text-slate-500">Sin notificaciones</p>
-              </div>
-            </ng-template>
-          </div>
+    <!-- ── BARRA LATERAL (escritorio) ─────────────────────── -->
+    <aside class="sidebar">
+      <a routerLink="/home" class="brand">
+        <img class="brand-mark" src="assets/icons/logo-playa-96.png" alt="" />
+        NuestrApp
+      </a>
+      <nav aria-label="Secciones">
+        <a routerLink="/home" routerLinkActive="side-on" class="side-link">
+          <span aria-hidden="true" class="material-symbols-rounded">home</span> Inicio
+        </a>
+        <div *ngFor="let g of menuGroups" class="side-group">
+          <p class="side-title">{{ g.title }}</p>
+          <a *ngFor="let it of g.items" [routerLink]="it.route" routerLinkActive="side-on"
+            [routerLinkActiveOptions]="{ exact: true }" class="side-link">
+            <span aria-hidden="true" class="material-symbols-rounded">{{ it.icon }}</span> {{ it.label }}
+          </a>
         </div>
+      </nav>
+    </aside>
+
+    <div class="shell-body">
+
+      <!-- ── AVISO DE INSTALACIÓN ─────────────────────────── -->
+      <div *ngIf="showInstallBanner" class="install-banner">
+        <span aria-hidden="true" class="material-symbols-rounded text-2xl">install_mobile</span>
+        <p class="min-w-0 flex-1 text-sm font-semibold leading-snug">Instala NuestrApp en tu pantalla de inicio</p>
+        <button type="button" class="install-btn" (click)="installApp()">Instalar</button>
+        <button type="button" class="install-close" (click)="dismissInstallBanner()" aria-label="Cerrar">
+          <span aria-hidden="true" class="material-symbols-rounded">close</span>
+        </button>
       </div>
 
-      <!-- Foto con menu de perfil -->
-      <div class="relative" id="profile-menu-container">
-        <button type="button" (click)="toggleProfileMenu()"
-          class="flex items-center outline-none transition hover:ring-2 hover:ring-white/30 rounded-full"
-          aria-label="Menu de perfil">
-          <img
-            [src]="profilePhoto"
-            [alt]="activeProfile"
-            class="h-8 w-8 rounded-full object-cover ring-2 ring-white/20"
-            [ngClass]="profileObjectPos" />
-        </button>
+      <!-- ── ENCABEZADO ───────────────────────────────────── -->
+      <header class="app-header">
+        <a routerLink="/home" class="brand min-w-0" aria-label="Ir a Inicio">
+          <img class="brand-mark lg:hidden" src="assets/icons/logo-playa-96.png" alt="" />
+          <span class="truncate">{{ pageTitle }}</span>
+        </a>
 
-        <!-- Dropdown perfil -->
-        <div *ngIf="profileMenuOpen"
-          class="absolute right-0 top-full mt-2 w-48 rounded-2xl bg-slate-800 py-1.5 shadow-xl ring-1 ring-slate-700 z-50">
-          <div class="flex items-center gap-3 px-4 py-2.5 border-b border-slate-700">
-            <img [src]="profilePhoto" [alt]="activeProfile"
-              class="h-8 w-8 rounded-full object-cover"
-              [ngClass]="profileObjectPos" />
-            <div>
-              <p class="text-xs font-bold text-white">{{ activeProfile.split(' ')[0] }}</p>
-              <p class="text-xs text-slate-400">Perfil activo</p>
+        <div class="flex items-center gap-1">
+          <button type="button" (click)="toggleDarkMode()" class="icon-btn"
+            [attr.aria-label]="darkMode ? 'Usar modo claro' : 'Usar modo oscuro'">
+            <span aria-hidden="true" class="material-symbols-rounded">{{ darkMode ? 'light_mode' : 'dark_mode' }}</span>
+          </button>
+
+          <!-- Notificaciones -->
+          <div class="relative" id="notif-container">
+            <button type="button" (click)="toggleNotifPanel()" class="icon-btn relative"
+              [attr.aria-expanded]="notifPanelOpen"
+              [attr.aria-label]="notifNoLeidas > 0 ? 'Notificaciones, ' + notifNoLeidas + ' sin leer' : 'Notificaciones'">
+              <span aria-hidden="true" class="material-symbols-rounded">notifications</span>
+              <span *ngIf="notifNoLeidas > 0" class="notif-count">{{ notifNoLeidas > 9 ? '9+' : notifNoLeidas }}</span>
+            </button>
+
+            <div *ngIf="notifPanelOpen" class="popover notif-panel">
+              <p class="border-b border-line px-4 py-3 text-base font-bold">Notificaciones</p>
+              <div class="max-h-96 overflow-y-auto">
+                <div *ngFor="let n of notificaciones" class="flex gap-3 px-4 py-3">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-lg"
+                    [ngClass]="n.leido ? 'bg-fill text-slate-400' : 'bg-brand-600 text-white'">
+                    <span aria-hidden="true" class="material-symbols-rounded">{{ notifIcon(n.tipo) }}</span>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm leading-snug" [ngClass]="n.leido ? 'font-medium' : 'font-bold'">{{ n.titulo }}</p>
+                    <p class="mt-0.5 text-sm leading-snug text-slate-400">{{ n.cuerpo }}</p>
+                    <p class="mt-1 text-xs text-slate-500">{{ n.creadoEn?.toDate() | date:'d MMM, HH:mm' }}</p>
+                  </div>
+                </div>
+                <div *ngIf="notificaciones.length === 0" class="flex flex-col items-center gap-2 px-4 py-10 text-sm text-slate-400">
+                  <span aria-hidden="true" class="material-symbols-rounded text-4xl text-slate-600">notifications_off</span>
+                  Sin notificaciones
+                </div>
+              </div>
             </div>
           </div>
-          <label
-            class="flex cursor-pointer items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-slate-400">photo_library</span>
-            Elegir de galeria
-            <input type="file" accept="image/*" class="hidden" (change)="onPhotoSelected($event)" />
-          </label>
-          <label
-            class="flex cursor-pointer items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-slate-400">photo_camera</span>
-            Tomar foto
-            <input type="file" accept="image/*" capture="user" class="hidden" (change)="onPhotoSelected($event)" />
-          </label>
-          <hr class="my-1 border-slate-700" />
-          <!-- Biométrico toggle -->
-          <button type="button" (click)="toggleBiometric()"
-            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition"
-            [disabled]="biometricSetupPending">
-            <span class="material-symbols-rounded text-base"
-              [ngClass]="biometricEnabled ? 'text-violet-400' : 'text-slate-400'">
-              fingerprint
-            </span>
-            <span>{{ biometricEnabled ? 'Huella activa' : 'Activar huella' }}</span>
-            <span *ngIf="biometricSetupPending" class="ml-auto text-xs text-slate-400">...</span>
-            <span *ngIf="biometricEnabled && !biometricSetupPending"
-              class="ml-auto text-xs text-violet-400 material-symbols-rounded" style="font-size:14px">check_circle</span>
-          </button>
-          <hr class="my-1 border-slate-700" />
-          <button type="button" (click)="logout(); closeProfileMenu()"
-            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-rose-400 hover:bg-red-900/30 transition">
-            <span class="material-symbols-rounded text-base">logout</span>
-            Cerrar sesion
-          </button>
+
+          <!-- Perfil -->
+          <div class="relative ml-1" id="profile-menu-container">
+            <button type="button" (click)="toggleProfileMenu()" class="avatar-btn"
+              [attr.aria-expanded]="profileMenuOpen" aria-label="Menú de perfil">
+              <img [src]="profilePhoto" [alt]="activeProfile" class="h-9 w-9 rounded-full object-cover" [ngClass]="profileObjectPos" />
+            </button>
+
+            <div *ngIf="profileMenuOpen" class="popover w-64 p-1.5">
+              <div class="flex items-center gap-3 px-3 py-2.5">
+                <img [src]="profilePhoto" [alt]="activeProfile" class="h-11 w-11 rounded-full object-cover" [ngClass]="profileObjectPos" />
+                <div class="min-w-0">
+                  <p class="truncate text-sm font-bold">{{ activeProfile }}</p>
+                  <p class="text-xs text-slate-400">Perfil activo</p>
+                </div>
+              </div>
+              <hr class="my-1.5 border-line" />
+              <label class="menu-row">
+                <span aria-hidden="true" class="material-symbols-rounded">photo_library</span> Elegir foto
+                <input type="file" accept="image/*" class="hidden" (change)="onPhotoSelected($event)" />
+              </label>
+              <label class="menu-row">
+                <span aria-hidden="true" class="material-symbols-rounded">photo_camera</span> Tomar foto
+                <input type="file" accept="image/*" capture="user" class="hidden" (change)="onPhotoSelected($event)" />
+              </label>
+              <hr class="my-1.5 border-line" />
+              <button type="button" (click)="logout(); closeProfileMenu()" class="menu-row text-red-400">
+                <span aria-hidden="true" class="material-symbols-rounded">logout</span> Cerrar sesión
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      </header>
 
+      <main class="app-main" [@routeAnimations]="getRouteState(outlet)">
+        <router-outlet #outlet="outlet"></router-outlet>
+      </main>
     </div>
-  </header>
+  </div>
 
-  <main class="app-main" [@routeAnimations]="getRouteState(outlet)">
-    <router-outlet #outlet="outlet"></router-outlet>
-  </main>
-
-  <!-- ── BARRA DE NAVEGACION INFERIOR ────────────────────── -->
-  <nav class="bottom-nav">
-
-    <!-- Tabs configurables (4 slots, sin FAB) -->
+  <!-- ── BARRA INFERIOR (móvil) ───────────────────────────── -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
     <a *ngFor="let tabId of navTabs"
       [routerLink]="getNavItem(tabId)?.route ?? '/home'"
       class="bnav-tab"
-      [class.bnav-active]="isTabActive(getNavItem(tabId))">
-      <span class="material-symbols-rounded bnav-icon"
-        [class.ms-filled]="isTabActive(getNavItem(tabId))">{{ getNavItem(tabId)?.icon }}</span>
+      [class.bnav-on]="isTabActive(getNavItem(tabId)) && !menuOpen">
+      <span aria-hidden="true" class="material-symbols-rounded bnav-icon">{{ getNavItem(tabId)?.icon }}</span>
       <span class="bnav-label">{{ getNavItem(tabId)?.label }}</span>
     </a>
-
-    <!-- Mas (menu completo) -->
-    <div class="relative" id="nav-menu-container">
-      <button type="button" (click)="toggleMenu()" class="bnav-tab"
-        [class.bnav-active]="menuOpen">
-        <span class="material-symbols-rounded bnav-icon"
-          [class.ms-filled]="menuOpen">apps</span>
-        <span class="bnav-label">Mas</span>
-      </button>
-
-      <!-- Dropdown hacia arriba -->
-      <div *ngIf="menuOpen"
-        class="absolute right-0 bottom-full mb-3 w-56 rounded-2xl bg-slate-800 py-1.5 shadow-2xl ring-1 ring-slate-700 z-50 overflow-hidden">
-
-        <!-- Finanzas submenu -->
-        <button type="button" (click)="finanzasSubmenuOpen = !finanzasSubmenuOpen"
-          class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-base text-indigo-400">credit_card</span>
-          <span class="flex-1 text-left">Finanzas</span>
-          <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (finanzasSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
-        </button>
-        <div *ngIf="finanzasSubmenuOpen" class="bg-slate-700/50 pb-1">
-          <a routerLink="/finanzas" (click)="closeMenu()"
-            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-sm text-indigo-400">credit_card</span>
-            Mis finanzas
-          </a>
-          <a routerLink="/totales" (click)="closeMenu()"
-            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-sm text-sky-400">bar_chart</span>
-            Resumen
-          </a>
-          <a routerLink="/cobranzas" (click)="closeMenu()"
-            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-sm text-emerald-400">paid</span>
-            Cobros
-          </a>
-          <a routerLink="/estado-cuenta" (click)="closeMenu()"
-            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-sm text-violet-400">receipt_long</span>
-            Estados de cuenta
-          </a>
-        </div>
-
-        <hr class="my-1 border-slate-700" />
-
-        <!-- Recordatorios submenu -->
-        <button type="button" (click)="recordatoriosSubmenuOpen = !recordatoriosSubmenuOpen"
-          class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-base text-amber-400">notifications</span>
-          <span class="flex-1 text-left">Recordatorios</span>
-          <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (recordatoriosSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
-        </button>
-        <div *ngIf="recordatoriosSubmenuOpen" class="bg-slate-700/50 pb-1">
-          <a routerLink="/eventos" (click)="closeMenu()"
-            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-sm text-amber-400">calendar_month</span>
-            Eventos
-          </a>
-          <a routerLink="/cumpleanos" (click)="closeMenu()"
-            class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-sm text-pink-400">cake</span>
-            Cumplea&#241;os
-          </a>
-        </div>
-
-        <!-- Perfumes (Katherine only) -->
-        <ng-container *ngIf="activeProfile === 'Katherine San Cristobal'">
-          <hr class="my-1 border-slate-700" />
-          <button type="button" (click)="perfumesSubmenuOpen = !perfumesSubmenuOpen"
-            class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-            <span class="material-symbols-rounded text-base text-fuchsia-400">local_florist</span>
-            <span class="flex-1 text-left">Perfumes</span>
-            <span [class]="'material-symbols-rounded text-base text-slate-400 transition-transform ' + (perfumesSubmenuOpen ? 'rotate-180' : '')">keyboard_arrow_down</span>
-          </button>
-          <div *ngIf="perfumesSubmenuOpen" class="bg-slate-700/50 pb-1">
-            <a routerLink="/perfumes" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-violet-400">format_list_bulleted</span>
-              Mi coleccion
-            </a>
-            <a routerLink="/perfumes/pedidos" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-purple-400">shopping_cart</span>
-              Ingresar Pedido
-            </a>
-            <a routerLink="/perfumes/totales" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-fuchsia-400">payments</span>
-              Resumen de Pedidos
-            </a>
-            <a routerLink="/perfumes/buscar" (click)="closeMenu()"
-              class="flex items-center gap-3 pl-10 pr-4 py-2 text-xs font-semibold text-slate-300 hover:bg-slate-700 transition">
-              <span class="material-symbols-rounded text-sm text-rose-400">search</span>
-              Buscar Perfume
-            </a>
-          </div>
-        </ng-container>
-
-        <hr class="my-1 border-slate-700" />
-
-        <a routerLink="/salud" (click)="closeMenu()"
-          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-base text-teal-400">health_and_safety</span>
-          <span class="flex-1 text-left">Salud</span>
-        </a>
-
-        <hr class="my-1 border-slate-700" />
-
-        <a routerLink="/seguros" (click)="closeMenu()"
-          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-base text-cyan-400">verified_user</span>
-          <span class="flex-1 text-left">Seguros</span>
-        </a>
-
-        <hr class="my-1 border-slate-700" />
-
-        <a routerLink="/casa-nueva" (click)="closeMenu()"
-          class="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-base text-amber-400">home</span>
-          <span class="flex-1 text-left">Nuevo Hogar</span>
-        </a>
-
-        <hr class="my-1 border-slate-700" />
-
-        <button type="button" (click)="openCustomizeNav()"
-          class="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-violet-300 hover:bg-slate-700 transition">
-          <span class="material-symbols-rounded text-base text-violet-400">tune</span>
-          <span class="flex-1 text-left">Personalizar nav</span>
-          <span class="material-symbols-rounded text-xs text-slate-500">chevron_right</span>
-        </button>
-
-      </div>
-    </div>
-
+    <button type="button" id="nav-menu-container" (click)="toggleMenu()" class="bnav-tab"
+      [class.bnav-on]="menuOpen" [attr.aria-expanded]="menuOpen">
+      <span aria-hidden="true" class="material-symbols-rounded bnav-icon">apps</span>
+      <span class="bnav-label">Más</span>
+    </button>
   </nav>
 
-  <!-- ── SHEET: PERSONALIZAR NAV ──────────────────────── -->
-  <div *ngIf="customizeNavOpen" class="nav-customize-backdrop" (click)="customizeNavOpen = false">
-    <div class="nav-customize-sheet" (click)="$event.stopPropagation()">
-
-      <div class="sheet-handle"></div>
-
-      <!-- Header del sheet -->
-      <div class="flex items-center justify-between px-5 pt-4 pb-2">
-        <div>
-          <p class="text-base font-bold text-white">Personalizar navegaci&#243;n</p>
-          <p class="text-xs text-slate-400 mt-0.5">Pestaña editando: <span class="text-violet-400 font-semibold">{{ editingSlot + 1 }} de 4</span></p>
-        </div>
-        <button type="button" (click)="customizeNavOpen = false" class="icon-btn">
-          <span class="material-symbols-rounded">close</span>
+  <!-- ── MENÚ "MÁS" ───────────────────────────────────────── -->
+  <div *ngIf="menuOpen" class="sheet-wrap menu-wrap" id="nav-menu-sheet">
+    <div class="sheet-scrim" (click)="closeMenu()"></div>
+    <div class="sheet" role="dialog" aria-label="Todas las secciones">
+      <div class="mb-3 flex items-center justify-between">
+        <h2 class="sheet-title">Todas las secciones</h2>
+        <button type="button" (click)="closeMenu()" class="icon-btn" aria-label="Cerrar">
+          <span aria-hidden="true" class="material-symbols-rounded">close</span>
         </button>
       </div>
-
-      <!-- Preview de los 4 slots + Más -->
-      <div class="flex items-center justify-center gap-2 px-5 py-3">
-        <button *ngFor="let tabId of navTabs; let i = index"
-          type="button"
-          (click)="editingSlot = i"
-          class="slot-preview"
-          [class.slot-editing]="editingSlot === i">
-          <span class="material-symbols-rounded ms-filled" style="font-size:20px">{{ getNavItem(tabId)?.icon }}</span>
-          <span style="font-size:0.58rem;font-weight:600">{{ getNavItem(tabId)?.label }}</span>
-          <span *ngIf="editingSlot === i" class="slot-editing-dot"></span>
-        </button>
-        <div class="slot-preview slot-mas-preview">
-          <span class="material-symbols-rounded" style="font-size:20px">apps</span>
-          <span style="font-size:0.58rem;font-weight:600">M&#225;s</span>
+      <div *ngFor="let g of menuGroups" class="mb-4">
+        <p class="mb-1.5 text-sm font-semibold text-slate-500">{{ g.title }}</p>
+        <div class="grid grid-cols-2 gap-2">
+          <a *ngFor="let it of g.items" [routerLink]="it.route" (click)="closeMenu()" class="menu-tile"
+            routerLinkActive="menu-tile-on" [routerLinkActiveOptions]="{ exact: true }">
+            <span aria-hidden="true" class="material-symbols-rounded text-xl">{{ it.icon }}</span>
+            <span class="min-w-0 leading-tight">{{ it.label }}</span>
+          </a>
         </div>
       </div>
-
-      <p class="px-5 pb-2 text-[11px] text-slate-500">Toca una secci&#243;n para asignarla a la pesta&#241;a {{ editingSlot + 1 }}</p>
-
-      <!-- Grid de opciones -->
-      <div class="nav-items-grid">
-        <button *ngFor="let item of availableNavItems"
-          type="button"
-          (click)="pickNavItem(item.id)"
-          class="nav-pick-btn"
-          [class.nav-pick-active]="navTabs[editingSlot] === item.id">
-          <span class="nav-pick-icon">
-            <span class="material-symbols-rounded" [class.ms-filled]="navTabs[editingSlot] === item.id"
-              style="font-size:22px">{{ item.icon }}</span>
-          </span>
-          <span class="nav-pick-label">{{ item.label }}</span>
-          <span *ngIf="navTabs.includes(item.id) && navTabs[editingSlot] !== item.id"
-            class="nav-pick-used"></span>
-        </button>
-      </div>
-
-      <div style="height: env(safe-area-inset-bottom, 16px)"></div>
+      <button type="button" (click)="openCustomizeNav()" class="btn btn-secondary w-full">
+        <span aria-hidden="true" class="material-symbols-rounded text-lg">tune</span> Personalizar barra inferior
+      </button>
     </div>
   </div>
 
-  <!-- Aviso de sesion por expirar -->
-  <div *ngIf="mostrarAvisoSesion" class="session-toast">
-    <span class="material-symbols-rounded text-2xl text-amber-400 shrink-0">timer</span>
-    <div class="flex-1">
-      <p class="text-sm font-bold text-amber-100">Sesion por cerrar</p>
-      <p class="text-xs text-amber-300 mt-0.5">La sesion se cerrara en 1 minuto por inactividad.</p>
+  <!-- ── PERSONALIZAR BARRA ───────────────────────────────── -->
+  <div *ngIf="customizeNavOpen" class="sheet-wrap">
+    <div class="sheet-scrim" (click)="customizeNavOpen = false"></div>
+    <div class="sheet" role="dialog" aria-label="Personalizar barra inferior">
+      <div class="mb-1 flex items-center justify-between">
+        <h2 class="sheet-title">Personalizar barra inferior</h2>
+        <button type="button" (click)="customizeNavOpen = false" class="icon-btn" aria-label="Cerrar">
+          <span aria-hidden="true" class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <p class="mb-4 text-sm text-slate-400">Elige un espacio y luego la sección que quieres poner ahí.</p>
+
+      <div class="mb-5 grid grid-cols-4 gap-2">
+        <button *ngFor="let tabId of navTabs; let i = index" type="button" (click)="editingSlot = i"
+          class="slot" [class.slot-on]="editingSlot === i" [attr.aria-pressed]="editingSlot === i">
+          <span aria-hidden="true" class="material-symbols-rounded text-xl">{{ getNavItem(tabId)?.icon }}</span>
+          <span class="w-full truncate text-center text-xs font-semibold">{{ getNavItem(tabId)?.label }}</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <button *ngFor="let item of availableNavItems" type="button" (click)="pickNavItem(item.id)"
+          class="menu-tile" [class.menu-tile-on]="navTabs[editingSlot] === item.id">
+          <span aria-hidden="true" class="material-symbols-rounded text-xl">{{ item.icon }}</span>
+          <span class="min-w-0 flex-1 text-left leading-tight">{{ item.label }}</span>
+          <span aria-hidden="true" *ngIf="navTabs.includes(item.id)" class="material-symbols-rounded text-lg" title="Ya está en la barra">check</span>
+        </button>
+      </div>
+      <button type="button" (click)="customizeNavOpen = false" class="btn btn-primary mt-5 w-full">Listo</button>
     </div>
-    <button (click)="seguirActivo()"
-      class="shrink-0 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-white active:scale-95 transition-transform">
-      Seguir
-    </button>
   </div>
 
 </ng-container>
 
 <ng-template #loginView>
-  <app-login></app-login>
+  <!-- Solo cuando se confirma que no hay sesión, para no mostrar el ingreso al abrir la app -->
+  <app-login *ngIf="(authService.loggedIn$ | async) === false"></app-login>
 </ng-template>

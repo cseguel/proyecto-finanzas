@@ -7,7 +7,7 @@ import { FinanzasService } from './finanzas.service';
 import { NotificationService } from './notification.service';
 import { Subscription } from 'rxjs';
 
-const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const DIAS  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 
 export interface Cumpleano {
@@ -82,7 +82,7 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
         if (!ok) {
           this.mostrarMensaje('No se pudo activar. Revisa los permisos del navegador');
         } else {
-          this.mostrarMensaje('\u00a1Te avisaremos el d\u00eda del cumplea\u00f1os! \u2713');
+          this.mostrarMensaje('\u00a1Te avisaremos el d\u00eda del cumplea\u00f1os!');
         }
       }
     } catch (e) {
@@ -145,21 +145,11 @@ export class CumpleanosComponent implements OnInit, OnDestroy {
       .sort((a, b) => this.diasRestantes(a.fecha) - this.diasRestantes(b.fecha));
   }
 
-  cardClass(fecha: string): string {
-    const dias = this.diasRestantes(fecha);
-    if (dias === 0) return 'border-l-pink-500';
-    if (dias <= 7)  return 'border-l-amber-500';
-    if (dias <= 30) return 'border-l-blue-500';
-    return 'border-l-emerald-500';
-  }
-
   badge(fecha: string): { text: string; cls: string } {
     const dias = this.diasRestantes(fecha);
-    if (dias === 0) return { text: '¡Hoy!',   cls: 'bg-pink-500 text-white' };
-    if (dias === 1) return { text: 'Mañana',   cls: 'bg-orange-500 text-white' };
-    if (dias <= 7)  return { text: `En ${dias} días`, cls: 'bg-amber-500 text-white' };
-    if (dias <= 30) return { text: `En ${dias} días`, cls: 'bg-sky-500 text-white' };
-    return { text: `En ${dias} días`, cls: 'bg-slate-600 text-slate-200' };
+    if (dias === 0) return { text: 'Hoy', cls: 'bg-pink-600 text-white' };
+    if (dias === 1) return { text: 'Mañana', cls: 'bg-amber-900/30 text-amber-300' };
+    return { text: `En ${dias} días`, cls: dias <= 7 ? 'bg-amber-900/30 text-amber-300' : 'bg-fill text-slate-300' };
   }
 
   // ── CRUD ──────────────────────────────────────────────────

@@ -25,7 +25,6 @@ import { SaludComponent } from './salud.component';
 import { SegurosComponent } from './seguros.component';
 import { PlantillaComponent } from './plantilla.component';
 import { CasaNuevaComponent } from './casa-nueva.component';
-import { LockscreenComponent } from './lockscreen.component';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideAuth, getAuth } from '@angular/fire/auth';
 import { provideFirestore, getFirestore } from '@angular/fire/firestore';
@@ -35,7 +34,7 @@ import { environment } from '../environments/environment';
 registerLocaleData(localeEsCL);
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, LockscreenComponent, CasaNuevaComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, EstadoCuentaComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, PlantillaComponent, CasaNuevaComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

@@ -185,17 +185,9 @@ export class BuscarPerfumeComponent {
     this.stockInfo = null;
   }
 
-  onEnter(event: KeyboardEvent): void {
-    if (event.key === 'Enter') this.buscar();
-  }
-
   get generoColor(): string {
     return this.resultado?.genero === 'Masculino'
-      ? 'bg-blue-900/30 text-blue-300 border-blue-700'
-      : 'bg-pink-900/30 text-pink-300 border-pink-700';
-  }
-
-  get generoAccent(): string {
-    return this.resultado?.genero === 'Masculino' ? 'border-blue-400' : 'border-pink-400';
+      ? 'bg-blue-900/30 text-blue-300'
+      : 'bg-pink-900/30 text-pink-300';
   }
 }

@@ -57,11 +57,10 @@ export class PedidosPerfumesComponent implements OnInit {
   formData: { clienta: string; fechaPedido: string; estado: PedidoPerfume['estado']; nota: string } = this.emptyFormData();
   formItems: ItemPedido[] = [this.emptyItem()];
   readonly opcionesMl = OPCIONES_ML;
-  readonly estadoOpciones: Array<PedidoPerfume['estado']> = ['Pendiente de compra', 'Comprado', 'Entregado', 'Pagado'];
+  readonly estadoOpciones: string[] = ['Pendiente de compra', 'Comprado', 'Entregado', 'Pagado'];
   private estadoOriginal: string | string[] | null = null;
   formEstados: string[] = ['Pendiente de compra'];
   openEstadoMenuId: string | null = null;
-  formEstadoMenuOpen = false;
 
   // Catálogo de precios
   catalogo: CatalogoItem[] = [];
@@ -164,6 +163,29 @@ export class PedidosPerfumesComponent implements OnInit {
 
   hasEstadoP(p: PedidoPerfume, e: string): boolean {
     return this.getEstados(p).includes(e);
+  }
+
+  /** Ítems del pedido; los registros antiguos guardaban un solo perfume en la raíz. */
+  itemsDe(p: PedidoPerfume): ItemPedido[] {
+    if (p.items && p.items.length > 0) return p.items.map(i => ({ ...i, cantidad: i.cantidad ?? 1 }));
+    return p.perfume
+      ? [{ perfume: p.perfume, ml: p.ml, precio: p.precio, precioCompra: p.precioCompra, cantidad: p.cantidad ?? 1 }]
+      : [];
+  }
+
+  porIndice(i: number): number {
+    return i;
+  }
+
+  totalPedido(p: PedidoPerfume): number {
+    return this.itemsDe(p).reduce((s, i) => s + (i.precio ?? 0) * i.cantidad, 0);
+  }
+
+  estadoClase(e: string): string {
+    if (e === 'Pagado') return 'bg-green-900/30 text-green-300';
+    if (e === 'Entregado') return 'bg-brand-900/30 text-brand-300';
+    if (e === 'Comprado') return 'bg-blue-900/30 text-blue-300';
+    return 'bg-amber-900/30 text-amber-300';
   }
 
   hasFormEstado(e: string): boolean {

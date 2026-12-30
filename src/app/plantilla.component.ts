@@ -101,7 +101,17 @@ export class PlantillaComponent implements OnInit {
     delete this.overrides[item.descripcion];
   }
 
-  get gastos(): PlantillaItem[] { return this.items.filter(i => i.tipo === 'Gasto'); }
-  get ingresos(): PlantillaItem[] { return this.items.filter(i => i.tipo === 'Ingreso'); }
-  get compartidos(): PlantillaItem[] { return this.items.filter(i => i.tipo === 'Compartido'); }
+  /** Los getters crean objetos nuevos en cada ciclo; sin esto se recrean las filas y se pierde el foco al editar. */
+  porTitulo(_: number, g: { titulo: string }): string {
+    return g.titulo;
+  }
+
+  get grupos(): { titulo: string; items: PlantillaItem[] }[] {
+    const de = (tipo: string) => this.items.filter(i => i.tipo === tipo);
+    return [
+      { titulo: 'Gastos', items: de('Gasto') },
+      { titulo: 'Ingresos', items: de('Ingreso') },
+      { titulo: 'Compartidos', items: de('Compartido') },
+    ];
+  }
 }

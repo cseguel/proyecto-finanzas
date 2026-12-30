@@ -1,233 +1,128 @@
-<div class="page-shell bg-slate-900 pb-8">
-  <section class="mx-auto max-w-lg px-2 py-3 sm:px-6 sm:py-8 flex flex-col gap-4">
+<div class="page flex flex-col gap-5">
 
-    <!-- Skeleton loader -->
-    <ng-container *ngIf="cargando">
-      <div class="animate-pulse space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="h-8 w-8 rounded-full bg-slate-700"></div>
-          <div class="h-5 w-32 rounded-lg bg-slate-700"></div>
-          <div class="h-8 w-8 rounded-full bg-slate-700"></div>
-        </div>
-        <div class="rounded-2xl bg-slate-800 p-5 space-y-3 border border-slate-700">
-          <div class="flex items-center gap-3">
-            <div class="h-12 w-12 rounded-full bg-slate-700"></div>
-            <div class="space-y-1.5">
-              <div class="h-4 w-28 rounded bg-slate-700"></div>
-              <div class="h-3 w-20 rounded bg-slate-700/50"></div>
-            </div>
+  <div class="month-nav !mb-0">
+    <button type="button" (click)="navegarMes(-1)" class="icon-btn" aria-label="Mes anterior"><span aria-hidden="true" class="material-symbols-rounded">chevron_left</span></button>
+    <h1 class="text-lg font-extrabold">{{ mesLabel }}</h1>
+    <button type="button" (click)="navegarMes(1)" class="icon-btn" aria-label="Mes siguiente"><span aria-hidden="true" class="material-symbols-rounded">chevron_right</span></button>
+  </div>
+
+  <ng-container *ngIf="cargando">
+    <div class="skeleton h-56 !rounded-3xl"></div>
+    <div class="skeleton h-64"></div>
+    <div class="skeleton h-48"></div>
+  </ng-container>
+
+  <ng-container *ngIf="!cargando">
+
+    <!-- Balance -->
+    <section class="hero">
+      <p class="hero-muted text-sm font-semibold">{{ balance >= 0 ? 'Te queda este mes' : 'Te falta este mes' }}</p>
+      <p class="hero-amount mt-1">{{ balance | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <p><span class="hero-muted text-sm">Ingresos recibidos</span>
+          <strong class="money block text-lg">{{ totalIngresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+        <p><span class="hero-muted text-sm">Gastos totales</span>
+          <strong class="money block text-lg">{{ totalGastos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+      </div>
+    </section>
+
+    <!-- Avance de pagos -->
+    <section *ngIf="totalRegistrosGasto > 0" class="card p-4 sm:p-5">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="section-title">Pagos del mes</h2>
+        <p class="text-sm text-slate-400">{{ cantidadGastosPagados }} de {{ totalRegistrosGasto }} listos</p>
+      </div>
+      <div class="meter mt-3 !h-3" role="img" [attr.aria-label]="porcentajePagado + '% pagado'">
+        <span class="bg-green-600" [style.width.%]="porcentajePagado"></span>
+      </div>
+      <div class="mt-3 flex justify-between gap-4 text-sm">
+        <p><span class="text-slate-400">Pagado</span>
+          <strong class="money block text-base">{{ gastosPagados | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+        <p class="text-right"><span class="text-slate-400">Pendiente</span>
+          <strong class="money block text-base">{{ gastosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+      </div>
+    </section>
+
+    <!-- Gastos por categoría -->
+    <section class="card p-4 sm:p-5">
+      <h2 class="section-title mb-4">En qué se va el dinero</h2>
+      <p *ngIf="gastosPorCategoria.length === 0" class="py-4 text-center text-sm text-slate-400">Aún no hay gastos este mes.</p>
+      <ul class="space-y-3.5">
+        <li *ngFor="let s of gastosPorCategoria; trackBy: porCategoria">
+          <div class="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
+            <span class="min-w-0 truncate font-semibold">{{ s.categoria }}</span>
+            <span class="money"><strong>{{ s.monto | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong>
+              <span class="ml-1.5 inline-block w-9 text-right text-slate-400">{{ s.porcentaje }}%</span></span>
           </div>
-          <div class="h-px bg-slate-700"></div>
-          <div class="h-4 w-full rounded bg-slate-700/50"></div>
-          <div class="h-4 w-5/6 rounded bg-slate-700/50"></div>
-          <div class="h-4 w-4/6 rounded bg-slate-700/50"></div>
-          <div class="h-32 w-32 rounded-full bg-slate-700 mx-auto mt-4"></div>
+          <div class="meter"><span class="bar-out" [style.width.%]="s.ancho"></span></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Tendencia -->
+    <section class="card p-4 sm:p-5">
+      <h2 class="section-title">Últimos 6 meses</h2>
+      <div *ngIf="cargandoHistorial" class="skeleton mt-4 h-48"></div>
+      <ng-container *ngIf="!cargandoHistorial && historial.length > 0">
+        <div *ngIf="mesElegido as m" class="mt-3 grid grid-cols-2 gap-4 text-sm" aria-live="polite">
+          <p><span class="flex items-center gap-2 text-slate-400"><span class="key bar-in"></span>Ingresos de {{ m.label | lowercase }}</span>
+            <strong class="money block text-base">{{ m.ingresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+          <p><span class="flex items-center gap-2 text-slate-400"><span class="key bar-out"></span>Gastos de {{ m.label | lowercase }}</span>
+            <strong class="money block text-base">{{ m.gastos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
         </div>
-      </div>
-    </ng-container>
-
-    <!-- Contenido real -->
-    <ng-container *ngIf="!cargando">
-
-    <!-- Navegación de mes -->
-    <div class="flex items-center justify-between gap-2">
-      <button type="button" (click)="navegarMes(-1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-        <span class="material-symbols-rounded text-xl">chevron_left</span>
-      </button>
-      <span class="text-base font-bold text-white capitalize">{{ mesLabel }}</span>
-      <button type="button" (click)="navegarMes(1)" class="rounded-full p-2 text-slate-400 hover:bg-slate-700 transition">
-        <span class="material-symbols-rounded text-xl">chevron_right</span>
-      </button>
-    </div>
-
-    <!-- Card resumen -->
-    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
-
-      <!-- Encabezado -->
-      <div class="mb-5 flex items-center gap-3">
-        <img [src]="foto" [alt]="activeProfile"
-          class="h-12 w-12 rounded-full object-cover ring-2 ring-slate-600"
-          [ngClass]="objectPos" />
-        <div>
-          <p class="text-base font-bold text-white">{{ activeProfile.split(' ')[0] }}</p>
-          <p class="text-xs text-slate-400">{{ mesLabel }}</p>
-        </div>
-        <div class="ml-auto text-right">
-          <p class="text-xs text-slate-400 mb-0.5">Balance</p>
-          <span class="text-sm font-bold rounded-full px-2.5 py-1"
-            [ngClass]="balance >= 0 ? 'bg-emerald-900/40 text-emerald-300' : 'bg-rose-900/40 text-rose-300'">
-            {{ balance >= 0 ? '+' : '' }}{{ balance | currency:'CLP':'$':'1.0-0':'es-CL' }}
-          </span>
-        </div>
-      </div>
-
-      <!-- Ingresos -->
-      <div class="flex items-center justify-between rounded-xl bg-emerald-900/30 px-4 py-3 mb-2">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-base text-emerald-400">arrow_upward</span>
-          <span class="text-xs font-semibold text-emerald-400">Ingresos recibidos</span>
-        </div>
-        <span class="text-sm font-bold text-emerald-400">{{ totalIngresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
-      </div>
-
-      <!-- Gastos total -->
-      <div class="flex items-center justify-between rounded-xl bg-rose-900/30 px-4 py-3 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="material-symbols-rounded text-base text-rose-400">arrow_downward</span>
-          <span class="text-xs font-semibold text-rose-400">Gastos totales</span>
-        </div>
-        <span class="text-sm font-bold text-rose-400">{{ totalGastos | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
-      </div>
-
-      <!-- Indicador de progreso de pagos -->
-      <div class="mb-3 rounded-xl bg-slate-700/50 border border-slate-700 px-4 py-3">
-        <div class="mb-2 flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-300">Progreso de pagos</span>
-          <span class="text-xs font-bold text-slate-300">
-            {{ cantidadGastosPagados }} de {{ totalRegistrosGasto }} pagados
-          </span>
-        </div>
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-700">
-          <div class="h-2.5 rounded-full transition-all duration-500"
-            [style.width]="porcentajePagado + '%'"
-            [ngClass]="porcentajePagado === 100 ? 'bg-emerald-500' : porcentajePagado >= 50 ? 'bg-brand-500' : 'bg-amber-400'">
-          </div>
-        </div>
-        <div class="mt-1.5 flex justify-between text-xs text-slate-400">
-          <span>{{ gastosPagados | currency:'CLP':'$':'1.0-0':'es-CL' }} pagado</span>
-          <span>{{ porcentajePagado }}%</span>
-        </div>
-      </div>
-
-      <!-- Desglose pendiente -->
-        <div class="grid grid-cols-2 gap-2">
-        <div class="rounded-xl bg-slate-700/50 border border-slate-700 px-3 py-3 text-center">
-          <p class="text-xs text-slate-400 mb-1">Pagado</p>
-          <p class="text-sm font-bold text-emerald-400">{{ gastosPagados | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-        </div>
-        <div class="rounded-xl bg-slate-700/50 border border-slate-700 px-3 py-3 text-center">
-          <p class="text-xs text-slate-400 mb-1">Pendiente</p>
-          <p class="text-sm font-bold text-sky-400">{{ gastosPendientes | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Gráfico de torta por categoría -->
-    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
-      <h3 class="mb-4 text-sm font-bold text-white">Distribución de gastos</h3>
-
-      <div *ngIf="slicesTorta.length === 0" class="text-center text-xs text-slate-400 py-4">Sin datos este mes</div>
-
-      <div *ngIf="slicesTorta.length > 0" class="flex items-center gap-4">
-        <!-- Donut SVG -->
-        <div class="shrink-0">
-          <svg viewBox="0 0 36 36" class="h-32 w-32 -rotate-90">
-            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#334155" stroke-width="4"/>
-            <circle *ngFor="let s of slicesTorta"
-              cx="18" cy="18" r="15.9"
-              fill="none"
-              [attr.stroke]="s.color"
-              stroke-width="4"
-              [attr.stroke-dasharray]="s.dash + ' ' + (100 - s.dash)"
-              [attr.stroke-dashoffset]="s.offset"
-              stroke-linecap="butt"/>
-          </svg>
-        </div>
-        <!-- Leyenda -->
-        <div class="flex flex-1 flex-col gap-1.5 overflow-hidden">
-          <div *ngFor="let s of slicesTorta" class="flex items-center gap-2 min-w-0">
-            <span class="h-2.5 w-2.5 shrink-0 rounded-full" [style.background]="s.color"></span>
-            <span class="truncate text-xs text-slate-400 flex-1">{{ s.categoria }}</span>
-            <span class="shrink-0 text-xs font-semibold text-slate-300">{{ s.porcentaje }}%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Historial últimos 6 meses -->
-    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
-      <h3 class="mb-4 text-sm font-bold text-white">Tendencia últimos 6 meses</h3>
-
-      <div *ngIf="cargandoHistorial" class="flex justify-center py-6">
-        <div class="h-6 w-6 animate-spin rounded-full border-2 border-slate-600 border-t-brand-600"></div>
-      </div>
-
-      <!-- Barras CSS por mes -->
-      <div *ngIf="!cargandoHistorial" class="flex items-end gap-1.5 px-1" style="height:100px">
-        <div *ngFor="let h of historial" class="flex flex-1 flex-col items-center gap-1">
-          <div class="flex items-end gap-px w-full" style="height:84px">
-            <div class="flex-1 rounded-t transition-all duration-500 bg-emerald-500/70"
-              [style.height]="h.barHeightIng + '%'"></div>
-            <div class="flex-1 rounded-t transition-all duration-500 bg-rose-500/70"
-              [style.height]="h.barHeight + '%'"></div>
-          </div>
-          <span class="text-[10px] text-slate-400 truncate w-full text-center">{{ h.label }}</span>
-        </div>
-      </div>
-      <div *ngIf="!cargandoHistorial" class="flex items-center gap-4 mt-2 px-1">
-        <div class="flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-emerald-500/70"></span>
-          <span class="text-xs text-slate-400">Ingresos</span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-rose-500/70"></span>
-          <span class="text-xs text-slate-400">Gastos</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── PRESUPUESTO MENSUAL ──────────────────────────────── -->
-    <div class="rounded-2xl bg-slate-800 p-5 shadow-soft border border-slate-700">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-sm font-bold text-white">Presupuesto mensual</h3>
-        <button type="button" (click)="presupuestoOpen = !presupuestoOpen"
-          class="text-xs text-indigo-400 font-medium">
-          {{ presupuestoOpen ? 'Ocultar' : 'Ver / Editar' }}
-        </button>
-      </div>
-
-      <div *ngIf="presupuestoOpen">
-        <div *ngFor="let item of presupuestoItems" class="mb-3">
-          <div class="flex justify-between items-center mb-1">
-            <span class="text-xs font-medium text-slate-300">{{ item.categoria }}</span>
-            <span *ngIf="presupuestoEditing !== item.categoria"
-              class="text-xs text-slate-400 cursor-pointer"
-              (click)="startEditPresupuesto(item.categoria)">
-              {{ item.limite > 0 ? (item.gasto | currency:'CLP':'$':'1.0-0':'es-CL') + ' / ' + (item.limite | currency:'CLP':'$':'1.0-0':'es-CL') : 'Sin límite — click para agregar' }}
+        <div class="chart">
+          <button *ngFor="let h of historial; let i = index" type="button" class="chart-col" [class.chart-on]="h === mesElegido"
+            (click)="indiceMes = i" (mouseenter)="indiceMes = i" (focus)="indiceMes = i" [attr.aria-pressed]="h === mesElegido"
+            [attr.aria-label]="h.label + ': ingresos ' + (h.ingresos | currency:'CLP':'$':'1.0-0':'es-CL') + ', gastos ' + (h.gastos | currency:'CLP':'$':'1.0-0':'es-CL')">
+            <span class="chart-bars">
+              <span class="bar-in" [style.height.%]="h.barHeightIng"></span>
+              <span class="bar-out" [style.height.%]="h.barHeight"></span>
             </span>
-            <span *ngIf="presupuestoEditing === item.categoria" class="flex items-center gap-1">
-              <input type="number" [(ngModel)]="presupuestoEditValue" class="w-24 text-xs rounded-lg bg-slate-700 border border-slate-600 text-white px-2 py-1" />
-              <button type="button" (click)="confirmEditPresupuesto()" class="text-xs text-emerald-400 font-bold">✓</button>
-            </span>
-          </div>
-          <div *ngIf="item.limite > 0" class="h-1.5 rounded-full bg-slate-700 overflow-hidden">
-            <div class="h-full rounded-full transition-all duration-500"
-              [style.width]="item.porcentaje + '%'"
-              [style.background-color]="item.porcentaje >= 90 ? '#f43f5e' : item.color">
+            <span class="chart-label">{{ h.label }}</span>
+          </button>
+        </div>
+      </ng-container>
+    </section>
+
+    <!-- Presupuesto -->
+    <section class="card p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="section-title">Presupuesto</h2>
+        <button *ngIf="presupuestoItems.length > 0" type="button" (click)="presupuestoOpen = !presupuestoOpen; presupuestoEditing = null"
+          class="chip" [attr.aria-expanded]="presupuestoOpen">{{ presupuestoOpen ? 'Listo' : 'Editar límites' }}</button>
+      </div>
+      <p *ngIf="!presupuestoOpen && !hayLimites" class="mt-2 text-sm text-slate-400">Define un límite por categoría y verás aquí cuánto te queda.</p>
+
+      <ul class="mt-4 space-y-4" *ngIf="presupuestoOpen || hayLimites">
+        <ng-container *ngFor="let item of presupuestoItems; trackBy: porCategoria">
+          <li *ngIf="presupuestoOpen || item.limite > 0">
+            <div class="flex items-center justify-between gap-3 text-sm">
+              <span class="font-semibold">{{ item.categoria }}</span>
+              <span *ngIf="!presupuestoOpen" class="money text-slate-400">
+                <strong class="text-ink">{{ item.gasto | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong> de {{ item.limite | currency:'CLP':'$':'1.0-0':'es-CL' }}</span>
+              <button *ngIf="presupuestoOpen && presupuestoEditing !== item.categoria" type="button"
+                (click)="startEditPresupuesto(item.categoria)" class="chip" [attr.aria-label]="'Editar límite de ' + item.categoria">
+                {{ item.limite > 0 ? (item.limite | currency:'CLP':'$':'1.0-0':'es-CL') : 'Agregar límite' }}
+                <span aria-hidden="true" class="material-symbols-rounded text-base">edit</span>
+              </button>
             </div>
-          </div>
-        </div>
-      </div>
+            <form *ngIf="presupuestoOpen && presupuestoEditing === item.categoria" (ngSubmit)="confirmEditPresupuesto()" class="mt-2 flex gap-2">
+              <input type="number" inputmode="numeric" min="0" name="limite" [(ngModel)]="presupuestoEditValue" class="field" [attr.aria-label]="'Límite de ' + item.categoria" />
+              <button type="submit" class="btn btn-primary">Guardar</button>
+            </form>
+            <ng-container *ngIf="!presupuestoOpen">
+              <div class="meter mt-2"><span [style.width.%]="item.porcentaje"
+                [ngClass]="item.gasto > item.limite ? 'bg-red-600' : item.porcentaje >= 90 ? 'bg-amber-600' : 'bg-green-600'"></span></div>
+              <p class="mt-1 text-sm" [ngClass]="item.gasto > item.limite ? 'font-semibold text-red-400' : 'text-slate-400'">
+                {{ item.gasto > item.limite ? 'Te pasaste por ' : 'Quedan ' }}{{ diferencia(item) | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+            </ng-container>
+          </li>
+        </ng-container>
+      </ul>
+    </section>
 
-      <!-- Resumen compacto si está cerrado -->
-      <div *ngIf="!presupuestoOpen" class="grid grid-cols-3 gap-2">
-        <div *ngFor="let item of presupuestoItems.slice(0,6)" class="text-center" [style.display]="item.limite > 0 ? 'block' : 'none'">
-          <div class="text-xs text-slate-400 truncate">{{ item.categoria }}</div>
-          <div class="h-1 rounded-full bg-slate-700 mt-1 overflow-hidden">
-            <div class="h-full rounded-full" [style.width]="item.porcentaje + '%'" [style.background-color]="item.color"></div>
-          </div>
-          <div class="text-xs mt-0.5" [class.text-rose-400]="item.porcentaje >= 90" [class.text-slate-500]="item.porcentaje < 90">{{ item.porcentaje }}%</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Botón exportar PDF -->
-    <button type="button" (click)="exportarPDF()"
-      class="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-bold text-sm py-3.5 rounded-2xl transition">
-      <span class="material-symbols-rounded">picture_as_pdf</span>
-      Exportar resumen a PDF
+    <button type="button" (click)="exportarPDF()" class="btn btn-secondary w-full">
+      <span aria-hidden="true" class="material-symbols-rounded text-lg">download</span> Descargar resumen en PDF
     </button>
-
-    </ng-container><!-- fin !cargando -->
-  </section>
+  </ng-container>
 </div>

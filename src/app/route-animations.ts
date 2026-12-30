@@ -1,28 +1,13 @@
-import {
-  trigger,
-  transition,
-  style,
-  animate,
-  query,
-  group,
-} from '@angular/animations';
+import { trigger, transition, style, animate, query } from '@angular/animations';
 
+// La pantalla saliente se retira de inmediato (si no, ambas ocupan espacio
+// a la vez y el contenido salta) y la entrante aparece con un leve ascenso.
 export const routeAnimations = trigger('routeAnimations', [
   transition('* <=> *', [
-    // Estado inicial del componente entrante
+    query(':leave', [style({ display: 'none' })], { optional: true }),
     query(':enter', [
-      style({ opacity: 0, transform: 'translateY(20px)' }),
+      style({ opacity: 0, transform: 'translateY(8px)' }),
+      animate('220ms cubic-bezier(0.22, 1, 0.36, 1)', style({ opacity: 1, transform: 'none' })),
     ], { optional: true }),
-    group([
-      // Salida: fade out + ligero scale down
-      query(':leave', [
-        animate('170ms ease-in', style({ opacity: 0, transform: 'scale(0.97)' })),
-      ], { optional: true }),
-      // Entrada: fade in + slide up con resorte
-      query(':enter', [
-        animate('320ms 60ms cubic-bezier(0.34, 1.15, 0.64, 1)',
-          style({ opacity: 1, transform: 'translateY(0)' })),
-      ], { optional: true }),
-    ]),
   ]),
 ]);

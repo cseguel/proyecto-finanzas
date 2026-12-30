@@ -13,6 +13,18 @@ export class VisualizationComponent implements OnInit, OnDestroy {
   filterType: 'Gasto' | 'Ingreso' | 'Compartido' = 'Gasto';
   sortBy: 'descripcion' | 'montoMensual' | 'estado' = 'estado';
   sortDir: 'asc' | 'desc' = 'desc';
+
+  readonly tiposFiltro = [
+    { id: 'Gasto' as const,      label: 'Gastos',   icon: 'credit_card' },
+    { id: 'Ingreso' as const,    label: 'Ingresos', icon: 'payments' },
+    { id: 'Compartido' as const, label: 'Juntos',   icon: 'group' },
+  ];
+  readonly opcionesOrden = [
+    { id: 'estado' as const,       label: 'Estado' },
+    { id: 'montoMensual' as const, label: 'Monto' },
+    { id: 'descripcion' as const,  label: 'A–Z' },
+  ];
+
   editingId: string | null = null;
   editBuffer: { descripcion: string; montoMensual: number; fuente: string; nota: string } = { descripcion: '', montoMensual: 0, fuente: '', nota: '' };
 
@@ -156,6 +168,10 @@ export class VisualizationComponent implements OnInit, OnDestroy {
 
   get totalGeneral(): number {
     return this.totalPendiente + this.totalPagado;
+  }
+
+  get porcentajePagado(): number {
+    return this.totalGeneral > 0 ? Math.round((this.totalPagado / this.totalGeneral) * 100) : 0;
   }
 
   navegarMes(delta: number): void {

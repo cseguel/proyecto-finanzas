@@ -1,422 +1,173 @@
-<!-- seguros.component.html -->
-<div class="min-h-screen bg-slate-900 pb-28">
-
-  <!-- Encabezado -->
-  <div class="bg-gradient-to-br from-cyan-900 via-slate-800 to-slate-900 border-b border-slate-700 px-4 pt-6 pb-5">
-    <div class="flex items-center gap-3">
-      <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/20">
-        <span class="material-symbols-rounded text-2xl text-cyan-300">verified_user</span>
-      </div>
-      <div>
-        <h2 class="text-lg font-bold text-white">Seguros</h2>
-        <p class="text-xs text-slate-400">Salud catastrófica · Vehículo</p>
-      </div>
-    </div>
+<div class="page">
+  <div class="seg" role="group" aria-label="Tipo de seguro">
+    <button type="button" (click)="tabActivo = 'salud'" class="seg-btn" [class.seg-on]="tabActivo === 'salud'" [attr.aria-pressed]="tabActivo === 'salud'">
+      <span aria-hidden="true" class="material-symbols-rounded text-lg">health_and_safety</span> Salud</button>
+    <button type="button" (click)="tabActivo = 'auto'" class="seg-btn" [class.seg-on]="tabActivo === 'auto'" [attr.aria-pressed]="tabActivo === 'auto'">
+      <span aria-hidden="true" class="material-symbols-rounded text-lg">directions_car</span> Vehículo</button>
   </div>
 
-  <!-- Tabs principales -->
-  <div class="flex gap-2 px-4 pt-4">
-    <button
-      (click)="tabActivo = 'salud'"
-      [ngClass]="tabActivo === 'salud'
-        ? 'bg-teal-600 text-white shadow-lg shadow-teal-500/20'
-        : 'bg-slate-800 text-slate-400 border border-slate-700'"
-      class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all active:scale-95">
-      <span class="material-symbols-rounded text-lg">health_and_safety</span>
-      Salud
-    </button>
-    <button
-      (click)="tabActivo = 'auto'"
-      [ngClass]="tabActivo === 'auto'
-        ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
-        : 'bg-slate-800 text-slate-400 border border-slate-700'"
-      class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all active:scale-95">
-      <span class="material-symbols-rounded text-lg">directions_car</span>
-      Vehículo
-    </button>
-  </div>
-
-  <!-- ═══════════════════ TAB: SALUD ═══════════════════ -->
+  <!-- ══ SALUD ══ -->
   <ng-container *ngIf="tabActivo === 'salud'">
-
-    <!-- Sub-tabs personas -->
-    <div class="flex gap-2 px-4 pt-3">
-      <button
-        (click)="tabPersonaSalud = 'carlos'"
-        [ngClass]="tabPersonaSalud === 'carlos'
-          ? 'bg-indigo-600 text-white'
-          : 'bg-slate-800 text-slate-400 border border-slate-700'"
-        class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-semibold transition-all active:scale-95">
-        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-xs font-bold">CS</span>
-        Carlos
-      </button>
-      <button
-        (click)="tabPersonaSalud = 'kathy'"
-        [ngClass]="tabPersonaSalud === 'kathy'
-          ? 'bg-pink-600 text-white'
-          : 'bg-slate-800 text-slate-400 border border-slate-700'"
-        class="flex-1 flex items-center justify-center gap-2 rounded-xl py-2 text-xs font-semibold transition-all active:scale-95">
-        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-xs font-bold">KS</span>
-        Kathy
-      </button>
+    <div class="mt-4 flex gap-2" role="group" aria-label="Persona">
+      <button type="button" (click)="tabPersonaSalud = 'carlos'" class="chip" [class.chip-on]="tabPersonaSalud === 'carlos'" [attr.aria-pressed]="tabPersonaSalud === 'carlos'">Carlos</button>
+      <button type="button" (click)="tabPersonaSalud = 'kathy'" class="chip" [class.chip-on]="tabPersonaSalud === 'kathy'" [attr.aria-pressed]="tabPersonaSalud === 'kathy'">Kathy</button>
     </div>
 
-    <!-- ── Carlos Salud ── -->
+    <div *ngIf="tabPersonaSalud === 'kathy'" class="empty mt-4">
+      <span aria-hidden="true" class="material-symbols-rounded">verified_user</span>
+      <p>Aún no están los datos del seguro de Kathy.</p>
+    </div>
+
     <ng-container *ngIf="tabPersonaSalud === 'carlos'">
-      <div class="px-4 pt-4 space-y-3">
-
-        <!-- Tarjeta resumen -->
-        <div class="rounded-2xl bg-gradient-to-br from-teal-700/40 to-slate-800 border border-teal-700/40 p-4">
-          <div class="flex items-center gap-3 mb-3">
-            <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-teal-700 text-white font-bold text-sm shrink-0">
-              CS
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-white font-bold text-base leading-tight">Carlos Seguel</p>
-              <p class="text-slate-400 text-xs mt-0.5">{{ saludCarlos.aseguradora }} · {{ saludCarlos.producto }}</p>
-            </div>
-            <span class="rounded-full bg-teal-500/15 px-2.5 py-1 text-xs font-semibold text-teal-300">Vigente</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-              <p class="text-xs text-slate-500 mb-0.5">Plan</p>
-              <p class="text-xs font-semibold text-white leading-snug">{{ saludCarlos.plan }}</p>
-            </div>
-            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-              <p class="text-xs text-slate-500 mb-0.5">Alternativa</p>
-              <p class="text-xs font-semibold text-white">{{ saludCarlos.alternativa }}</p>
-            </div>
-            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-              <p class="text-xs text-slate-500 mb-0.5">Monto máx.</p>
-              <p class="text-sm font-bold text-teal-300">{{ saludCarlos.montoMaximo }}</p>
-            </div>
-            <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-              <p class="text-xs text-slate-500 mb-0.5">Deducible</p>
-              <p class="text-sm font-bold text-amber-300">{{ saludCarlos.deducible }}</p>
-            </div>
-            <div class="col-span-2 rounded-xl bg-slate-700/50 px-3 py-2">
-              <p class="text-xs text-slate-500 mb-0.5">Cobertura hasta</p>
-              <p class="text-xs font-semibold text-white">{{ saludCarlos.cobertura }}</p>
-            </div>
-          </div>
+      <section class="hero mt-4">
+        <p class="hero-muted text-sm font-semibold">{{ saludCarlos.aseguradora }}, vigente</p>
+        <h1 class="mt-1 text-2xl font-extrabold tracking-tight">{{ saludCarlos.producto }}</h1>
+        <div class="mt-5 grid grid-cols-2 gap-4">
+          <p><span class="hero-muted text-sm">Cubre hasta</span><strong class="block text-lg">{{ saludCarlos.montoMaximo }}</strong></p>
+          <p><span class="hero-muted text-sm">Deducible</span><strong class="block text-lg">{{ saludCarlos.deducible }}</strong></p>
         </div>
+      </section>
 
-        <!-- Cuadro coberturas -->
-        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-symbols-rounded text-base text-teal-400">table_chart</span>
-            <p class="text-sm font-bold text-white">Cuadro de coberturas</p>
-          </div>
-          <p class="text-xs text-slate-400 mb-3">Porcentajes sobre la diferencia no cubierta por el sistema de salud previsional, según monto máximo y deducible contratado.</p>
+      <a [href]="'tel:' + tel(saludCarlos.contacto)" class="btn btn-secondary mt-4 w-full">
+        <span aria-hidden="true" class="material-symbols-rounded text-lg">call</span> Llamar a MetLife, {{ saludCarlos.contacto }}</a>
 
-          <!-- Encabezados tabla -->
-          <div class="grid grid-cols-3 gap-1 mb-1">
-            <div></div>
-            <div class="rounded-t-lg bg-teal-600/30 px-2 py-1.5 text-center">
-              <p class="text-xs font-bold text-teal-300">Con previsión</p>
-            </div>
-            <div class="rounded-t-lg bg-slate-700/60 px-2 py-1.5 text-center">
-              <p class="text-xs font-bold text-slate-300">Sin previsión</p>
-            </div>
-          </div>
-          <div *ngFor="let c of saludCarlos.coberturasResumen; let i = index"
-            class="grid grid-cols-3 gap-1 mb-1">
-            <div class="rounded-l-lg px-2 py-2 text-xs text-slate-300 leading-snug"
-              [ngClass]="i % 2 === 0 ? 'bg-slate-700/30' : 'bg-slate-800/60'">
-              {{ c.concepto }}
-            </div>
-            <div class="flex items-center justify-center px-2 py-2 text-xs font-bold text-teal-300"
-              [ngClass]="i % 2 === 0 ? 'bg-teal-600/10' : 'bg-teal-600/5'">
-              {{ c.conPrevision }}
-            </div>
-            <div class="rounded-r-lg flex items-center justify-center px-2 py-2 text-xs font-semibold text-slate-300"
-              [ngClass]="i % 2 === 0 ? 'bg-slate-700/30' : 'bg-slate-800/60'">
-              {{ c.sinPrevision }}
-            </div>
-          </div>
-        </div>
+      <dl class="card facts mt-4 px-4 py-1">
+        <div><dt>Plan</dt><dd>{{ saludCarlos.plan }}</dd></div>
+        <div><dt>Edad máxima</dt><dd>{{ saludCarlos.cobertura }}</dd></div>
+        <div><dt>Vigencia</dt><dd>{{ saludCarlos.vigencia }}</dd></div>
+        <div><dt>Web</dt><dd><a [href]="'https://' + saludCarlos.web" target="_blank" rel="noopener" class="text-brand-400 underline underline-offset-2">{{ saludCarlos.web }}</a></dd></div>
+      </dl>
 
-        <!-- Alternativas disponibles -->
-        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-symbols-rounded text-base text-amber-400">tune</span>
-            <p class="text-sm font-bold text-white">Alternativas disponibles</p>
+      <div class="mt-4 space-y-3">
+        <details class="fold" open>
+          <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">shield</span></span> Cuánto cubre
+            <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+          <div class="fold-body">
+            <p class="text-sm leading-relaxed text-slate-400">Porcentaje de lo que tu sistema de salud no cubre, una vez superado el deducible.</p>
+            <table class="mt-3 w-full text-sm">
+              <thead><tr class="border-b border-line text-left align-bottom text-slate-400">
+                <th class="py-2 font-semibold"><span class="sr-only">Concepto</span></th>
+                <th class="w-24 py-2 text-right font-semibold">Con previsión</th>
+                <th class="w-24 py-2 text-right font-semibold">Sin previsión</th></tr></thead>
+              <tbody class="divide-y divide-slate-700">
+                <tr *ngFor="let c of saludCarlos.coberturasResumen">
+                  <th scope="row" class="py-3 pr-2 text-left font-medium leading-snug">{{ c.concepto }}</th>
+                  <td class="py-3 text-right font-bold">{{ c.conPrevision }}</td>
+                  <td class="py-3 text-right text-slate-400">{{ c.sinPrevision }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div class="space-y-2">
-            <div *ngFor="let alt of [
-              {nombre: 'Alternativa 1', montoMax: 'UF 5.000', deducible: 'UF 50'},
-              {nombre: 'Alternativa 2', montoMax: 'UF 10.000', deducible: 'UF 100'},
-              {nombre: 'Alternativa 3', montoMax: 'UF 30.000', deducible: 'UF 100'}
-            ]"
-              class="flex items-center justify-between rounded-xl px-3 py-2.5"
-              [ngClass]="alt.nombre === saludCarlos.alternativa
-                ? 'bg-indigo-600/20 border border-indigo-500/40'
-                : 'bg-slate-700/40'">
-              <div class="flex items-center gap-2">
-                <span *ngIf="alt.nombre === saludCarlos.alternativa"
-                  class="material-symbols-rounded text-sm text-indigo-400">check_circle</span>
-                <span *ngIf="alt.nombre !== saludCarlos.alternativa"
-                  class="material-symbols-rounded text-sm text-slate-500">radio_button_unchecked</span>
-                <span class="text-xs font-semibold"
-                  [ngClass]="alt.nombre === saludCarlos.alternativa ? 'text-indigo-300' : 'text-slate-400'">
-                  {{ alt.nombre }}
-                </span>
-              </div>
-              <div class="flex gap-3 text-right">
-                <div>
-                  <p class="text-xs text-slate-500">Máx.</p>
-                  <p class="text-xs font-bold text-white">{{ alt.montoMax }}</p>
-                </div>
-                <div>
-                  <p class="text-xs text-slate-500">Deducible</p>
-                  <p class="text-xs font-bold text-amber-300">{{ alt.deducible }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </details>
 
-        <!-- Beneficios extra -->
-        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-symbols-rounded text-base text-emerald-400">star</span>
-            <p class="text-sm font-bold text-white">Beneficios adicionales</p>
-          </div>
-          <div class="space-y-2">
-            <div *ngFor="let b of saludCarlos.beneficiosExtra"
-              class="rounded-xl bg-slate-700/40 px-3 py-2.5">
-              <p class="text-xs font-bold text-emerald-300 mb-0.5">{{ b.titulo }}</p>
-              <p class="text-xs text-slate-400 leading-snug">{{ b.desc }}</p>
-            </div>
-          </div>
-        </div>
+        <details class="fold">
+          <summary><span class="icon-tile !bg-red-900/30 !text-red-300"><span aria-hidden="true" class="material-symbols-rounded">block</span></span> Qué no cubre
+            <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+          <ul class="fold-body divide-y divide-slate-700 text-sm">
+            <li *ngFor="let item of saludCarlos.noCobreItems" class="py-2.5">{{ item }}</li>
+          </ul>
+        </details>
 
-        <!-- Exclusiones -->
-        <div class="rounded-2xl bg-slate-800 border border-red-800/30 p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-symbols-rounded text-base text-red-400">block</span>
-            <p class="text-sm font-bold text-white">¿Qué NO cubre?</p>
+        <details class="fold">
+          <summary><span class="icon-tile !bg-amber-900/30 !text-amber-300"><span aria-hidden="true" class="material-symbols-rounded">schedule</span></span> Plazos importantes
+            <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+          <div class="fold-body space-y-3 text-sm leading-relaxed">
+            <p><strong class="block">Pedir un reembolso</strong><span class="text-slate-400">{{ saludCarlos.plazo }}</span></p>
+            <p><strong class="block">Si no puedes pagar la prima</strong><span class="text-slate-400">{{ saludCarlos.gracia }}</span></p>
           </div>
-          <div class="space-y-1.5">
-            <div *ngFor="let item of saludCarlos.noCobreItems"
-              class="flex items-start gap-2">
-              <span class="material-symbols-rounded text-xs text-red-400 mt-0.5 shrink-0">close</span>
-              <p class="text-xs text-slate-400 leading-snug">{{ item }}</p>
-            </div>
-          </div>
-        </div>
+        </details>
 
-        <!-- Plazos -->
-        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-symbols-rounded text-base text-sky-400">schedule</span>
-            <p class="text-sm font-bold text-white">Plazos importantes</p>
+        <details class="fold">
+          <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">redeem</span></span> Beneficios adicionales
+            <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+          <div class="fold-body space-y-3 text-sm leading-relaxed">
+            <p *ngFor="let b of saludCarlos.beneficiosExtra"><strong class="block">{{ b.titulo }}</strong><span class="text-slate-400">{{ b.desc }}</span></p>
           </div>
-          <div class="space-y-2">
-            <div class="rounded-xl bg-slate-700/40 px-3 py-2.5">
-              <p class="text-xs font-bold text-sky-300 mb-0.5">Presentar reembolso</p>
-              <p class="text-xs text-slate-400 leading-snug">{{ saludCarlos.plazo }}</p>
-            </div>
-            <div class="rounded-xl bg-slate-700/40 px-3 py-2.5">
-              <p class="text-xs font-bold text-amber-300 mb-0.5">Gracia por impago</p>
-              <p class="text-xs text-slate-400 leading-snug">{{ saludCarlos.gracia }}</p>
-            </div>
-          </div>
-        </div>
+        </details>
 
-        <!-- Contacto -->
-        <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="material-symbols-rounded text-base text-cyan-400">support_agent</span>
-            <p class="text-sm font-bold text-white">Contacto MetLife</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
-              <span class="material-symbols-rounded text-sm text-cyan-400">call</span>
-              <div>
-                <p class="text-xs text-slate-500">Teléfono</p>
-                <p class="text-xs font-bold text-white">{{ saludCarlos.contacto }}</p>
-              </div>
-            </div>
-            <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
-              <span class="material-symbols-rounded text-sm text-cyan-400">language</span>
-              <div>
-                <p class="text-xs text-slate-500">Web</p>
-                <p class="text-xs font-bold text-white">{{ saludCarlos.web }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <details class="fold">
+          <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">tune</span></span> Alternativas del plan
+            <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+          <ul class="fold-body divide-y divide-slate-700 text-sm">
+            <li *ngFor="let alt of alternativas" class="flex items-center justify-between gap-3 py-3">
+              <span class="font-semibold">{{ alt.nombre }} <span *ngIf="alt.nombre === saludCarlos.alternativa" class="badge ml-1 bg-brand-600 text-white">La tuya</span></span>
+              <span class="text-right"><strong class="block">{{ alt.montoMax }}</strong><span class="text-slate-400">Deducible {{ alt.deducible }}</span></span>
+            </li>
+          </ul>
+        </details>
       </div>
     </ng-container>
-
-    <!-- ── Kathy Salud (próximamente) ── -->
-    <ng-container *ngIf="tabPersonaSalud === 'kathy'">
-      <div class="px-4 pt-8 flex flex-col items-center gap-4">
-        <div class="flex h-16 w-16 items-center justify-center rounded-full bg-pink-500/15">
-          <span class="material-symbols-rounded text-4xl text-pink-400">schedule</span>
-        </div>
-        <p class="text-white font-bold text-base">Próximamente</p>
-        <p class="text-slate-400 text-sm text-center max-w-xs">
-          La sección de seguros de Kathy se completará cuando nos pases los datos del plan.
-        </p>
-      </div>
-    </ng-container>
-
   </ng-container>
 
-  <!-- ═══════════════════ TAB: AUTO ═══════════════════ -->
+  <!-- ══ VEHÍCULO ══ -->
   <ng-container *ngIf="tabActivo === 'auto'">
-    <div class="px-4 pt-4 space-y-3">
-
-      <!-- Tarjeta resumen vehículo -->
-      <div class="rounded-2xl bg-gradient-to-br from-blue-700/40 to-slate-800 border border-blue-700/40 p-4">
-        <div class="flex items-center gap-3 mb-3">
-          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-blue-700 text-white shrink-0">
-            <span class="material-symbols-rounded text-xl">directions_car</span>
-          </div>
-          <div class="flex-1 min-w-0">
-            <p class="text-white font-bold text-base leading-tight">{{ autoCarlos.vehiculo }}</p>
-            <p class="text-slate-400 text-xs mt-0.5">{{ autoCarlos.aseguradora }}</p>
-          </div>
-          <span class="rounded-full bg-blue-500/15 px-2.5 py-1 text-xs font-semibold text-blue-300">Vigente</span>
-        </div>
-
-        <!-- Promo banner -->
-        <div class="rounded-xl bg-amber-500/15 border border-amber-500/30 px-3 py-2 mb-3 flex items-center gap-2">
-          <span class="material-symbols-rounded text-sm text-amber-400">sell</span>
-          <p class="text-xs font-bold text-amber-300">{{ autoCarlos.promo }}</p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Patente</p>
-            <p class="text-sm font-bold text-white tracking-widest">{{ autoCarlos.patente }}</p>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Producto</p>
-            <p class="text-xs font-semibold text-white leading-snug">{{ autoCarlos.producto }}</p>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Prima total</p>
-            <p class="text-sm font-bold text-blue-300">{{ autoCarlos.primaBruta }}</p>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Cuotas</p>
-            <p class="text-xs font-semibold text-white">{{ autoCarlos.cuotas }}</p>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Vigencia</p>
-            <p class="text-xs font-semibold text-white leading-snug">{{ autoCarlos.vigencia }}</p>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Deducible</p>
-            <p class="text-xs font-bold text-teal-300">{{ autoCarlos.deducible }}</p>
-          </div>
-          <div class="col-span-2 rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Pago via</p>
-            <p class="text-xs font-semibold text-white">{{ autoCarlos.medioPago }}</p>
-          </div>
-        </div>
+    <section class="hero mt-4">
+      <p class="hero-muted text-sm font-semibold">{{ autoCarlos.producto }}, vigente</p>
+      <h1 class="mt-1 text-2xl font-extrabold tracking-tight">{{ autoCarlos.vehiculo }}</h1>
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <p><span class="hero-muted text-sm">Patente</span><strong class="block text-lg">{{ autoCarlos.patente }}</strong></p>
+        <p><span class="hero-muted text-sm">Deducible</span><strong class="block text-lg">{{ autoCarlos.deducible }}</strong></p>
       </div>
+    </section>
 
-      <!-- Coberturas incluidas -->
-      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="material-symbols-rounded text-base text-blue-400">shield</span>
-          <p class="text-sm font-bold text-white">Coberturas incluidas</p>
-        </div>
-        <div class="space-y-1.5">
-          <div *ngFor="let c of autoCarlos.coberturas"
-            class="rounded-xl bg-slate-700/40 px-3 py-2 flex items-center gap-2">
-            <span class="material-symbols-rounded text-sm text-teal-400 shrink-0">check_circle</span>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-semibold text-white leading-snug">{{ c.nombre }}</p>
-              <p *ngIf="c.detalle" class="text-xs text-slate-400">{{ c.detalle }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <a [href]="'tel:' + tel(autoCarlos.contactoCompania)" class="card flex flex-col gap-2 p-4 transition-colors hover:bg-fill">
+        <span aria-hidden="true" class="material-symbols-rounded text-2xl text-brand-400">call</span>
+        <span><span class="block text-sm text-slate-400">SURA</span><strong class="money">{{ autoCarlos.contactoCompania }}</strong></span></a>
+      <a [href]="'tel:' + tel(autoCarlos.contactoCorredor)" class="card flex flex-col gap-2 p-4 transition-colors hover:bg-fill">
+        <span aria-hidden="true" class="material-symbols-rounded text-2xl text-brand-400">support_agent</span>
+        <span><span class="block text-sm text-slate-400">Corredora Ripley</span><strong class="money">{{ autoCarlos.contactoCorredor }}</strong></span></a>
+    </div>
 
-      <!-- Asistencia al vehículo -->
-      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="material-symbols-rounded text-base text-orange-400">build</span>
-          <p class="text-sm font-bold text-white">Asistencia al vehículo</p>
-        </div>
-        <p class="text-xs text-slate-400 mb-3 leading-snug">Disponible en todo Chile (excepto islas, salvo Chiloé). A partir del domicilio registrado (km 0).</p>
-        <div class="space-y-1.5">
-          <div *ngFor="let a of autoCarlos.asistencias"
-            class="flex items-start gap-2">
-            <span class="material-symbols-rounded text-xs text-orange-400 mt-0.5 shrink-0">handyman</span>
-            <p class="text-xs text-slate-300 leading-snug">{{ a }}</p>
-          </div>
-        </div>
-      </div>
+    <dl class="card facts mt-4 px-4 py-1">
+      <div><dt>Vigencia</dt><dd>{{ autoCarlos.vigencia }}</dd></div>
+      <div><dt>Prima total</dt><dd>{{ autoCarlos.primaBruta }}</dd></div>
+      <div><dt>Cuotas</dt><dd>{{ autoCarlos.cuotas }}</dd></div>
+      <div><dt>Promoción</dt><dd>{{ autoCarlos.promo }}</dd></div>
+      <div><dt>Medio de pago</dt><dd>{{ autoCarlos.medioPago }}</dd></div>
+    </dl>
 
-      <!-- Cláusulas relevantes -->
-      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="material-symbols-rounded text-base text-violet-400">description</span>
-          <p class="text-sm font-bold text-white">Condiciones relevantes</p>
-        </div>
-        <div class="space-y-2">
-          <div *ngFor="let cl of autoCarlos.clausulas"
-            class="rounded-xl bg-slate-700/40 px-3 py-2.5">
-            <p class="text-xs font-bold text-violet-300 mb-0.5">{{ cl.titulo }}</p>
-            <p class="text-xs text-slate-400 leading-snug">{{ cl.desc }}</p>
-          </div>
-        </div>
-      </div>
+    <div class="mt-4 space-y-3">
+      <details class="fold" open>
+        <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">shield</span></span> Qué cubre
+          <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+        <ul class="fold-body divide-y divide-slate-700 text-sm">
+          <li *ngFor="let c of autoCarlos.coberturas" class="py-2.5">
+            <p class="font-semibold leading-snug">{{ c.nombre }}</p>
+            <p *ngIf="c.detalle" class="text-slate-400">{{ c.detalle }}</p>
+          </li>
+        </ul>
+      </details>
 
-      <!-- Datos del motor/chasis -->
-      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="material-symbols-rounded text-base text-slate-400">info</span>
-          <p class="text-sm font-bold text-white">Datos del vehículo</p>
+      <details class="fold">
+        <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">car_repair</span></span> Asistencia en ruta
+          <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+        <div class="fold-body text-sm">
+          <p class="leading-relaxed text-slate-400">En todo Chile, salvo islas (Chiloé sí está incluido). Se cuenta desde tu domicilio registrado.</p>
+          <ul class="mt-1 divide-y divide-slate-700">
+            <li *ngFor="let a of autoCarlos.asistencias" class="py-2.5">{{ a }}</li>
+          </ul>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">N° Motor</p>
-            <p class="text-xs font-semibold text-white font-mono">{{ autoCarlos.motor }}</p>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Propuesta</p>
-            <p class="text-xs font-semibold text-white">{{ autoCarlos.propuesta }}</p>
-          </div>
-          <div class="col-span-2 rounded-xl bg-slate-700/50 px-3 py-2">
-            <p class="text-xs text-slate-500 mb-0.5">Corredor</p>
-            <p class="text-xs font-semibold text-white">{{ autoCarlos.corredor }}</p>
-          </div>
-        </div>
-      </div>
+      </details>
 
-      <!-- Contacto -->
-      <div class="rounded-2xl bg-slate-800 border border-slate-700 p-4">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="material-symbols-rounded text-base text-cyan-400">support_agent</span>
-          <p class="text-sm font-bold text-white">Contacto</p>
+      <details class="fold">
+        <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">description</span></span> Condiciones relevantes
+          <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+        <div class="fold-body space-y-3 text-sm leading-relaxed">
+          <p *ngFor="let cl of autoCarlos.clausulas"><strong class="block">{{ cl.titulo }}</strong><span class="text-slate-400">{{ cl.desc }}</span></p>
         </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
-            <span class="material-symbols-rounded text-sm text-cyan-400">call</span>
-            <div>
-              <p class="text-xs text-slate-500">Corredor Ripley</p>
-              <p class="text-xs font-bold text-white">{{ autoCarlos.contactoCorredor }}</p>
-            </div>
-          </div>
-          <div class="rounded-xl bg-slate-700/50 px-3 py-2 flex items-center gap-2">
-            <span class="material-symbols-rounded text-sm text-cyan-400">business</span>
-            <div>
-              <p class="text-xs text-slate-500">SURA</p>
-              <p class="text-xs font-bold text-white">{{ autoCarlos.contactoCompania }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      </details>
 
+      <details class="fold">
+        <summary><span class="icon-tile"><span aria-hidden="true" class="material-symbols-rounded">directions_car</span></span> Datos de la póliza
+          <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+        <dl class="fold-body facts">
+          <div><dt>Aseguradora</dt><dd>{{ autoCarlos.aseguradora }}</dd></div>
+          <div><dt>Corredor</dt><dd>{{ autoCarlos.corredor }}</dd></div>
+          <div><dt>Propuesta</dt><dd>{{ autoCarlos.propuesta }}</dd></div>
+          <div><dt>N° de motor</dt><dd>{{ autoCarlos.motor }}</dd></div>
+        </dl>
+      </details>
     </div>
   </ng-container>
-
 </div>

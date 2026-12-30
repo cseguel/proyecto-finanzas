@@ -1,258 +1,104 @@
-<!-- eventos.component.html -->
-<div class="min-h-screen bg-slate-900 pb-28">
+<div class="page">
+  <!-- Agenda -->
+  <nav class="seg mb-5" aria-label="Agenda">
+    <a routerLink="/eventos" routerLinkActive="seg-on" class="seg-btn"><span aria-hidden="true" class="material-symbols-rounded text-lg">calendar_month</span> Eventos</a>
+    <a routerLink="/cumpleanos" routerLinkActive="seg-on" class="seg-btn"><span aria-hidden="true" class="material-symbols-rounded text-lg">cake</span> Cumpleaños</a>
+  </nav>
 
-  <!-- Encabezado -->
-  <div class="bg-slate-800 border-b border-slate-700 px-4 py-4 flex items-center justify-between">
-    <div>
-      <h2 class="text-lg font-bold text-white">Próximos eventos</h2>
-      <p class="text-xs text-slate-400 mt-0.5">Personales y compartidos con Katherine</p>
-    </div>
-    <!-- Botón activar/desactivar notificaciones -->
-    <button (click)="toggleNotificaciones()" [disabled]="cargandoNotif"
-      class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition"
-      [ngClass]="notificacionesActivas
-        ? 'bg-emerald-500 text-white shadow-sm hover:bg-emerald-600'
-        : 'bg-slate-700 text-slate-400 hover:bg-slate-600'"
-      [title]="notificacionesActivas ? 'Desactivar notificaciones' : 'Activar notificaciones'">
-      <!-- Campana activa (rellena) -->
-      <span *ngIf="notificacionesActivas" class="material-symbols-rounded ms-filled text-base">notifications</span>
-      <!-- Campana inactiva (con slash) -->
-      <span *ngIf="!notificacionesActivas" class="material-symbols-rounded text-base">notifications_off</span>
-      <span *ngIf="cargandoNotif">...</span>
-      <span *ngIf="!cargandoNotif">{{ notificacionesActivas ? 'Activas' : 'Desactivadas' }}</span>
-    </button>
-  </div>
-
-  <!-- Mensaje feedback notificaciones -->
-  <div *ngIf="mensajeNotif"
-    class="mx-4 mt-2 rounded-xl px-3 py-2 text-xs font-medium text-center transition"
-    [ngClass]="notificacionesActivas ? 'bg-emerald-900/30 text-emerald-400' : 'bg-amber-900/30 text-amber-400'">
-    {{ mensajeNotif }}
-  </div>
-
-  <!-- Lista próximos -->
-  <div class="px-4 pt-4 space-y-3">
-
-    <ng-container *ngIf="eventosFiltrados.length > 0; else sinEventos">
-      <div *ngFor="let evento of eventosFiltrados"
-        class="rounded-2xl bg-slate-800 border border-slate-700 border-l-4 p-4 shadow-sm"
-        [ngClass]="cardClass(evento)">
-
-        <div class="flex items-start justify-between gap-2">
-
-          <div class="flex-1 min-w-0">
-            <!-- Badges -->
-            <div class="flex items-center gap-2 flex-wrap mb-1.5">
-              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold"
-                [ngClass]="badge(evento).cls">
-                {{ badge(evento).text }}
-              </span>
-              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                [ngClass]="evento.tipo === 'Compartido'
-                  ? 'bg-violet-500/20 text-violet-300'
-                  : 'bg-slate-700 text-slate-300'">
-                <span *ngIf="evento.tipo === 'Compartido'" class="material-symbols-rounded text-xs mr-1">group</span>
-                <span *ngIf="evento.tipo === 'Personal'" class="material-symbols-rounded text-xs mr-1">person</span>
-                {{ evento.tipo }}
-              </span>
-            </div>
-
-            <!-- Título -->
-            <p class="text-sm font-bold text-white leading-snug">{{ evento.titulo }}</p>
-
-            <!-- Fecha -->
-            <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
-              <span class="material-symbols-rounded text-sm">calendar_today</span>
-              {{ formatFecha(evento.fechaInicio, evento.fechaFin) }}
-            </p>
-
-            <!-- Nota (si existe) -->
-            <p *ngIf="evento.nota" class="mt-2 text-xs text-slate-400 leading-relaxed italic border-l-2 border-slate-600 pl-2">
-              {{ evento.nota }}
-            </p>
-          </div>
-
-          <!-- Acciones -->
-          <div class="flex items-center gap-1 shrink-0">
-            <button (click)="openEditModal(evento)"
-              class="rounded-full p-1.5 text-slate-400 hover:bg-slate-700/70 hover:text-white transition">
-              <span class="material-symbols-rounded text-lg">edit</span>
-            </button>
-            <button (click)="confirmDelete(evento)"
-              class="rounded-full p-1.5 text-slate-400 hover:bg-red-900/30 hover:text-red-400 transition">
-              <span class="material-symbols-rounded text-lg">delete</span>
-            </button>
-          </div>
-
-        </div>
-      </div>
-    </ng-container>
-
-    <ng-template #sinEventos>
-      <div class="flex flex-col items-center justify-center py-16 text-center">
-        <span class="material-symbols-rounded text-5xl text-slate-600 mb-3">calendar_month</span>
-        <p class="text-sm font-semibold text-slate-400">No hay eventos próximos</p>
-        <p class="text-xs text-slate-400 mt-1">Toca el + para agregar uno</p>
-      </div>
-    </ng-template>
-
-  </div>
-
-  <!-- Eventos pasados (colapsable) -->
-  <div *ngIf="eventosVencidos.length > 0" class="px-4 mt-6">
-    <button (click)="showPasados = !showPasados"
-      class="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-slate-200 transition mb-3">
-      <span [class]="'material-symbols-rounded text-base transition-transform ' + (showPasados ? 'rotate-90' : '')">chevron_right</span>
-      Eventos pasados ({{ eventosVencidos.length }})
-    </button>
-
-    <div *ngIf="showPasados" class="space-y-3">
-      <div *ngFor="let evento of eventosVencidos"
-        class="rounded-2xl border border-slate-700 bg-slate-800/50 p-4 opacity-70">
-        <div class="flex items-start justify-between gap-2">
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 flex-wrap mb-1.5">
-              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold bg-slate-700 text-slate-400">
-                Pasado
-              </span>
-              <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                [ngClass]="evento.tipo === 'Compartido' ? 'bg-violet-500/20 text-violet-300' : 'bg-slate-700 text-slate-400'">
-                {{ evento.tipo }}
-              </span>
-            </div>
-            <p class="text-sm font-bold text-slate-300 leading-snug">{{ evento.titulo }}</p>
-            <p class="text-xs text-slate-400 mt-1 flex items-center gap-1">
-              <span class="material-symbols-rounded text-sm">calendar_today</span>
-              {{ formatFecha(evento.fechaInicio, evento.fechaFin) }}
-            </p>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button (click)="openEditModal(evento)"
-              class="rounded-full p-1.5 text-slate-400 hover:bg-slate-700 hover:text-white transition">
-              <span class="material-symbols-rounded text-lg">edit</span>
-            </button>
-            <button (click)="confirmDelete(evento)"
-              class="rounded-full p-1.5 text-slate-400 hover:bg-red-900/30 hover:text-red-400 transition">
-              <span class="material-symbols-rounded text-lg">delete</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAB -->
-  <button (click)="openAddModal()"
-    class="fixed bottom-24 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 transition-all active:scale-95">
-    <span class="material-symbols-rounded text-3xl text-white">add</span>
+  <!-- Notificaciones -->
+  <button type="button" (click)="toggleNotificaciones()" [disabled]="cargandoNotif" role="switch" [attr.aria-checked]="notificacionesActivas"
+    class="card mb-5 flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-left">
+    <span aria-hidden="true" class="material-symbols-rounded text-xl text-slate-400">{{ notificacionesActivas ? 'notifications_active' : 'notifications_off' }}</span>
+    <span class="min-w-0 flex-1">
+      <span class="block font-semibold">Avisarme de los eventos</span>
+      <span class="block text-sm text-slate-400" aria-live="polite">{{ cargandoNotif ? 'Configurando…' : (mensajeNotif || (notificacionesActivas ? 'Avisos activados en este dispositivo' : 'Avisos desactivados')) }}</span>
+    </span>
+    <span class="switch" [class.switch-on]="notificacionesActivas"></span>
   </button>
 
-  <!-- ── Modal Agregar / Editar ─────────────────────────────── -->
-  <div *ngIf="showModal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="showModal = false"></div>
-    <div class="relative w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-slate-800 p-6 shadow-2xl">
-
-      <h3 class="text-base font-bold text-white mb-5">
-        {{ editingId ? 'Editar evento' : 'Nuevo evento' }}
-      </h3>
-
-      <div class="space-y-4">
-
-        <!-- Título -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Descripción del evento</label>
-          <input type="text" [(ngModel)]="form.titulo"
-            placeholder="Ej: Visita amigos de Talca"
-            class="w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition" />
-        </div>
-
-        <!-- Fecha inicio -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Fecha de inicio</label>
-          <input type="date" [(ngModel)]="form.fechaInicio"
-            class="w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2.5 text-sm text-white outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition" />
-        </div>
-
-        <!-- Fecha fin (opcional) -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">
-            Fecha de término
-            <span class="text-slate-400 font-normal">(opcional, para varios días)</span>
-          </label>
-          <input type="date" [(ngModel)]="form.fechaFin"
-            class="w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2.5 text-sm text-white outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition" />
-        </div>
-
-        <!-- Nota (opcional) -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">
-            Nota
-            <span class="text-slate-400 font-normal">(opcional)</span>
-          </label>
-          <textarea [(ngModel)]="form.nota" rows="3"
-            placeholder="Ej: Vienen en auto, preparar asado..."
-            class="w-full rounded-xl border border-slate-600 bg-slate-700 px-3 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition resize-none"></textarea>
-        </div>
-
-        <!-- Tipo -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-2">Visibilidad</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" (click)="form.tipo = 'Compartido'"
-              class="rounded-xl border py-3 text-sm font-semibold transition flex flex-col items-center gap-1"
-              [ngClass]="form.tipo === 'Compartido'
-                ? 'bg-violet-600 border-violet-600 text-white'
-                : 'border-slate-700 text-slate-300 hover:border-violet-500 bg-slate-700/50'">
-              <span class="material-symbols-rounded text-xl">group</span>
-              Compartido
-            </button>
-            <button type="button" (click)="form.tipo = 'Personal'"
-              class="rounded-xl border py-3 text-sm font-semibold transition flex flex-col items-center gap-1"
-              [ngClass]="form.tipo === 'Personal'
-                ? 'bg-slate-600 border-slate-600 text-white'
-                : 'border-slate-700 text-slate-300 hover:border-slate-500 bg-slate-700/50'">
-              <span class="material-symbols-rounded text-xl">person</span>
-              Solo yo
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="mt-6 flex gap-3">
-        <button (click)="showModal = false"
-          class="flex-1 rounded-xl border border-slate-700 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-700 transition">
-          Cancelar
-        </button>
-        <button (click)="saveModal()"
-          [disabled]="!form.titulo.trim() || !form.fechaInicio"
-          class="flex-1 rounded-xl bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 transition disabled:opacity-40">
-          {{ editingId ? 'Guardar' : 'Agregar' }}
-        </button>
-      </div>
-
-    </div>
+  <div *ngIf="eventosFiltrados.length === 0" class="empty">
+    <span aria-hidden="true" class="material-symbols-rounded">calendar_month</span>
+    <p>No hay eventos próximos.</p>
+    <button type="button" (click)="openAddModal()" class="btn btn-primary">Agregar evento</button>
   </div>
 
-  <!-- ── Modal Eliminar ─────────────────────────────────────── -->
-  <div *ngIf="showDeleteModal" class="fixed inset-0 z-50 flex items-center justify-center">
-    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" (click)="cancelDelete()"></div>
-    <div class="relative w-full max-w-sm rounded-3xl bg-slate-800 p-6 shadow-2xl mx-4">
-      <h3 class="text-base font-bold text-white mb-2">Eliminar evento</h3>
-      <p class="text-sm text-slate-400 mb-6">
-        ¿Eliminar <span class="font-semibold text-slate-200">{{ deleteTarget?.titulo }}</span>?
-      </p>
-      <div class="flex gap-3">
-        <button (click)="cancelDelete()"
-          class="flex-1 rounded-xl border border-slate-700 py-2.5 text-sm font-semibold text-slate-300 hover:bg-slate-700 transition">
-          Cancelar
-        </button>
-        <button (click)="doDelete()"
-          class="flex-1 rounded-xl bg-red-500 py-2.5 text-sm font-semibold text-white hover:bg-red-600 transition">
-          Eliminar
-        </button>
+  <ul *ngIf="eventosFiltrados.length > 0" class="space-y-3">
+    <li *ngFor="let evento of eventosFiltrados" class="card flex items-start gap-3 p-3 sm:p-4">
+      <span class="date-tile" [ngClass]="diasRestantes(evento.fechaInicio) <= 0 ? '!bg-brand-600 text-white' : ''">
+        <span>{{ evento.fechaInicio | date:'d' }}</span><span [class.!text-white]="diasRestantes(evento.fechaInicio) <= 0">{{ evento.fechaInicio | date:'MMM' }}</span>
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="font-bold leading-snug">{{ evento.titulo }}</p>
+        <p class="mt-0.5 text-sm text-slate-400">{{ formatFecha(evento.fechaInicio, evento.fechaFin) }}</p>
+        <p *ngIf="evento.nota" class="mt-1.5 text-sm">{{ evento.nota }}</p>
+        <p class="mt-2 flex flex-wrap gap-1.5">
+          <span class="badge" [ngClass]="badge(evento).cls">{{ badge(evento).text }}</span>
+          <span class="badge bg-fill text-slate-300">{{ evento.tipo === 'Compartido' ? 'Los dos' : 'Solo yo' }}</span>
+        </p>
+      </div>
+      <div class="flex shrink-0 -mr-1">
+        <button type="button" (click)="openEditModal(evento)" class="icon-btn" [attr.aria-label]="'Editar ' + evento.titulo"><span aria-hidden="true" class="material-symbols-rounded">edit</span></button>
+        <button type="button" (click)="confirmDelete(evento)" class="icon-btn icon-btn-danger -ml-1" [attr.aria-label]="'Eliminar ' + evento.titulo"><span aria-hidden="true" class="material-symbols-rounded">delete</span></button>
+      </div>
+    </li>
+  </ul>
+
+  <details *ngIf="eventosVencidos.length > 0" class="fold mt-5">
+    <summary>Eventos pasados <span class="font-normal text-slate-400">{{ eventosVencidos.length }}</span>
+      <span aria-hidden="true" class="material-symbols-rounded fold-arrow">expand_more</span></summary>
+    <ul class="divide-y divide-slate-700 border-t border-line">
+      <li *ngFor="let evento of eventosVencidos" class="flex items-center gap-1 py-2 pl-4 pr-2">
+        <div class="min-w-0 flex-1">
+          <p class="font-semibold leading-snug">{{ evento.titulo }}</p>
+          <p class="text-sm text-slate-400">{{ formatFecha(evento.fechaInicio, evento.fechaFin) }}</p>
+        </div>
+        <button type="button" (click)="openEditModal(evento)" class="icon-btn" [attr.aria-label]="'Editar ' + evento.titulo"><span aria-hidden="true" class="material-symbols-rounded">edit</span></button>
+        <button type="button" (click)="confirmDelete(evento)" class="icon-btn icon-btn-danger -ml-1" [attr.aria-label]="'Eliminar ' + evento.titulo"><span aria-hidden="true" class="material-symbols-rounded">delete</span></button>
+      </li>
+    </ul>
+  </details>
+</div>
+
+<button type="button" (click)="openAddModal()" aria-label="Agregar evento" class="fab"><span aria-hidden="true" class="material-symbols-rounded">add</span></button>
+
+<div *ngIf="showModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="showModal = false"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="mb-4 flex items-center justify-between">
+      <h2 class="sheet-title">{{ editingId ? 'Editar evento' : 'Nuevo evento' }}</h2>
+      <button type="button" (click)="showModal = false" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
+    </div>
+    <div class="space-y-4">
+      <label class="block"><span class="label">Descripción</span>
+        <input type="text" [(ngModel)]="form.titulo" placeholder="Visita de amigos de Talca" class="field" /></label>
+      <label class="block"><span class="label">Fecha de inicio</span>
+        <input type="date" [(ngModel)]="form.fechaInicio" class="field" /></label>
+      <label class="block"><span class="label">Fecha de término (si dura varios días)</span>
+        <input type="date" [(ngModel)]="form.fechaFin" [min]="form.fechaInicio" class="field" /></label>
+      <label class="block"><span class="label">Nota (opcional)</span>
+        <textarea [(ngModel)]="form.nota" rows="2" placeholder="Vienen en auto, preparar asado…" class="field resize-none"></textarea></label>
+      <div>
+        <span class="label">Quién lo ve</span>
+        <div class="seg">
+          <button type="button" (click)="form.tipo = 'Compartido'" class="seg-btn" [class.seg-on]="form.tipo === 'Compartido'" [attr.aria-pressed]="form.tipo === 'Compartido'">
+            <span aria-hidden="true" class="material-symbols-rounded text-lg">group</span> Los dos</button>
+          <button type="button" (click)="form.tipo = 'Personal'" class="seg-btn" [class.seg-on]="form.tipo === 'Personal'" [attr.aria-pressed]="form.tipo === 'Personal'">
+            <span aria-hidden="true" class="material-symbols-rounded text-lg">person</span> Solo yo</button>
+        </div>
       </div>
     </div>
+    <button type="button" (click)="saveModal()" [disabled]="!form.titulo.trim() || !form.fechaInicio" class="btn btn-primary mt-6 w-full">Guardar</button>
   </div>
+</div>
 
+<div *ngIf="showDeleteModal" class="sheet-wrap">
+  <div class="sheet-scrim" (click)="cancelDelete()"></div>
+  <div class="sheet" role="alertdialog" aria-modal="true">
+    <h2 class="sheet-title">¿Eliminar evento?</h2>
+    <p class="mt-1 text-slate-400">Se eliminará <strong class="text-ink">{{ deleteTarget?.titulo }}</strong> de forma permanente.</p>
+    <div class="mt-6 flex gap-3">
+      <button type="button" (click)="cancelDelete()" class="btn btn-secondary flex-1">Cancelar</button>
+      <button type="button" (click)="doDelete()" class="btn btn-danger flex-1">Eliminar</button>
+    </div>
+  </div>
 </div>

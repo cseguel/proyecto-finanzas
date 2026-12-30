@@ -10,7 +10,7 @@ const KATHY_RATIO = 0.3421;
 })
 export class EntryComponent implements OnInit {
   people: string[] = [];
-  tipos = ['Gasto', 'Ingreso'];
+  readonly tipos = ['Gasto', 'Ingreso'] as const;
   esCompartido = false;
 
   nuevaEntrada: EntradaFinanciera = {
@@ -39,6 +39,10 @@ export class EntryComponent implements OnInit {
   get montoCarlos(): number {
     const base = this.nuevaEntrada.montoMensual ?? this.nuevaEntrada.monto ?? 0;
     return base - this.montoKathy;
+  }
+
+  setTipo(tipo: 'Gasto' | 'Ingreso'): void {
+    this.nuevaEntrada.tipo = tipo;
   }
 
   async addEntry(): Promise<void> {

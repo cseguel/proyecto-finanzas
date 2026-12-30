@@ -5,9 +5,6 @@ import jsPDF from 'jspdf';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
-// Colores para el gráfico de torta
-const COLORES = ['#6366f1','#f43f5e','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316','#84cc16'];
-
 // Mapa de categorías por descripción
 const CATEGORIAS: Record<string, string> = {
   'Arriendo Depto Stgo': 'Arriendo',
@@ -47,16 +44,11 @@ const CATEGORIAS: Record<string, string> = {
   'Ahorro Mercado Pago': 'Ahorro',
 };
 
-export interface SliceTorta {
+export interface GastoCategoria {
   categoria: string;
   monto: number;
-  porcentaje: number;
-  color: string;
-  // SVG arc path
-  d: string;
-  // Para la leyenda: offset del stroke
-  offset: number;
-  dash: number;
+  porcentaje: number; // del total de gastos
+  ancho: number;      // 0-100 relativo a la categoría mayor
 }
 
 export interface PresupuestoItem {
@@ -64,7 +56,6 @@ export interface PresupuestoItem {
   limite: number;
   gasto: number;
   porcentaje: number;
-  color: string;
 }
 
 export interface MesHistorial {
@@ -92,6 +83,7 @@ export class TotalesComponent implements OnInit, OnDestroy {
   cargando = true;
   mesLabel = '';
   historial: MesHistorial[] = [];
+  indiceMes = 5; // mes destacado en el gráfico
   cargandoHistorial = true;
   private sub: Subscription = new Subscription();
 
@@ -121,14 +113,6 @@ export class TotalesComponent implements OnInit, OnDestroy {
 
   get activeProfile(): string {
     return this.finanzasService.getActiveProfile();
-  }
-
-  get foto(): string {
-    return this.activeProfile === 'Carlos Seguel' ? 'assets/carlos.jpg' : 'assets/kathy.jpg';
-  }
-
-  get objectPos(): string {
-    return this.activeProfile === 'Carlos Seguel' ? 'object-center' : 'object-top';
   }
 
   navegarMes(delta: number): void {
@@ -184,12 +168,12 @@ export class TotalesComponent implements OnInit, OnDestroy {
     return this.misGastosPuros().length + this.misCompartidos().length;
   }
 
-  // --- Gráfico de torta por categoría ---
+  // --- Gastos por categoría ---
   private getCategoriaGasto(descripcion: string): string {
     return CATEGORIAS[descripcion] ?? 'Otros';
   }
 
-  get slicesTorta(): SliceTorta[] {
+  get gastosPorCategoria(): GastoCategoria[] {
     const todosGastos = [
       ...this.misGastosPuros(),
       ...this.misCompartidos(),
@@ -210,24 +194,13 @@ export class TotalesComponent implements OnInit, OnDestroy {
     // Ordenar de mayor a menor
     const sorted = Array.from(agrupado.entries()).sort((a, b) => b[1] - a[1]);
 
-    // Construir arcos SVG (donut con r=15.9, circunferencia=100 aprox usando stroke-dasharray)
-    const circunferencia = 100;
-    let acumulado = 0;
-    return sorted.map(([cat, monto], i) => {
-      const porcentaje = monto / total;
-      const dash = porcentaje * circunferencia;
-      const offset = circunferencia - acumulado * circunferencia;
-      acumulado += porcentaje;
-      return {
-        categoria: cat,
-        monto,
-        porcentaje: Math.round(porcentaje * 100),
-        color: COLORES[i % COLORES.length],
-        d: '',
-        offset,
-        dash,
-      };
-    });
+    const mayor = sorted[0][1];
+    return sorted.map(([categoria, monto]) => ({
+      categoria,
+      monto,
+      porcentaje: Math.round((monto / total) * 100),
+      ancho: (monto / mayor) * 100,
+    }));
   }
 
   // --- Historial de los últimos 6 meses ---
@@ -298,15 +271,32 @@ export class TotalesComponent implements OnInit, OnDestroy {
   }
 
   get presupuestoItems(): PresupuestoItem[] {
-    const categorias = [...new Set(this.slicesTorta.map(s => s.categoria))];
+    const categorias = [...new Set(this.gastosPorCategoria.map(s => s.categoria))];
     const allCats = ['Arriendo','Deudas','Servicios','Transporte','Hogar','Seguros','Familia','Varios','Educación','Salud','Ahorro','Otros'];
     const cats = [...new Set([...categorias, ...allCats.filter(c => this.presupuestoLimites[c])])];
-    return cats.map((cat, i) => {
-      const gasto = this.slicesTorta.find(s => s.categoria === cat)?.monto ?? 0;
+    return cats.map(cat => {
+      const gasto = this.gastosPorCategoria.find(s => s.categoria === cat)?.monto ?? 0;
       const limite = this.presupuestoLimites[cat] ?? 0;
       const porcentaje = limite > 0 ? Math.min(100, Math.round((gasto / limite) * 100)) : 0;
-      return { categoria: cat, limite, gasto, porcentaje, color: COLORES[i % COLORES.length] };
+      return { categoria: cat, limite, gasto, porcentaje };
     });
+  }
+
+  /** Los getters crean objetos nuevos en cada ciclo; sin esto se recrean las filas y se pierde el foco al editar. */
+  porCategoria(_: number, item: { categoria: string }): string {
+    return item.categoria;
+  }
+
+  get hayLimites(): boolean {
+    return this.presupuestoItems.some(i => i.limite > 0);
+  }
+
+  diferencia(item: PresupuestoItem): number {
+    return Math.abs(item.limite - item.gasto);
+  }
+
+  get mesElegido(): MesHistorial | undefined {
+    return this.historial[this.indiceMes];
   }
 
   // ─── Exportar PDF ─────────────────────────────────────
@@ -315,76 +305,65 @@ export class TotalesComponent implements OnInit, OnDestroy {
     const perfil = this.activeProfile;
     const mesLabel = this.mesLabel;
 
-    // Fondo oscuro
-    doc.setFillColor(7, 9, 26);
-    doc.rect(0, 0, 210, 297, 'F');
+    const clp = (n: number) => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('es-CL');
+    const tinta = () => doc.setTextColor(28, 20, 35);
+    const gris = () => doc.setTextColor(108, 101, 121);
 
-    // Header
+    // Encabezado ciruela con los dos círculos de la marca
+    doc.setFillColor(59, 22, 80);
+    doc.rect(0, 0, 210, 58, 'F');
+    doc.setFillColor(74, 144, 236);
+    doc.circle(177, 14, 5, 'F');
+    doc.setFillColor(240, 106, 160);
+    doc.circle(184, 14, 5, 'F');
+
+    doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(22);
-    doc.setTextColor(241, 245, 249);
-    doc.text('NuestrApp', 20, 24);
-
     doc.setFontSize(12);
+    doc.text('NuestrApp', 20, 16);
+    doc.setFontSize(26);
+    doc.text(clp(this.balance), 20, 38);
     doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100, 116, 139);
-    doc.text(`Resumen financiero — ${mesLabel}`, 20, 32);
-    doc.text(`Perfil: ${perfil}`, 20, 38);
-
-    // Línea separadora
-    doc.setDrawColor(30, 32, 53);
-    doc.line(20, 42, 190, 42);
-
-    // Resumen balance
-    const y0 = 52;
-    doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
-    doc.setTextColor(148, 163, 184);
-    doc.text('RESUMEN DEL MES', 20, y0);
+    doc.setTextColor(216, 196, 228);
+    doc.text(`Balance de ${mesLabel.toLowerCase()}, ${perfil}`, 20, 47);
 
-    const rows = [
-      { label: 'Ingresos', value: this.totalIngresos, color: [16, 185, 129] },
-      { label: 'Gastos', value: this.totalGastos, color: [244, 63, 94] },
-      { label: 'Balance', value: this.balance, color: this.balance >= 0 ? [99, 102, 241] : [244, 63, 94] },
-      { label: 'Pagado', value: this.gastosPagados, color: [16, 185, 129] },
-      { label: 'Pendiente', value: this.gastosPendientes, color: [245, 158, 11] },
-    ];
-
-    rows.forEach((r, i) => {
-      const y = y0 + 12 + i * 10;
+    const titulo = (texto: string, y: number) => {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(13);
+      tinta();
+      doc.text(texto, 20, y);
+    };
+    const fila = (label: string, valor: string, y: number) => {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(11);
-      doc.setTextColor(203, 213, 225);
-      doc.text(r.label, 20, y);
+      gris();
+      doc.text(label, 20, y);
       doc.setFont('helvetica', 'bold');
-      doc.setTextColor(r.color[0], r.color[1], r.color[2]);
-      const formatted = '$' + Math.abs(r.value).toLocaleString('es-CL');
-      doc.text((r.value < 0 ? '-' : '') + formatted, 190, y, { align: 'right' });
-    });
+      tinta();
+      doc.text(valor, 190, y, { align: 'right' });
+      doc.setDrawColor(229, 225, 234);
+      doc.line(20, y + 3.5, 190, y + 3.5);
+    };
 
-    // Tabla de gastos por categoría
-    const y1 = y0 + 12 + rows.length * 10 + 12;
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11);
-    doc.setTextColor(148, 163, 184);
-    doc.text('GASTOS POR CATEGORÍA', 20, y1);
+    titulo('Resumen del mes', 74);
+    const rows: [string, number][] = [
+      ['Ingresos recibidos', this.totalIngresos],
+      ['Gastos totales', this.totalGastos],
+      ['Pagado', this.gastosPagados],
+      ['Pendiente', this.gastosPendientes],
+    ];
+    rows.forEach(([label, valor], i) => fila(label, clp(valor), 85 + i * 10));
 
-    this.slicesTorta.slice(0, 12).forEach((s, i) => {
-      const y = y1 + 10 + i * 9;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      doc.setTextColor(203, 213, 225);
-      doc.text(`${s.porcentaje}%  ${s.categoria}`, 20, y);
-      doc.setFont('helvetica', 'bold');
-      doc.setTextColor(241, 245, 249);
-      doc.text('$' + s.monto.toLocaleString('es-CL'), 190, y, { align: 'right' });
-    });
+    titulo('Gastos por categoría', 138);
+    this.gastosPorCategoria.slice(0, 12).forEach((s, i) =>
+      fila(`${s.categoria} (${s.porcentaje}%)`, clp(s.monto), 149 + i * 10));
 
-    // Footer
+    // Pie
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9);
-    doc.setTextColor(71, 85, 105);
-    doc.text(`Generado el ${new Date().toLocaleDateString('es-CL')} — NuestrApp`, 20, 287);
+    gris();
+    doc.text(`Generado el ${new Date().toLocaleDateString('es-CL')}`, 20, 287);
 
     doc.save(`NuestrApp-${mesLabel.replace(' ', '-')}-${perfil.split(' ')[0]}.pdf`);
   }

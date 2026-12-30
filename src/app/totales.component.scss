@@ -1,0 +1,26 @@
+.bar-in { background: rgb(var(--chart-in)); }
+.bar-out { background: rgb(var(--chart-out)); }
+.key { width: 10px; height: 10px; border-radius: 3px; }
+
+.chart { display: flex; gap: 4px; margin-top: 16px; }
+.chart-col {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  transition: background-color 150ms;
+}
+.chart-on { background: rgb(var(--n-700)); .chart-label { color: rgb(var(--ink)); } }
+.chart-bars {
+  display: flex;
+  height: 148px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  border-bottom: 1px solid rgb(var(--n-600));
+  > span { width: 100%; max-width: 18px; min-height: 2px; border-radius: 4px 4px 0 0; transition: height 400ms var(--ease-out); }
+}
+.chart-label { font-size: 0.8125rem; font-weight: 600; color: rgb(var(--n-500)); }
