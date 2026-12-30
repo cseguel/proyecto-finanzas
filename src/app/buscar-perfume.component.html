@@ -1,42 +1,35 @@
 <div class="page">
   <app-perfumes-tabs></app-perfumes-tabs>
   <label class="relative block">
-    <span class="label">Nombre, marca o código</span>
-    <input type="text" [(ngModel)]="texto" (ngModelChange)="elegido = null" placeholder="Sauvage, Dior o H18" autocomplete="off" class="field !pr-11" />
-    <button *ngIf="texto" type="button" (click)="limpiar()" class="icon-btn absolute bottom-[3px] right-1" aria-label="Borrar búsqueda"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
+    <span class="label">Código o nombre</span>
+    <input type="text" [ngModel]="texto" (ngModelChange)="buscar($event)" placeholder="H18 o Sauvage" autocomplete="off" class="field !pr-11" />
+    <button *ngIf="texto" type="button" (click)="buscar('')" class="icon-btn absolute bottom-[3px] right-1" aria-label="Borrar búsqueda"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
   </label>
+  <p class="mt-2 text-sm text-slate-400">Nombres y precios de parfums.cl. Toca uno para abrirlo en la página.</p>
 
-  <section *ngIf="detalle as r" class="card mt-5 p-5" aria-live="polite">
-    <p class="flex flex-wrap gap-1.5">
-      <span class="badge bg-fill text-ink">{{ r.codigo }}</span>
-      <span class="badge" [ngClass]="generoColor(r)">{{ r.genero }}</span>
-      <span *ngIf="r.nuevo" class="badge bg-brand-600 text-white">Nuevo</span>
-    </p>
-    <h1 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight">{{ r.nombre }}</h1>
-    <dl class="facts mt-3 border-t border-line">
-      <div><dt>Marca</dt><dd>{{ r.marca }}</dd></div>
-      <div><dt>Año</dt><dd>{{ r.anio }}</dd></div>
-      <div><dt>Familia olfativa</dt><dd>{{ r.familia }}</dd></div>
-      <div><dt>En tu colección</dt><dd>
-        <ng-container *ngIf="coleccion$ | async as lista; else consultando">
-          <span *ngFor="let c of enColeccion(lista, r)" class="block" [ngClass]="c.estado === 'Tengo' ? 'text-green-400' : 'text-red-400'">{{ c.estado === 'Tengo' ? 'Tienes' : 'Agotado' }}<ng-container *ngIf="c.cantidad"> {{ c.cantidad }}</ng-container><ng-container *ngIf="c.ml">, {{ c.ml }} ml</ng-container></span>
-          <ng-container *ngIf="enColeccion(lista, r).length === 0">No está registrado</ng-container>
-        </ng-container>
-        <ng-template #consultando>Consultando…</ng-template>
-      </dd></div>
-    </dl>
-    <button *ngIf="elegido" type="button" (click)="elegido = null" class="btn btn-secondary mt-4 w-full">Volver a los resultados</button>
-  </section>
+  <div *ngIf="estado === 'error'" class="empty mt-5" role="alert">
+    <p>No se pudo cargar el catálogo. Revisa tu conexión.</p>
+    <button type="button" (click)="cargar()" class="btn btn-secondary">Intentar de nuevo</button>
+  </div>
+  <div *ngIf="estado === 'cargando' && texto" class="skeleton mt-5 h-40"></div>
 
-  <ul *ngIf="!detalle && resultados.length > 1" class="card mt-5 divide-y divide-slate-700">
-    <li *ngFor="let r of resultados; trackBy: porCodigo">
-      <button type="button" (click)="elegido = r" class="flex min-h-[56px] w-full items-center gap-3 px-4 py-2 text-left">
-        <span class="badge bg-fill text-ink">{{ r.codigo }}</span>
-        <span class="min-w-0 flex-1"><span class="block font-semibold leading-snug">{{ r.nombre }}</span><span class="block text-sm text-slate-400">{{ r.marca }}, {{ r.genero | lowercase }}</span></span>
-        <span aria-hidden="true" class="material-symbols-rounded text-xl text-slate-400">chevron_right</span>
-      </button>
+  <ul class="mt-5 space-y-3" aria-live="polite">
+    <li *ngFor="let g of grupos; trackBy: porCodigo" class="card px-4 py-1">
+      <ul class="divide-y divide-slate-700">
+        <li *ngFor="let p of g.productos; trackBy: porLink">
+          <a [href]="p.link" target="_blank" rel="noopener" class="flex min-h-[48px] items-center justify-between gap-3 py-2">
+            <span class="min-w-0 font-semibold leading-snug">{{ p.nombre }}</span>
+            <strong class="money">{{ p.precio }}</strong>
+          </a>
+        </li>
+      </ul>
+      <ng-container *ngIf="coleccion$ | async as lista">
+        <p *ngFor="let c of enColeccion(lista, g)" class="border-t border-line py-3 text-sm font-semibold" [ngClass]="c.estado === 'Tengo' ? 'text-green-400' : 'text-red-400'">
+          En tu colección: {{ c.estado === 'Tengo' ? 'tienes' : 'agotado' }}<ng-container *ngIf="c.cantidad"> {{ c.cantidad }}</ng-container><ng-container *ngIf="c.ml">, {{ c.ml }} ml</ng-container></p>
+      </ng-container>
     </li>
   </ul>
 
-  <p *ngIf="texto.trim().length >= 2 && resultados.length === 0" class="empty mt-5" role="status">No encontramos ese perfume. Prueba con otra palabra o con el código.</p>
+  <p *ngIf="total > grupos.length" class="mt-4 text-center text-sm text-slate-400">Hay {{ total }} resultados y se muestran {{ grupos.length }}. Escribe algo más para acotar.</p>
+  <p *ngIf="estado === 'listo' && texto.trim().length >= 2 && total === 0" class="empty mt-5" role="status">No está en el catálogo de parfums.cl. Prueba con otra palabra o con el código.</p>
 </div>

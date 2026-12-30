@@ -99,16 +99,16 @@
           <div *ngFor="let item of formItems; let i = index" class="rounded-2xl border border-line p-3">
             <div class="flex gap-1">
               <div class="relative min-w-0 flex-1">
-                <input type="text" [(ngModel)]="item.perfume" (focus)="onFocusPerfume(i)" (blur)="onBlurPerfume()" (ngModelChange)="sugerenciasIdx = i"
+                <input type="text" [(ngModel)]="item.perfume" (focus)="buscarSugerencias(i)" (blur)="onBlurPerfume()" (ngModelChange)="buscarSugerencias(i)"
                   placeholder="Código o nombre" [attr.aria-label]="'Perfume ' + (i + 1)" autocomplete="off" class="field" />
-                <div *ngIf="sugerenciasIdx === i && getSugerencias(item.perfume).length > 0"
+                <div *ngIf="sugerenciasIdx === i && sugerencias.length > 0"
                   class="absolute left-0 right-0 top-full z-50 mt-1 max-h-60 overflow-y-auto rounded-xl border border-slate-600 bg-surface shadow-soft">
                   <button type="button" (mousedown)="$event.preventDefault(); mostrarPreciosSugerencias = !mostrarPreciosSugerencias"
                     class="flex min-h-[40px] w-full items-center justify-between border-b border-line px-3 text-sm font-semibold text-slate-400">
                     {{ mostrarPreciosSugerencias ? 'Ocultar precios' : 'Mostrar precios' }}
                     <span aria-hidden="true" class="material-symbols-rounded text-lg">{{ mostrarPreciosSugerencias ? 'visibility_off' : 'visibility' }}</span>
                   </button>
-                  <button *ngFor="let s of getSugerencias(item.perfume)" type="button" (mousedown)="seleccionarProducto(i, s)"
+                  <button *ngFor="let s of sugerencias" type="button" (mousedown)="seleccionarProducto(i, s)"
                     class="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-fill">
                     <span class="min-w-0 font-medium">{{ s.nombre }}</span>
                     <strong *ngIf="mostrarPreciosSugerencias" class="money">{{ s.precio }}</strong>

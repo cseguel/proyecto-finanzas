@@ -6,6 +6,10 @@ El número se cambia en `package.json` con cada publicación que trae cambios
 - El segundo número sube con cada función nueva; el tercero, con cada corrección.
 - La actualización diaria de precios no cambia el número.
 
+## 3.7.1
+- Buscar perfume muestra los códigos, nombres y precios de parfums.cl, que se actualizan a diario.
+- Al crear un pedido se puede buscar el código con o sin guion y se reconoce el tamaño en más productos.
+
 ## 3.7.0
 - Perfumes: la ganancia descuenta el costo de todo lo que falta cobrar.
 - Cada pedido avanza por etapas (por comprar, comprado, entregado) y el pago va aparte.

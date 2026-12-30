@@ -1,17 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { CatalogoService } from './catalogo.service';
+import { IndiceCatalogo, ProductoCatalogo, buscarEnCatalogo, medidaDe } from './catalogo.util';
 import { PedidosService } from './pedidos.service';
 import {
   ETAPAS, Etapa, ItemPedido, PedidoPerfume, componerEstado, estaPagado, etapaDe, fechaLocal, itemsDe, siguienteEtapa, ventaDe,
 } from './pedidos.util';
 
 type Filtro = 'todos' | 'comprar' | 'entregar' | 'cobrar' | 'listos';
-
-interface CatalogoItem {
-  nombre: string;
-  precio: string;
-  categoria: string;
-}
 
 const OPCIONES_ML = [
   { ml: 100, precio: 15000 },
@@ -53,38 +48,33 @@ export class PedidosPerfumesComponent implements OnInit {
   filtro: Filtro = 'todos';
 
   // Catálogo de precios
-  catalogo: CatalogoItem[] = [];
+  private indice: IndiceCatalogo = [];
+  sugerencias: ProductoCatalogo[] = [];
   sugerenciasIdx: number | null = null;
 
-  constructor(private pedidos: PedidosService, private http: HttpClient) {}
+  constructor(private pedidos: PedidosService, private catalogo: CatalogoService) {}
 
   ngOnInit(): void {
     // Cargar catálogo de precios
-    this.http.get<CatalogoItem[]>('/assets/precios-parfums.json').subscribe({
-      next: data => this.catalogo = data,
-      error: () => this.catalogo = [],
+    this.catalogo.cargar().subscribe({
+      next: indice => this.indice = indice,
+      error: () => this.indice = [],
     });
   }
 
-  getSugerencias(termino: string): CatalogoItem[] {
-    if (!termino || termino.trim().length < 2) return [];
-    const q = termino.toLowerCase();
-    return this.catalogo.filter(p => p.nombre.toLowerCase().includes(q)).slice(0, 8);
+  buscarSugerencias(idx: number): void {
+    this.sugerenciasIdx = idx;
+    this.sugerencias = buscarEnCatalogo(this.indice, this.formItems[idx].perfume).flatMap(g => g.productos).slice(0, 12);
   }
 
-  seleccionarProducto(idx: number, prod: CatalogoItem): void {
+  seleccionarProducto(idx: number, prod: ProductoCatalogo): void {
     this.formItems[idx].perfume = prod.nombre;
     this.formItems[idx].precioCompra = this.parsePrecio(prod.precio);
 
-    // Detectar ml en el nombre (ej: "100ML", "100 ML", "50ml")
-    const match = prod.nombre.match(/(\d+)\s*ml/i);
-    if (match) {
-      const ml = parseInt(match[1], 10);
-      const opcion = this.opcionesMl.find(o => o.ml === ml);
-      if (opcion) {
-        this.formItems[idx].ml = opcion.ml;
-        this.formItems[idx].precio = opcion.precio;
-      }
+    const opcion = this.opcionesMl.find(o => o.ml === medidaDe(prod.nombre));
+    if (opcion) {
+      this.formItems[idx].ml = opcion.ml;
+      this.formItems[idx].precio = opcion.precio;
     }
 
     this.sugerenciasIdx = null;
@@ -93,10 +83,6 @@ export class PedidosPerfumesComponent implements OnInit {
   private parsePrecio(s: string): number {
     // Convierte "$15.900" → 15900
     return parseInt(s.replace(/\$|\./g, '').trim(), 10) || 0;
-  }
-
-  onFocusPerfume(idx: number): void {
-    this.sugerenciasIdx = idx;
   }
 
   onBlurPerfume(): void {
