@@ -23,6 +23,7 @@ export const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'eventos',    label: 'Agenda',         icon: 'calendar_month',    route: '/eventos',    activeRoutes: ['/eventos', '/cumpleanos'] },
   { id: 'salud',      label: 'Salud',          icon: 'health_and_safety', route: '/salud',      activeRoutes: ['/salud'] },
   { id: 'seguros',    label: 'Seguros',        icon: 'verified_user',     route: '/seguros',    activeRoutes: ['/seguros'] },
+  { id: 'supermercado', label: 'Súper',        icon: 'shopping_basket',   route: '/supermercado', activeRoutes: ['/supermercado'] },
   { id: 'cumpleanos', label: 'Cumplea\u00f1os', icon: 'cake',             route: '/cumpleanos', activeRoutes: ['/cumpleanos'] },
   { id: 'totales',    label: 'Resumen',        icon: 'bar_chart',         route: '/totales',    activeRoutes: ['/totales'] },
   { id: 'cobranzas',  label: 'Cobros',         icon: 'paid',              route: '/cobranzas',  activeRoutes: ['/cobranzas'] },
@@ -53,6 +54,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     { label: 'Cumpleaños', icon: 'cake',           route: '/cumpleanos' },
   ] },
   { title: 'Hogar', items: [
+    { label: 'Supermercado', icon: 'shopping_basket',  route: '/supermercado' },
     { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
     { label: 'Seguros',     icon: 'verified_user',     route: '/seguros' },
   ] },
@@ -109,6 +111,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (url.startsWith('/ingresar')) return 'Nuevo registro';
     if (url.startsWith('/cumpleanos')) return 'Cumpleaños';
     if (url.startsWith('/salud')) return 'Salud';
+    if (url.startsWith('/supermercado')) return 'Supermercado';
     if (url.startsWith('/seguros')) return 'Seguros';
     if (url.startsWith('/finanzas')) return 'Mis finanzas';
     if (url.startsWith('/plantilla')) return 'Plantilla';

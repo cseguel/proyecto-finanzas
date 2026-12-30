@@ -47,6 +47,13 @@
       </span>
       <span *ngIf="pendientes > 0" class="money font-extrabold">{{ monto(montoPendiente) }}</span>
     </a>
+    <a *ngIf="faltanSuper > 0" routerLink="/supermercado" class="row">
+      <span class="row-icon bg-green-900/30 text-green-300"><span aria-hidden="true" class="material-symbols-rounded">shopping_basket</span></span>
+      <span class="min-w-0 flex-1">
+        <span class="block font-bold">Supermercado</span>
+        <span class="block text-sm text-slate-400">{{ faltanSuper === 1 ? 'Falta 1 cosa por comprar' : 'Faltan ' + faltanSuper + ' cosas por comprar' }}</span>
+      </span>
+    </a>
     <a routerLink="/eventos" class="row">
       <ng-container *ngIf="proximoEvento; else sinEvento">
         <span class="row-date">

@@ -12,6 +12,7 @@ import { PerfumesTotalesComponent } from './perfumes-totales.component';
 import { CumpleanosComponent } from './cumpleanos.component';
 import { HomeComponent } from './home.component';
 import { SaludComponent } from './salud.component';
+import { SupermercadoComponent } from './supermercado.component';
 import { SegurosComponent } from './seguros.component';
 import { PlantillaComponent } from './plantilla.component';
 
@@ -31,6 +32,7 @@ const routes: Routes = [
   { path: 'cumpleanos', component: CumpleanosComponent },
   { path: 'salud', component: SaludComponent },
   { path: 'seguros', component: SegurosComponent },
+  { path: 'supermercado', component: SupermercadoComponent },
   { path: 'plantilla', component: PlantillaComponent },
   { path: '**', redirectTo: 'finanzas' },
 ];

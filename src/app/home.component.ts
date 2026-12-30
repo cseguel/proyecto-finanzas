@@ -4,6 +4,7 @@ import { FinanzasService, EntradaFinanciera, calcularTotalIngresos, calcularGast
 import { Firestore, collection, collectionData } from '@angular/fire/firestore';
 import { Subscription } from 'rxjs';
 import { Evento } from './eventos.component';
+import { ItemSuper } from './supermercado.component';
 
 const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
@@ -33,6 +34,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     { label: 'Finanzas',    icon: 'credit_card',       route: '/finanzas' },
     { label: 'Resumen',     icon: 'bar_chart',         route: '/totales' },
     { label: 'Cobros',      icon: 'paid',              route: '/cobranzas' },
+    { label: 'Súper',       icon: 'shopping_basket',   route: '/supermercado' },
     { label: 'Eventos',     icon: 'calendar_month',    route: '/eventos' },
     { label: 'Cumpleaños',  icon: 'cake',              route: '/cumpleanos' },
     { label: 'Salud',       icon: 'health_and_safety', route: '/salud' },
@@ -46,6 +48,9 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   // Widget eventos
   proximoEvento: Evento | null = null;
+
+  // Cosas por comprar en el supermercado
+  faltanSuper = 0;
 
   private subs = new Subscription();
 
@@ -83,6 +88,12 @@ export class HomeComponent implements OnInit, OnDestroy {
           .sort((a, b) => b.id.localeCompare(a.id))
           .slice(0, 5);
         this.loading = false;
+      })
+    );
+
+    this.subs.add(
+      (collectionData(collection(this.firestore, 'supermercado')) as any).subscribe((items: ItemSuper[]) => {
+        this.faltanSuper = items.filter(i => i.estado === 'falta').length;
       })
     );
 
