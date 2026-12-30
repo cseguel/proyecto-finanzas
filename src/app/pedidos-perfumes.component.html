@@ -1,36 +1,31 @@
 <div class="page">
-  <div class="mb-4 flex flex-col gap-3 sm:flex-row">
-    <label class="relative block flex-1">
-      <span class="sr-only">Buscar clienta o perfume</span>
-      <span aria-hidden="true" class="material-symbols-rounded pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xl text-slate-500">search</span>
-      <input type="text" [(ngModel)]="filtroTexto" placeholder="Buscar clienta o perfume" class="field !pl-11 !pr-11" />
-      <button *ngIf="filtroTexto" type="button" (click)="filtroTexto = ''" class="icon-btn absolute right-1 top-1/2 -translate-y-1/2" aria-label="Borrar búsqueda"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
-    </label>
-    <label class="block"><span class="sr-only">Orden</span>
-      <select [(ngModel)]="filtroEstado" class="field">
-        <option value="">Más recientes primero</option>
-        <option value="Pendiente de compra">Pendientes primero</option>
-        <option value="Comprado">Comprados primero</option>
-        <option value="Entregado">Entregados primero</option>
-        <option value="Pagado">Pagados primero</option>
-      </select></label>
-  </div>
+  <app-perfumes-tabs></app-perfumes-tabs>
+  <label class="relative block">
+    <span class="sr-only">Buscar clienta o perfume</span>
+    <span aria-hidden="true" class="material-symbols-rounded pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-xl text-slate-500">search</span>
+    <input type="text" [(ngModel)]="filtroTexto" placeholder="Buscar clienta o perfume" class="field !pl-11 !pr-11" />
+    <button *ngIf="filtroTexto" type="button" (click)="filtroTexto = ''" class="icon-btn absolute right-1 top-1/2 -translate-y-1/2" aria-label="Borrar búsqueda"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
+  </label>
+  <p *ngIf="error" role="alert" class="mt-3 text-sm font-semibold text-red-400">{{ error }}</p>
 
   <ng-container *ngIf="pedidos$ | async as lista; else skeletonPedidos">
-    <div *ngIf="lista.length === 0" class="empty">
+    <div *ngIf="lista.length === 0" class="empty mt-4">
       <span aria-hidden="true" class="material-symbols-rounded">shopping_cart</span>
       <p>Aún no hay pedidos.</p>
       <button type="button" (click)="openNew()" class="btn btn-primary">Agregar pedido</button>
     </div>
-    <p *ngIf="lista.length > 0 && pedidosFiltrados(lista).length === 0" class="empty">Ningún pedido coincide con la búsqueda.</p>
+    <div *ngIf="lista.length > 0" class="-mx-4 my-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filtrar pedidos">
+      <button *ngFor="let f of filtros" type="button" (click)="filtro = f.id" class="chip" [class.chip-on]="filtro === f.id" [attr.aria-pressed]="filtro === f.id">{{ f.label }} {{ contar(lista, f.id) }}</button>
+    </div>
+    <p *ngIf="lista.length > 0 && pedidosFiltrados(lista).length === 0" class="empty">No hay pedidos aquí.</p>
 
     <ul class="space-y-3">
-      <li *ngFor="let p of pedidosFiltrados(lista)" class="card p-4">
+      <li *ngFor="let p of pedidosFiltrados(lista); trackBy: porId" class="card p-4">
         <div class="flex items-start gap-2">
           <div class="min-w-0 flex-1">
             <button type="button" (click)="filtrarPorClienta(p.clienta)" class="text-left text-lg font-bold leading-tight hover:underline" [attr.aria-label]="'Ver pedidos de ' + p.clienta">{{ p.clienta }}</button>
             <p class="text-sm text-slate-400">{{ formatFecha(p.fechaPedido) }}<strong
-              *ngIf="hasEstadoP(p, 'Pendiente de compra') && diasEspera(p.fechaPedido) >= 3" class="ml-2 text-red-400">{{ diasEspera(p.fechaPedido) }} días esperando</strong></p>
+              *ngIf="etapaDe(p) === 'Pendiente de compra' && diasEspera(p.fechaPedido) >= 3" class="ml-2 text-red-400">{{ diasEspera(p.fechaPedido) }} días esperando</strong></p>
           </div>
           <strong *ngIf="totalPedido(p) > 0" class="money text-lg">{{ totalPedido(p) | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong>
         </div>
@@ -48,28 +43,26 @@
         <p *ngIf="p.nota" class="mt-3 text-sm">{{ p.nota }}</p>
 
         <div *ngIf="confirmandoEliminarId === p.id" class="mt-3 rounded-xl bg-red-900/20 p-3">
-          <p class="mb-2 text-sm font-semibold">¿Eliminar el pedido de {{ p.clienta }}?</p>
+          <p class="mb-2 text-sm font-semibold">¿Eliminar el pedido de {{ p.clienta }}?<ng-container *ngIf="estaPagado(p)"> También se quitará su ingreso de Finanzas.</ng-container></p>
           <div class="flex gap-2">
             <button type="button" (click)="cancelarEliminar()" class="btn btn-secondary flex-1">Cancelar</button>
-            <button type="button" (click)="eliminar(p.id!)" class="btn btn-danger flex-1">Eliminar</button>
+            <button type="button" (click)="eliminar(p)" class="btn btn-danger flex-1">Eliminar</button>
           </div>
         </div>
 
         <ng-container *ngIf="confirmandoEliminarId !== p.id">
           <div class="mt-2 flex items-center">
-            <button type="button" (click)="openEstadoMenuId = openEstadoMenuId === p.id ? null : p.id ?? null"
-              class="flex min-h-[44px] min-w-0 flex-1 items-center gap-1 text-left" [attr.aria-expanded]="openEstadoMenuId === p.id" [attr.aria-label]="'Cambiar estado, ahora ' + getEstados(p).join(', ')">
-              <span class="flex flex-wrap gap-1"><span *ngFor="let e of getEstados(p)" class="badge" [ngClass]="estadoClase(e)">{{ e }}</span></span>
-              <span aria-hidden="true" class="material-symbols-rounded text-xl text-slate-400 transition-transform" [class.rotate-180]="openEstadoMenuId === p.id">expand_more</span>
-            </button>
+            <p class="flex min-w-0 flex-1 flex-wrap gap-1">
+              <span class="badge" [ngClass]="etapaClase(etapaDe(p))">{{ etapaDe(p) }}</span>
+              <span class="badge" [ngClass]="estaPagado(p) ? 'bg-green-900/30 text-green-300' : 'bg-fill text-slate-300'">{{ estaPagado(p) ? 'Pagado' : 'Falta que pague' }}</span>
+            </p>
             <button type="button" (click)="abrirWhatsApp(p)" class="icon-btn" [attr.aria-label]="'Enviar WhatsApp a ' + p.clienta"><span aria-hidden="true" class="material-symbols-rounded">chat</span></button>
             <button type="button" (click)="openEdit(p)" class="icon-btn" [attr.aria-label]="'Editar pedido de ' + p.clienta"><span aria-hidden="true" class="material-symbols-rounded">edit</span></button>
             <button type="button" (click)="confirmarEliminar(p.id!)" class="icon-btn icon-btn-danger" [attr.aria-label]="'Eliminar pedido de ' + p.clienta"><span aria-hidden="true" class="material-symbols-rounded">delete</span></button>
           </div>
-          <div *ngIf="openEstadoMenuId === p.id" class="mt-1 rounded-xl bg-fill p-1.5">
-            <label *ngFor="let e of estadoOpciones" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-lg px-3 text-sm font-semibold hover:bg-surface">
-              <input type="checkbox" [checked]="hasEstadoP(p, e)" (change)="cambiarEstado(p, e)" class="h-5 w-5 accent-brand-600" /> {{ e }}
-            </label>
+          <div *ngIf="siguienteEtapa(p) || !estaPagado(p)" class="mt-2 flex gap-2">
+            <button *ngIf="siguienteEtapa(p) as sig" type="button" (click)="avanzar(p, sig)" class="btn btn-primary flex-1">{{ sig === 'Comprado' ? 'Ya lo compré' : 'Ya lo entregué' }}</button>
+            <button *ngIf="!estaPagado(p)" type="button" (click)="marcarPagado(p)" class="btn btn-secondary flex-1">Ya me pagó</button>
           </div>
         </ng-container>
       </li>
@@ -87,7 +80,7 @@
   <div class="sheet-scrim" (click)="closeModal()"></div>
   <div class="sheet" role="dialog" aria-modal="true">
     <div class="mb-4 flex items-center justify-between">
-      <h2 class="sheet-title">{{ editandoId ? 'Editar pedido' : 'Nuevo pedido' }}</h2>
+      <h2 class="sheet-title">{{ editando ? 'Editar pedido' : 'Nuevo pedido' }}</h2>
       <button type="button" (click)="closeModal()" class="icon-btn" aria-label="Cerrar"><span aria-hidden="true" class="material-symbols-rounded">close</span></button>
     </div>
 
@@ -106,16 +99,16 @@
           <div *ngFor="let item of formItems; let i = index" class="rounded-2xl border border-line p-3">
             <div class="flex gap-1">
               <div class="relative min-w-0 flex-1">
-                <input type="text" [(ngModel)]="item.perfume" (focus)="onFocusPerfume(i)" (blur)="onBlurPerfume()" (ngModelChange)="sugerenciasIdx = i"
+                <input type="text" [(ngModel)]="item.perfume" (focus)="buscarSugerencias(i)" (blur)="onBlurPerfume()" (ngModelChange)="buscarSugerencias(i)"
                   placeholder="Código o nombre" [attr.aria-label]="'Perfume ' + (i + 1)" autocomplete="off" class="field" />
-                <div *ngIf="sugerenciasIdx === i && getSugerencias(item.perfume).length > 0"
+                <div *ngIf="sugerenciasIdx === i && sugerencias.length > 0"
                   class="absolute left-0 right-0 top-full z-50 mt-1 max-h-60 overflow-y-auto rounded-xl border border-slate-600 bg-surface shadow-soft">
                   <button type="button" (mousedown)="$event.preventDefault(); mostrarPreciosSugerencias = !mostrarPreciosSugerencias"
                     class="flex min-h-[40px] w-full items-center justify-between border-b border-line px-3 text-sm font-semibold text-slate-400">
                     {{ mostrarPreciosSugerencias ? 'Ocultar precios' : 'Mostrar precios' }}
                     <span aria-hidden="true" class="material-symbols-rounded text-lg">{{ mostrarPreciosSugerencias ? 'visibility_off' : 'visibility' }}</span>
                   </button>
-                  <button *ngFor="let s of getSugerencias(item.perfume)" type="button" (mousedown)="seleccionarProducto(i, s)"
+                  <button *ngFor="let s of sugerencias" type="button" (mousedown)="seleccionarProducto(i, s)"
                     class="flex min-h-[44px] w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm hover:bg-fill">
                     <span class="min-w-0 font-medium">{{ s.nombre }}</span>
                     <strong *ngIf="mostrarPreciosSugerencias" class="money">{{ s.precio }}</strong>
@@ -146,11 +139,16 @@
 
       <fieldset>
         <legend class="label">Estado</legend>
-        <div class="flex flex-wrap gap-2">
-          <button *ngFor="let e of estadoOpciones" type="button" (click)="toggleFormEstado(e)" class="chip" [class.chip-on]="hasFormEstado(e)" [attr.aria-pressed]="hasFormEstado(e)">
-            <span aria-hidden="true" *ngIf="hasFormEstado(e)" class="material-symbols-rounded text-base">check</span>{{ e }}</button>
+        <div class="seg">
+          <button *ngFor="let e of etapas" type="button" (click)="formData.etapa = e" class="seg-btn" [class.seg-on]="formData.etapa === e" [attr.aria-pressed]="formData.etapa === e">{{ e === 'Pendiente de compra' ? 'Por comprar' : e }}</button>
         </div>
       </fieldset>
+      <button type="button" (click)="formData.pagado = !formData.pagado" role="switch" [attr.aria-checked]="formData.pagado"
+        class="flex min-h-[52px] w-full items-center gap-3 rounded-xl bg-fill px-4 text-left font-semibold">
+        <span aria-hidden="true" class="material-symbols-rounded text-xl">payments</span>
+        <span class="flex-1">La clienta ya pagó</span>
+        <span class="switch" [class.switch-on]="formData.pagado"></span>
+      </button>
 
       <label class="block"><span class="label">Nota (opcional)</span><textarea [(ngModel)]="formData.nota" rows="2" class="field resize-none"></textarea></label>
     </div>

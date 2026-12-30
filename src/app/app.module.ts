@@ -32,9 +32,10 @@ import { environment } from '../environments/environment';
 registerLocaleData(localeEsCL);
 import { PagoCarlosComponent } from './pago-carlos.component';
 import { SupermercadoComponent } from './supermercado.component';
+import { PerfumesTabsComponent } from './perfumes-tabs.component';
 
 @NgModule({
-  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, FijosComponent, PagoCarlosComponent, SupermercadoComponent],
+  declarations: [AppComponent, EntryComponent, VisualizationComponent, LoginComponent, TotalesComponent, CobranzasComponent, EventosComponent, PerfumesComponent, PedidosPerfumesComponent, BuscarPerfumeComponent, PerfumesTotalesComponent, CumpleanosComponent, HomeComponent, SaludComponent, SegurosComponent, FijosComponent, PagoCarlosComponent, SupermercadoComponent, PerfumesTabsComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

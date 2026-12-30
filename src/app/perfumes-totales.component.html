@@ -1,49 +1,50 @@
-<div class="page flex flex-col gap-5">
-  <ng-container *ngIf="pedidos$ | async as lista; else skeletonTpl">
+<div class="page">
+  <app-perfumes-tabs></app-perfumes-tabs>
+  <div *ngIf="datos$ | async as d; else skeletonTpl" class="flex flex-col gap-5">
     <section class="hero">
-      <p class="hero-muted text-sm font-semibold">Ganancia estimada</p>
-      <p class="hero-amount mt-1">{{ ganancia(lista) | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
+      <p class="hero-muted text-sm font-semibold">Ganancia de lo que falta cobrar</p>
+      <p class="hero-amount mt-1">{{ d.resumen.ganancia | currency:'CLP':'$':'1.0-0':'es-CL' }}</p>
       <div class="mt-5 grid grid-cols-2 gap-4">
-        <p><span class="hero-muted text-sm">Por cobrar</span><strong class="money block text-lg">{{ totalPendiente(lista) | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
-        <p><span class="hero-muted text-sm">Por comprar</span><strong class="money block text-lg">{{ totalCompra(lista) | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+        <p><span class="hero-muted text-sm">Por cobrar</span><strong class="money block text-lg">{{ d.resumen.porCobrar | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
+        <p><span class="hero-muted text-sm">Costo de esos pedidos</span><strong class="money block text-lg">{{ d.resumen.costo | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong></p>
       </div>
     </section>
+    <p *ngIf="d.resumen.sinCosto > 0" class="card -mt-2 flex gap-3 p-4 text-sm">
+      <span aria-hidden="true" class="material-symbols-rounded text-xl text-amber-400">info</span>
+      <span>{{ d.resumen.sinCosto === 1 ? 'Hay 1 perfume' : 'Hay ' + d.resumen.sinCosto + ' perfumes' }} sin costo anotado, así que la ganancia real es menor. Agrégalo al editar el pedido, con "Ver costo".</span>
+    </p>
 
     <section class="card p-4 sm:p-5">
       <h2 class="section-title">Estado de los pedidos</h2>
       <dl class="facts mt-1">
-        <div *ngFor="let e of estados"><dt class="!text-ink">{{ e }}</dt><dd class="!text-base !font-bold">{{ countEstado(lista, e) }}</dd></div>
+        <div *ngFor="let c of d.conteo"><dt class="!text-ink">{{ c.label }}</dt><dd class="!text-base !font-bold">{{ c.n }}</dd></div>
       </dl>
-      <a routerLink="/perfumes/pedidos" class="btn btn-secondary mt-3 w-full">Ver pedidos</a>
     </section>
 
-    <ng-container *ngIf="listaCompra(lista) as compra">
-      <section *ngIf="compra.length > 0" class="card p-4 sm:p-5">
-        <h2 class="section-title">Lista de compra</h2>
-        <dl class="facts mt-1">
-          <div *ngFor="let item of compra"><dt class="!shrink !text-ink">{{ item.perfume }}</dt><dd class="!text-base !font-bold">×{{ item.cantidad }}</dd></div>
-        </dl>
-      </section>
-    </ng-container>
+    <section *ngIf="d.compra.length > 0" class="card p-4 sm:p-5">
+      <h2 class="section-title">Lista de compra</h2>
+      <p *ngIf="d.resumen.porComprar > 0" class="text-sm text-slate-400">Costo aproximado <span class="money font-semibold">{{ d.resumen.porComprar | currency:'CLP':'$':'1.0-0':'es-CL' }}</span></p>
+      <dl class="facts mt-1">
+        <div *ngFor="let item of d.compra"><dt class="!shrink !text-ink">{{ item.perfume }}</dt><dd class="!text-base !font-bold">×{{ item.cantidad }}</dd></div>
+      </dl>
+    </section>
 
-    <ng-container *ngIf="ventasPorMes(lista) as datos">
-      <section *ngIf="datos.length > 1" class="card p-4 sm:p-5">
-        <h2 class="section-title mb-4">Ventas por mes</h2>
-        <ul class="space-y-3.5">
-          <li *ngFor="let d of datos">
-            <div class="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
-              <span><strong>{{ d.mes }}</strong><span class="ml-1.5 text-slate-400">{{ d.unidades }} {{ d.unidades === 1 ? 'unidad' : 'unidades' }}</span></span>
-              <strong class="money">{{ d.ingresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong>
-            </div>
-            <div class="meter"><span class="bg-green-600" [style.width.%]="(d.ingresos / maxIngresos(datos)) * 100"></span></div>
-          </li>
-        </ul>
-      </section>
-    </ng-container>
-  </ng-container>
+    <section *ngIf="d.ventas.length > 1" class="card p-4 sm:p-5">
+      <h2 class="section-title mb-4">Ventas por mes</h2>
+      <ul class="space-y-3.5">
+        <li *ngFor="let v of d.ventas">
+          <div class="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
+            <span><strong>{{ v.mes }}</strong><span class="ml-1.5 text-slate-400">{{ v.unidades }} {{ v.unidades === 1 ? 'unidad' : 'unidades' }}</span></span>
+            <strong class="money">{{ v.ingresos | currency:'CLP':'$':'1.0-0':'es-CL' }}</strong>
+          </div>
+          <div class="meter"><span class="bg-green-600" [style.width.%]="(v.ingresos / d.maximo) * 100"></span></div>
+        </li>
+      </ul>
+    </section>
+  </div>
 
   <ng-template #skeletonTpl>
     <div class="skeleton h-48 !rounded-3xl"></div>
-    <div class="skeleton h-56"></div>
+    <div class="skeleton mt-5 h-56"></div>
   </ng-template>
 </div>

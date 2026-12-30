@@ -1,4 +1,5 @@
 <div class="page">
+  <app-perfumes-tabs></app-perfumes-tabs>
   <ng-container *ngIf="perfumes$ | async as lista; else cargandoTpl">
     <div *ngIf="lista.length === 0" class="empty">
       <span aria-hidden="true" class="material-symbols-rounded">local_florist</span>
@@ -58,12 +59,12 @@
       <label class="block"><span class="label">Marca</span><input type="text" [(ngModel)]="form.marca" placeholder="Yves Saint Laurent" class="field" /></label>
       <div class="grid grid-cols-3 gap-3">
         <label class="block"><span class="label">Tamaño (ml)</span><input type="number" inputmode="numeric" [(ngModel)]="form.ml" placeholder="50" class="field" /></label>
-        <label class="block"><span class="label">Cantidad</span><input type="number" inputmode="numeric" [(ngModel)]="form.cantidad" placeholder="1" min="0" class="field" /></label>
+        <label class="block"><span class="label">Cantidad</span><input type="number" inputmode="numeric" [ngModel]="form.cantidad" (ngModelChange)="cambiarCantidad($event)" placeholder="1" min="0" class="field" /></label>
         <label class="block"><span class="label">Precio</span><input type="number" inputmode="numeric" [(ngModel)]="form.precio" placeholder="0" class="field" /></label>
       </div>
       <div><span class="label">Estado</span>
         <div class="seg">
-          <button *ngFor="let e of estados" type="button" (click)="form.estado = e" class="seg-btn" [class.seg-on]="form.estado === e" [attr.aria-pressed]="form.estado === e">{{ e }}</button>
+          <button *ngFor="let e of estados" type="button" (click)="cambiarEstado(e)" class="seg-btn" [class.seg-on]="form.estado === e" [attr.aria-pressed]="form.estado === e">{{ e }}</button>
         </div></div>
       <label class="block"><span class="label">Nota (opcional)</span><textarea [(ngModel)]="form.nota" rows="2" class="field resize-none"></textarea></label>
     </div>
