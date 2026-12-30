@@ -1,0 +1,51 @@
+name: Vista previa de mejoras-v3
+
+# Publica la rama en una dirección temporal de Firebase Hosting.
+# No modifica la app publicada (canal live).
+on:
+  push:
+    branches: [mejoras-v3]
+
+concurrency:
+  group: vista-previa
+  cancel-in-progress: true
+
+jobs:
+  vista-previa:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build de producción
+        run: npm run build -- --configuration production
+
+      - name: Publicar vista previa
+        id: preview
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: mejoras-v3
+          expires: 30d
+          projectId: finanzas-c18fd
+
+      - name: Mostrar la dirección
+        env:
+          URL: ${{ steps.preview.outputs.details_url }}
+        run: |
+          echo "Vista previa: $URL"
+          echo "Vista previa: $URL" >> "$GITHUB_STEP_SUMMARY"
